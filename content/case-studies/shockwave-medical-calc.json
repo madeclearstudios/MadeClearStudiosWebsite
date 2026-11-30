@@ -1,6 +1,6 @@
 {
   "clientName": "Shockwave Medical",
-  "projectTitle": "CALC Agency",
+  "projectTitle": "The CALC Agency",
   "slug": "calc-agency",
   "draft": true,
   "archived": false,
@@ -11,8 +11,8 @@
   "coverPhoto": "/images/uploads/image.webp",
   "client": "shockwave-medical",
   "services": [
-    "vr-experiences",
     "campaign-strategy",
+    "vr-experiences",
     "campaign-creative-and-concepts",
     "medical-film-and-documentary",
     "brand-strategy",
