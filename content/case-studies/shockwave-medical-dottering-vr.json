@@ -1,6 +1,6 @@
 {
   "clientName": "Shockwave Medical",
-  "projectTitle": "Dottering VR",
+  "projectTitle": "\"Dottering to Shocking\"",
   "slug": "shockwave-medical-dottering-vr",
   "draft": true,
   "archived": false,
@@ -33,5 +33,6 @@
     "/images/uploads/0S7A3713 half.jpg",
     "/images/uploads/0S7A3719 half.jpg",
     "/images/uploads/0S7A3777 half.jpg"
-  ]
+  ],
+  "coverPhoto": "/images/uploads/Dottering - English - Chapter 3 0.75.png"
 }
