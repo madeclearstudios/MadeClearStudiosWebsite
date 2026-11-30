@@ -34,5 +34,12 @@
     "/images/uploads/0S7A3719 half.jpg",
     "/images/uploads/0S7A3777 half.jpg"
   ],
-  "coverPhoto": "/images/uploads/Dottering - English - Chapter 3 0.75.png"
+  "coverPhoto": "/images/uploads/Dottering - English - Chapter 3 0.75.png",
+  "videos": [
+    {
+      "link": "https://youtu.be/tR1ClTu4WWU",
+      "title": "DOTTER & The Storycircle",
+      "thumbnail": "/images/uploads/DOTTER Storycircle.webp"
+    }
+  ]
 }
