@@ -8,6 +8,7 @@
   "overview": "A film-noir VR experience for Shockwave Medical that turns the four-part CALC checklist for calcified coronary lesions into a detective's office physicians can walk around and remember. Launched at EuroPCR 2026, winner of RX Club's VR prize the same year. ",
   "year": 2026,
   "month": "May",
+  "coverPhoto": "/images/uploads/image.webp",
   "client": "shockwave-medical",
   "services": [
     "vr-experiences",
