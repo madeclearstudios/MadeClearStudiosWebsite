@@ -218,3 +218,43 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
   .case-look.hub-page .hub-journey_steps { flex-direction: column; align-items: stretch; }
   .case-look.hub-page .hub-journey_steps li:not(:last-child)::after { content: "↓"; margin-left: auto; }
 }
+/* New-look extras for hub pages (Dec 2026): Clearface lead under the title, centred section intros in Clearface */
+.case-look.hub-page .hub-hero .service-lead p { font-family: var(--st-serif); font-weight: 700; font-size: 1.15rem; line-height: 1.45; letter-spacing: 0; }
+.case-look.hub-page .hub-head p { font-family: var(--st-serif); font-weight: 700; letter-spacing: 0; max-width: 34rem; }
+.case-look.hub-page .hub-card { gap: 0.75rem; }
+.case-look.hub-page .hub-card .text-size-xsmall { align-self: flex-start; }
+.case-look.hub-page .hub-cards { padding: 0 11px 11px 0; gap: 1.75rem; }
+.case-look.hub-page .hub-answer .text-rich-text { text-align: center; }
+.case-look.hub-page .hub-journey_steps { justify-content: center; }
+.case-look.hub-page .hub-journey_num { background: #000; color: var(--st-yellow); font: 700 1rem/1 var(--st-head); }
+
+/* ===== Services page A to Z (services.njk, wrapper "case-look home-look"; revised sitemap, Dec 2026) ===== */
+.services-page.case-look .services-hero_lead p { font-family: var(--st-serif); font-weight: 700; font-size: 1.1rem; line-height: 1.45; letter-spacing: 0; }
+.services-page.case-look .services-az_anchor { position: relative; top: -6rem; display: block; height: 0; }
+.services-page.case-look .services-az_list { list-style: none; margin: 0; padding: 0 11px 11px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.services-page.case-look .services-az_list > li { scroll-margin-top: 7rem; }
+.services-page.case-look .services-az_card { position: relative; display: flex; flex-direction: column; gap: 0.75rem; height: 100%; padding: 1.5rem; }
+.services-page.case-look .services-az_card .text-size-xsmall { align-self: flex-start; }
+.services-page.case-look .services-az_card h3 a { color: inherit; text-decoration: none; }
+/* The whole card is clickable when the service has a page */
+.services-page.case-look .services-az_card h3 a::after { content: ""; position: absolute; inset: 0; }
+.services-page.case-look .services-az_card p { flex: 1; }
+.services-page.case-look .services-az_tags { display: flex; flex-wrap: wrap; gap: 0.4rem; position: relative; z-index: 1; }
+.services-page.case-look .services-az_tag { display: inline-block; padding: 0.15rem 0.5rem; border: 2px solid #000; background: var(--st-yellow); color: #000; font: 700 0.72rem/1.4 var(--st-head); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; }
+.services-page.case-look a.services-az_tag:hover { background: #000; color: var(--st-yellow); }
+.services-page.case-look .services-az_more { font: 600 0.85rem/1 var(--st-head); color: inherit; text-decoration: none; }
+.services-page.case-look .services-signposts_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; padding: 0 11px 11px 0; }
+.services-page.case-look .services-signpost { display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem; color: inherit; text-decoration: none; }
+.services-page.case-look .services-signpost .text-size-xsmall { align-self: flex-start; }
+.services-page.case-look .services-signpost h3 { font-size: 1.6rem; }
+.services-page.case-look .services-signpost_hidden { margin-left: 0.4rem; padding: 0.1rem 0.4rem; background: #000; color: var(--st-yellow); font-size: 0.7rem; vertical-align: middle; letter-spacing: 0.04em; text-transform: uppercase; }
+@media screen and (max-width: 991px) {
+  .services-page.case-look .services-az_list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 767px) {
+  .services-page.case-look .services-az_list, .services-page.case-look .services-signposts_grid { grid-template-columns: 1fr; }
+}
+/* These cards use the Home panel look but size to their text (Home's panels are square) */
+.case-look .hub-card.home-service-panel,
+.services-page.case-look .services-az_card.home-service-panel,
+.services-page.case-look .services-signpost.home-service-panel { aspect-ratio: auto; }

@@ -42,6 +42,7 @@ const eleventyExcludeFromCollections = true;
   {%- endif %}
 </head>
 <body>
+  {%- from "macros/hl.njk" import hl %}
   <div class="page-wrapper overflow-hidden service-page case-look hub-page">
     {% include "global-styles.njk" %}
     {% include "nav.njk" %}
@@ -83,7 +84,7 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.answerFirst %}
       <section class="section padding-3 hub-answer">
         <div class="container-medium">
-          <h2 class="relative">What we make and who it’s for</h2>
+          <h2 class="relative text-align-center">What we make and <span class="services-highlight">who it’s for</span></h2>
           <div class="height-1"></div>
           <div class="text-rich-text w-richtext">{{ hub.answerFirst | safe }}</div>
         </div>
@@ -94,7 +95,7 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.journey and hub.journey.length %}
       <section class="section padding-3 hub-journey">
         <div class="container">
-          <h2 class="relative">{{ hub.journeyTitle or "How it runs" }}</h2>
+          <h2 class="relative text-align-center">{{ hl(hub.journeyTitle or "How it runs") }}</h2>
           <div class="height-1-5"></div>
           <ol role="list" class="hub-journey_steps">
             {%- for step in hub.journey %}<li><span class="text-size-xsmall font-600 hub-journey_num">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span><span class="h3">{{ step }}</span></li>{% endfor %}
@@ -109,8 +110,8 @@ const eleventyExcludeFromCollections = true;
       {%- if groupServices.length %}
       <section class="section padding-3 hub-group">
         <div class="container">
-          <div class="flex vertical gap-0-5">
-            <h2 class="relative">{{ group.title }}</h2>
+          <div class="flex vertical gap-0-5 align-center text-align-center hub-head">
+            <h2 class="relative">{{ hl(group.title) }}</h2>
             {%- if group.intro %}<p>{{ group.intro }}</p>{% endif %}
           </div>
           <div class="height-1-5"></div>
@@ -118,7 +119,8 @@ const eleventyExcludeFromCollections = true;
             {%- for s in group.services or [] %}{% set svcItem = groupServices | findBy("slug", s) %}{% if svcItem %}
             {%- set sCat = serviceCategories | findBy("slug", svcItem.serviceCategory) %}
             <li>
-              <a href="{{ ('/services/' + svcItem.slug) if (svcItem.hasPage and not svcItem.hidden) else ('/services#' + (sCat.slug if sCat else '')) }}" class="hub-card work-tile w-inline-block">
+              <a href="{{ ('/services/' + svcItem.slug) if (svcItem.hasPage and not svcItem.hidden) else ('/services#' + svcItem.slug) }}" class="hub-card home-service-panel w-inline-block">
+                <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
                 <h3>{{ svcItem.name }}</h3>
                 <p>{{ svcItem.shortDescription | metaDescription(150) }}</p>
                 <span class="hub-card_more">Find out more <span aria-hidden="true">→</span></span>
@@ -135,12 +137,13 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.subPages and hub.subPages.length %}
       <section class="section padding-3 hub-group">
         <div class="container">
-          <h2 class="relative">What we produce</h2>
+          <h2 class="relative text-align-center">What we <span class="services-highlight">produce</span></h2>
           <div class="height-1-5"></div>
           <ul role="list" class="hub-cards">
             {%- for slug in hub.subPages %}{% set sub = hubPages | findBy("slug", slug) %}{% if sub and not sub.draft %}
             <li>
-              <a href="/{{ sub.path }}" class="hub-card work-tile w-inline-block">
+              <a href="/{{ sub.path }}" class="hub-card home-service-panel w-inline-block">
+                <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
                 <h3>{{ sub.title }}</h3>
                 <p>{{ (sub.cardText or (sub.intro | striptags)) | metaDescription(150) }}</p>
                 <span class="hub-card_more">Find out more <span aria-hidden="true">→</span></span>
@@ -162,7 +165,7 @@ const eleventyExcludeFromCollections = true;
       {%- if railCases.length or railMicros.length %}
       <section class="section padding-5" id="case-studies">
         <div class="container">
-          <h2 class="relative">{{ hub.caseStudiesTitle or "Case studies" }}</h2>
+          <h2 class="relative text-align-center">{{ hl(hub.caseStudiesTitle or "Case studies") }}</h2>
           <div class="height-2"></div>
         </div>
         {% include "work-rail.njk" %}
@@ -176,7 +179,7 @@ const eleventyExcludeFromCollections = true;
       {%- if railMicros.length %}
       <section class="section padding-5">
         <div class="container">
-          <h2 class="relative">Congresses, hospitals and filming days</h2>
+          <h2 class="relative text-align-center">Congresses, hospitals and <span class="services-highlight">filming days</span></h2>
           <div class="height-2"></div>
         </div>
         {% include "work-rail.njk" %}
@@ -188,7 +191,7 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.imagesTitle %}
       <section class="section padding-3">
         <div class="container">
-          <h2 class="relative">{{ hub.imagesTitle }}</h2>
+          <h2 class="relative text-align-center">{{ hl(hub.imagesTitle) }}</h2>
           <div class="height-1-5"></div>
           <div class="media-grid service-gallery">
             {%- for img in hub.images or [] %}

@@ -1,0 +1,6 @@
+{#- New-look section heading: the last word on a yellow highlight block, as on Home ("Our <services>").
+    A one-word heading is highlighted whole. Usage: {% from "macros/hl.njk" import hl %} … {{ hl("Case studies") }} -#}
+{% macro hl(text) -%}
+{%- set words = (text or "").split(" ") -%}
+{%- if words.length > 1 -%}{{ words.slice(0, -1).join(" ") }} <span class="services-highlight">{{ words[words.length - 1] }}</span>{%- else -%}<span class="services-highlight">{{ text }}</span>{%- endif -%}
+{%- endmacro %}

@@ -83,6 +83,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("where", (items = [], key, value) => items.filter((i) => i[key] === value));
   eleventyConfig.addFilter("whereIn", (items = [], key, values = []) => items.filter((i) => values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludes", (items = [], key, value) => items.filter((i) => (i[key] || []).includes(value)));
+  // The hub pages (Campaigns, Production) a service line sits in: listed in the hub's own groups or in one of
+  // its sub-category pages' groups. Used for the tags on the Services A-Z.
+  eleventyConfig.addFilter("hubsFor", (slug, hubPages = []) => hubPages
+    .filter((h) => !h.parent && !h.draft)
+    .filter((h) => [h, ...hubPages.filter((c) => c.parent === h.slug && !c.draft)]
+      .some((page) => (page.groups || []).some((g) => (g.services || []).includes(slug)))));
   eleventyConfig.addFilter("whereNotIn", (items = [], key, values = []) => items.filter((i) => !values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludesAny", (items = [], key, values = []) => items.filter((i) => (i[key] || []).some((v) => values.includes(v))));
 
