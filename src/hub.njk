@@ -255,7 +255,8 @@ const eleventyExcludeFromCollections = true;
       </section>
       {%- endif %}
 
-      {#- Testimonials: the Home page slider ("What our clients say"), every client testimonial -#}
+      {#- Testimonials: the Home page slider ("What our clients say"), every client testimonial (hideTestimonials hides it) -#}
+      {%- if not hub.hideTestimonials %}
       <section class="section padding-5 overflow-hidden">
         <div class="container-medium">
           <div class="flex justify-center">
@@ -271,6 +272,7 @@ const eleventyExcludeFromCollections = true;
           </div>
         </div>
       </section>
+      {%- endif %}
 
       {#- FAQ, in the site-wide FAQ style; also FAQPage structured data in the head -#}
       {%- if hub.faqs and hub.faqs.length %}

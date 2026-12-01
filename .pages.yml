@@ -536,6 +536,7 @@ content:
           - { name: showMicroStrip, label: Show every micro case study, description: "Production: a rail of all published micro case studies.", type: boolean, default: false }
           - { name: imagesTitle, label: Photos heading, description: "e.g. Behind the scenes, or Image references. Empty hides the section.", type: string }
           - { name: images, label: Photos, type: image, list: true }
+          - { name: hideTestimonials, label: Hide the testimonials, description: "e.g. when the pull quote carries the page.", type: boolean, default: false }
           - name: testimonialClient
             label: Testimonial first
             description: "The client whose testimonial opens the slider on this page."
