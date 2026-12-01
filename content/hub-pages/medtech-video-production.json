@@ -4,15 +4,21 @@
   "parent": "production",
   "draft": false,
   "hidden": true,
-  "metaTitle": "MedTech video production | Made Clear",
-  "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>",
-  "answerFirst": "<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>",
+  "metaTitle": "MedTech video production for device companies | Made Clear",
+  "metaDescription": "MedTech video production for device companies: procedure films, KOL interviews, mechanism of action and 3D animation, and congress content, made end to end.",
+  "heading": "MedTech [[video]] production",
+  "intro": "<p>You've got a launch date, a device to explain and KOLs with no free time. We plan it, film it and animate it, and we run every step so you don't have to.</p>",
+  "heroButton": "Tell us about your device",
+  "cardText": "Device films, KOL interviews and mechanism of action animation for product launches, sales teams and physician education.",
+  "cardImage": "",
+  "cardLinkLabel": "See MedTech video production",
+  "answerFirstTitle": "What we make and [[who]] it's for",
+  "answerFirst": "<p>We make video for medical device companies: procedure and device films, KOL interviews, mechanism of action and 3D animation, documentary series and congress content. It's for product managers, education leads and marketing teams who need clinicians to understand a device, trust the evidence and use it well. Most of our work is in interventional cardiology, for companies including Philips, Medtronic, Shockwave and iVascular.</p>",
   "journeyTitle": "",
   "journey": [],
   "groups": [
     {
-      "title": "Service lines",
+      "title": "What's [[included]]",
       "intro": "",
       "services": [
         "medical-film-and-documentary",
@@ -20,34 +26,68 @@
         "animation",
         "congress-and-event-creative",
         "on-site-congress-and-event-production"
+      ],
+      "summaries": [
+        {
+          "service": "medical-film-and-documentary",
+          "text": "Device and procedure films, documentary series, and patient and physician stories."
+        },
+        {
+          "service": "kol-content",
+          "text": "Interviews and peer-to-peer education with the clinicians your audience listens to."
+        },
+        {
+          "service": "animation",
+          "text": "Mechanism of action and 3D procedure animation that shows what a camera can't."
+        },
+        {
+          "service": "congress-and-event-creative",
+          "text": "Stand films, booth content and congress campaigns."
+        },
+        {
+          "service": "on-site-congress-and-event-production",
+          "text": "Filming crews at TCT, EuroPCR, ESC and the other meetings your KOLs attend."
+        }
       ]
     }
   ],
   "subPages": [],
   "productionArea": "medtech-video",
   "featuredCaseStudies": [],
-  "caseStudiesTitle": "Case studies",
+  "caseStudiesTitle": "Recent [[work]]",
   "showMicroStrip": false,
   "showreel": "https://youtu.be/-ST3BlL5ITc",
-  "imagesTitle": "Image references",
+  "imagesTitle": "",
   "images": [],
-  "testimonialClient": "medtronic",
+  "testimonialClient": "philips",
+  "showreelThumbnail": "/images/8-1.jpg",
+  "caseStudiesIntro": "Device films, animation and documentary for medtech companies.",
+  "faqTitle": "Questions we get [[asked]]",
+  "formIntro": "Tell us about your device, who needs to understand it and when you launch. We'll come back with questions and a plan.",
   "faqs": [
     {
-      "question": "Lorem ipsum dolor sit amet?",
-      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "question": "What's the difference between a device film and mechanism of action animation?",
+      "answer": "<p>A device film shows the device in a real procedure, with the operator and the team. Mechanism of action animation shows what the camera can't: how the device works inside the vessel or the heart. Many launches use both.</p>"
     },
     {
-      "question": "Consectetur adipiscing elit sed do?",
-      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "question": "Can you film our device in a real procedure?",
+      "answer": "<p>Yes. We meet the operator beforehand, keep one crew member in the cath lab or theatre, and film as the case happens, with no retakes. Patients are consented on the hospital's forms, and nothing that identifies them appears in the film.</p>"
     },
     {
-      "question": "Eiusmod tempor incididunt ut labore?",
-      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "question": "Can you get our KOLs on camera?",
+      "answer": "<p>Yes. We film them at congresses or in their own hospitals, and we brief them so they talk the way they would to a colleague.</p>"
+    },
+    {
+      "question": "How do you get the clinical detail right?",
+      "answer": "<p>We work from your clinical data and the operator's input, and your medical affairs team reviews the scripts, animation and edits before anything is finished.</p>"
+    },
+    {
+      "question": "Can we use the content in more than one market?",
+      "answer": "<p>Yes. We plan for versions and languages from the start. For Medtronic's renal denervation programme, the outreach to local healthcare communities ran in six languages.</p>"
+    },
+    {
+      "question": "Do you work with smaller device companies as well as global ones?",
+      "answer": "<p>Yes. We fit the team and the process to the brief, whether it's a global launch or a smaller company's first product.</p>"
     }
-  ],
-  "showreelThumbnail": "/images/8-1.jpg",
-  "cardText": "Device films, KOL interviews and mechanism of action animation for product launches, sales teams and physician education.",
-  "cardImage": "",
-  "cardLinkLabel": "See MedTech video production"
+  ]
 }

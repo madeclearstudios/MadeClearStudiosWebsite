@@ -4,10 +4,12 @@
   "archived": false,
   "draft": false,
   "publishedOn": "2026-11-13",
-  "authorRoleLine1": "",
-  "authorRoleLine2": "",
-  "testimonial": "",
+  "authorRoleLine1": "Emma Heindel",
+  "authorRoleLine2": "Senior Manager Social Media, Circulatory Restoration, J&J MedTech",
+  "testimonial": "“It was so great to work with you during that conference. Thank you for your creative collaboration and partnership.”",
   "logo": "/images/uploads/johnson-and-johnson.svg",
   "experts": [],
-  "order": 23
+  "order": 23,
+  "testimonialLink": "/work/shockwave-medical-europcr-2026",
+  "testimonialHubsOnly": true
 }
