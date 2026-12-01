@@ -170,6 +170,9 @@ const eleventyExcludeFromCollections = true;
       {%- set areaCases = (caseStudies | published | whereIncludesAny("productionAreas", [hub.productionArea]) | sortByOrder) if hub.productionArea else [] %}
       {%- set areaMicros = (microCaseStudies | published | rejectattr("hidden") | whereIncludesAny("productionAreas", [hub.productionArea]) | newestFirst) if hub.productionArea else [] %}
       {%- set railCases = chosen.concat(areaCases | whereNotIn("slug", hub.featuredCaseStudies or [])) if hub.featuredCaseStudies and hub.featuredCaseStudies.length else areaCases %}
+      {#- Production and Campaigns: the case studies ticked Production / Campaigns in Pages CMS -#}
+      {%- set hubFlag = {"production": "inProduction", "campaigns": "inCampaigns"}[hub.slug] %}
+      {%- if hubFlag %}{% set railCases = caseStudies | published | selectattr(hubFlag) | sortByOrder %}{% endif %}
       {%- set railMicros = areaMicros %}
       {%- set railCaseYears = true %}
       {%- if railCases.length or railMicros.length %}

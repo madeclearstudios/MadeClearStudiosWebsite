@@ -18,6 +18,8 @@
     "brand-strategy-and-identity",
     "animation"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "shockwave-medical",
   "featuredOnKolPage": false,
   "imageSlider": [],

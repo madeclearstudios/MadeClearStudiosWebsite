@@ -19,6 +19,8 @@
     "animation",
     "campaign-creative-and-concepts"
   ],
+  "inProduction": false,
+  "inCampaigns": true,
   "client": "shockwave-medical",
   "featuredOnKolPage": true,
   "imageSlider": [

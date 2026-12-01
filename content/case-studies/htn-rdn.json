@@ -22,6 +22,8 @@
     "live-webinars",
     "content-and-channel-strategy"
   ],
+  "inProduction": false,
+  "inCampaigns": true,
   "client": "medtronic",
   "featuredOnKolPage": true,
   "imageSlider": [],

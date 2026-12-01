@@ -15,6 +15,8 @@
     "brand-strategy-and-identity",
     "content-and-channel-strategy"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "",
   "featuredOnKolPage": false,
   "imageSlider": [],

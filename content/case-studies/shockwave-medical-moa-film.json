@@ -18,6 +18,8 @@
     "animation",
     "web-and-interactive-content"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "shockwave-medical",
   "featuredOnKolPage": false,
   "imageSlider": [],

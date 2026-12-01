@@ -20,6 +20,8 @@
     "live-cases",
     "campaign-strategy"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "philips",
   "featuredOnKolPage": true,
   "imageSlider": [],

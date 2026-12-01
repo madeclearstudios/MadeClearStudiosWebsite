@@ -18,6 +18,8 @@
     "kol-content",
     "distribution-strategy-and-channel-planning"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "egg-medical",
   "featuredOnKolPage": true,
   "imageSlider": [

@@ -18,6 +18,8 @@
     "web-and-interactive-content",
     "campaign-creative-and-concepts"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "orsif",
   "featuredOnKolPage": true,
   "imageSlider": [],

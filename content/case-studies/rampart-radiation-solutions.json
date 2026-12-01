@@ -17,6 +17,8 @@
     "distribution-strategy-and-channel-planning",
     "animation"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "rampart-ic",
   "featuredOnKolPage": false,
   "imageSlider": [],

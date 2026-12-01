@@ -295,3 +295,7 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 .case-look.hub-page .hub-hero_text .service-lead p { max-width: 42rem; margin-left: auto; margin-right: auto; }
 /* Hub sub-category cards: the intro under "Content we produce", centred Borna body text */
 .case-look.hub-page .hub-subgrid_intro { max-width: 42rem; margin: 0 auto; text-align: center; font-family: var(--st-body); font-weight: 400; font-size: 0.95rem; line-height: 1.65; letter-spacing: 0.02em; }
+/* Hub tags on case study pages (Production / Campaigns): the services list's font, stacked, each on a yellow highlight */
+.case-look .case-hub-tag { color: var(--st-ink); margin: 0; }
+.case-look .case-hub-tag a { color: inherit; text-decoration: none; }
+html.night-mode .case-look .case-hub-tag { color: #000; }

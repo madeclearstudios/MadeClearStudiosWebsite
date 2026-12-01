@@ -19,6 +19,8 @@
     "kol-content",
     "campaign-creative-and-concepts"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "ivascular",
   "featuredOnKolPage": true,
   "imageSlider": [

@@ -18,6 +18,8 @@
     "brand-strategy-and-identity",
     "animation"
   ],
+  "inProduction": true,
+  "inCampaigns": false,
   "featuredOnKolPage": false,
   "publishedOn": "2026-11-27",
   "title1": "Diagnosis",

@@ -105,6 +105,8 @@ content:
             label: Services
             type: reference
             options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}", multiple: true }
+          - { name: inProduction, label: Production, description: "Show this case study in the Featured work rail on the Production page, and tag it Production on its page.", type: boolean, default: false }
+          - { name: inCampaigns, label: Campaigns, description: "Show this case study in the Featured work rail on the Campaigns page, and tag it Campaigns on its page.", type: boolean, default: false }
           - name: productionAreas
             label: Production areas
             description: "Which Production pages show this project: MedTech video, Hospital video, Live, Immersive & interactive. Tick all that apply."
@@ -477,7 +479,7 @@ content:
           - { name: caseStudiesTitle, label: Case studies heading, type: string }
           - name: featuredCaseStudies
             label: Featured case studies
-            description: "Shown first in the case studies rail, in this order."
+            description: "Sub-category pages only: shown first in the case studies rail. Production and Campaigns show the case studies ticked Production or Campaigns on the case study itself."
             type: reference
             options: { collection: case-studies, search: projectTitle, value: "{fields.slug}", label: "{fields.clientName} | {fields.projectTitle}", multiple: true }
           - { name: showMicroStrip, label: Show every micro case study, description: "Production: a rail of all published micro case studies.", type: boolean, default: false }

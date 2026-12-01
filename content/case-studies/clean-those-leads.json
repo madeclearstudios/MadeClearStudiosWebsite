@@ -19,6 +19,8 @@
     "campaign-creative-and-concepts",
     "medical-film-and-documentary"
   ],
+  "inProduction": false,
+  "inCampaigns": true,
   "client": "radcare-medical-services",
   "featuredOnKolPage": true,
   "imageSlider": [

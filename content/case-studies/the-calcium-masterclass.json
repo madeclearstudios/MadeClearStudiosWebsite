@@ -19,6 +19,8 @@
     "kol-content",
     "platform-distribution-and-performance"
   ],
+  "inProduction": true,
+  "inCampaigns": false,
   "client": "shockwave-medical",
   "featuredOnKolPage": false,
   "imageSlider": [],
