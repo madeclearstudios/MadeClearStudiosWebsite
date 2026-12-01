@@ -346,3 +346,12 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 }
 .case-look .case-pullquote figcaption { margin-top: 1rem; padding-left: calc(1.5rem + 6px); text-align: left; }
 @media (max-width: 767px) { .case-look .case-pullquote blockquote { font-size: 1.4rem; } }
+/* Services page header: the h1 in the hub heading style, the two lines spaced, the link underlined */
+.case-look.services-page .services-hero_lead p + p { margin-top: 0.75rem; }
+.case-look.services-page .services-hero_lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.case-look.services-page .services-hero_lead a:hover { background: var(--st-yellow); color: #000; text-decoration: none; }
+/* The Services header sits outside <main>, so it gets the new-look heading here: Borna, sentence case, the hub h1 size */
+.case-look.services-page .services-hero h1 {
+  font-family: var(--st-head); text-transform: none; letter-spacing: -0.02em; color: var(--st-ink);
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1.18;
+}
