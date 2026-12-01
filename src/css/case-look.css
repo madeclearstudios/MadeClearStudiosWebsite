@@ -299,3 +299,22 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 .case-look .case-hub-tag { color: var(--st-ink); margin: 0; }
 .case-look .case-hub-tag a { color: inherit; text-decoration: none; }
 html.night-mode .case-look .case-hub-tag { color: #000; }
+/* Hub "Why it matters" section: body in the reading column, and a pull quote set large between its halves, in the
+   testimonial style (Clearface Bold Italic, yellow rule) */
+.case-look.hub-page .hub-why_body { max-width: 42rem; margin-left: auto; margin-right: auto; }
+.case-look.hub-page .hub-pullquote { max-width: 46rem; margin: 2.75rem auto; }
+.case-look.hub-page .hub-pullquote blockquote {
+  font-family: var(--st-serif); font-weight: 700; font-style: italic; font-size: 2rem; line-height: 1.3; letter-spacing: 0;
+  border-left: 6px solid var(--st-yellow); padding-left: 1.5rem; margin: 0;
+}
+.case-look.hub-page .hub-pullquote figcaption { margin-top: 1rem; padding-left: calc(1.5rem + 6px); color: var(--st-ink); }
+.case-look.hub-page .hub-pullquote_link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.case-look.hub-page .hub-pullquote_link:hover { background: var(--st-yellow); color: #000; text-decoration: none; }
+html.night-mode .case-look.hub-page .hub-pullquote figcaption { color: var(--light); }
+@media (max-width: 767px) { .case-look.hub-page .hub-pullquote blockquote { font-size: 1.5rem; } }
+/* A hub h1 written with [[highlighted]] words: the highlight sits on those words only */
+.case-look.hub-page .hub-hero_title .services-highlight { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Hub hero: the eyebrow chip centred above the heading; links in the Why section underlined */
+.case-look.hub-page .hub-hero .service-intro_title[data-chip]::before { margin-left: auto; margin-right: auto; }
+.case-look.hub-page .hub-why_body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.case-look.hub-page .hub-why_body a:hover { background: var(--st-yellow); color: #000; text-decoration: none; }

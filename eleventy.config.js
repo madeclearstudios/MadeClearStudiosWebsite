@@ -89,6 +89,16 @@ export default function (eleventyConfig) {
     .filter((h) => !h.parent && !h.draft)
     .filter((h) => [h, ...hubPages.filter((c) => c.parent === h.slug && !c.draft)]
       .some((page) => (page.groups || []).some((g) => (g.services || []).includes(slug)))));
+  // New-look headings: words in [[double brackets]] go on a yellow highlight block. With no brackets, the last word
+  // is highlighted (mode "last") or the whole text (mode "all"). Returns escaped HTML.
+  eleventyConfig.addFilter("hlText", (text = "", mode = "last") => {
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const t = esc(text || "");
+    if (/\[\[.+?\]\]/.test(t)) return t.replace(/\[\[(.+?)\]\]/g, '<span class="services-highlight">$1</span>');
+    if (mode === "all") return `<span class="services-highlight">${t}</span>`;
+    const i = t.trim().lastIndexOf(" ");
+    return i < 0 ? `<span class="services-highlight">${t}</span>` : `${t.slice(0, i)} <span class="services-highlight">${t.slice(i + 1)}</span>`;
+  });
   eleventyConfig.addFilter("whereNotIn", (items = [], key, values = []) => items.filter((i) => !values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludesAny", (items = [], key, values = []) => items.filter((i) => (i[key] || []).some((v) => values.includes(v))));
 

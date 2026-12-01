@@ -1,5 +1,5 @@
 {#- "Make it clear" enquiry form, shown above the footer. Its title is styled as a heading but is plain text, so every
-    page's own headings carry its topic; the Contact page sets formHeadingTag = "h1", as it is that page's title. Sent with Netlify Forms (form name "contact"), see js/contact-form.js. -#}
+    page's own headings carry its topic; the Contact page sets formHeadingTag = "h1", as it is that page's title. A page can set `formIntro` to replace the line under the title (hub pages do). Sent with Netlify Forms (form name "contact"), see js/contact-form.js. -#}
 <section class="section">
           <div class="container">
             <div class="grid _12-col t_flex t_vertical">
@@ -9,7 +9,7 @@
                   {%- set fh = formHeadingTag or "p" %}<{{ fh }} class="h2 relative">Make it clear</{{ fh }}>
                 </div>
                 <div class="max-w-210">
-                  <p class="text-size-xsmall">Describe your cardiology challenge. We&#x27;ll respond with how we&#x27;d approach it.</p>
+                  <p class="text-size-xsmall">{{ formIntro or "Describe your cardiology challenge. We'll respond with how we'd approach it." }}</p>
                 </div>
                 <div class="height-1-5 t_none"></div>
                 <div class="divider-vertical t_margin-negative"></div>

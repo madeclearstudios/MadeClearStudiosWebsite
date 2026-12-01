@@ -61,9 +61,17 @@ const eleventyExcludeFromCollections = true;
       <section class="section padding-3 hub-hero">
         <div class="container-medium">
           <div class="flex vertical gap-0-75 align-center text-align-center hub-hero_text">
-            <h1 class="h2 service-intro_title"{% if parentHub %} data-chip="{{ parentHub.title }}"{% endif %}><span class="services-highlight is-multiline highlight-tight">{{ hub.title }}</span></h1>
+            {%- set heroChip = parentHub.title if parentHub else hub.eyebrow %}
+            {#- The h1 is `heading` (words in [[brackets]] highlighted) or, without one, the title on a highlight block -#}
+            <h1 class="h2 service-intro_title hub-hero_title"{% if heroChip %} data-chip="{{ heroChip }}"{% endif %}>
+              {%- if hub.heading %}{{ hub.heading | hlText("all") | safe }}{% else %}<span class="services-highlight is-multiline highlight-tight">{{ hub.title }}</span>{% endif -%}
+            </h1>
             {#- As on service pages: the first paragraph in Clearface, the rest in Borna (.service-lead) -#}
             <div class="text-rich-text w-richtext service-lead">{{ hub.intro | safe }}</div>
+            {%- if hub.heroButton %}
+            <div class="height-0-5"></div>
+            <a href="/contact" class="button primary w-inline-block"><div>{{ hub.heroButton }}</div><div class="hover-button-blur"></div></a>
+            {%- endif %}
           </div>
           {%- if hub.showreel %}
           <div class="height-2"></div>
@@ -84,6 +92,29 @@ const eleventyExcludeFromCollections = true;
       </section>
 
       {#- What we make and who it's for: an answer-first paragraph that search engines and AI assistants can quote -#}
+      {#- Why this matters: the authority section, with a pull quote between its two halves -#}
+      {%- if hub.whyTitle or hub.whyBody %}
+      {%- set quoteCase = caseStudies | published | findBy("slug", hub.pullQuoteCaseStudy) if hub.pullQuoteCaseStudy else null %}
+      <section class="section padding-3 hub-why">
+        <div class="container-medium">
+          {%- if hub.whyTitle %}<h2 class="relative text-align-center">{{ hl(hub.whyTitle) }}</h2>
+          <div class="height-1-5"></div>{% endif %}
+          <div class="text-rich-text w-richtext hub-why_body">{{ hub.whyBody | safe }}</div>
+          {%- if hub.pullQuote %}
+          <figure class="hub-pullquote">
+            <blockquote>{{ hub.pullQuote }}</blockquote>
+            {%- if hub.pullQuoteAttribution %}
+            <figcaption class="text-size-xsmall font-600">
+              {%- if quoteCase %}<a href="/case-study/{{ quoteCase.slug }}" class="hub-pullquote_link">{{ hub.pullQuoteAttribution }}</a>{% else %}{{ hub.pullQuoteAttribution }}{% endif -%}
+            </figcaption>
+            {%- endif %}
+          </figure>
+          {%- endif %}
+          {%- if hub.whyBodyAfter %}<div class="text-rich-text w-richtext hub-why_body">{{ hub.whyBodyAfter | safe }}</div>{% endif %}
+        </div>
+      </section>
+      {%- endif %}
+
       {%- if hub.answerFirst %}
       <section class="section padding-3 hub-answer">
         <div class="container-medium">
@@ -156,7 +187,7 @@ const eleventyExcludeFromCollections = true;
               {%- endif %}
               <h3 class="hub-sub_title">{{ sub.title }}</h3>
               <p>{{ (sub.cardText or (sub.intro | striptags)) | metaDescription(420) }}</p>
-              <a href="/{{ sub.path }}" class="hub-sub_more"><span class="hub-sub_more-text">Find out more</span><span class="visually-hidden"> about {{ sub.title }}</span></a>
+              <a href="/{{ sub.path }}" class="hub-sub_more"><span class="hub-sub_more-text">{{ sub.cardLinkLabel or "Find out more" }}</span><span class="visually-hidden"> about {{ sub.title }}</span></a>
             </li>
             {%- endif %}{% endfor %}
           </ul>
@@ -179,6 +210,10 @@ const eleventyExcludeFromCollections = true;
       <section class="section padding-5" id="case-studies">
         <div class="container">
           <h2 class="relative text-align-center">{{ hl(hub.caseStudiesTitle or "Case studies") }}</h2>
+          {%- if hub.caseStudiesIntro %}
+          <div class="height-1"></div>
+          <p class="hub-subgrid_intro">{{ hub.caseStudiesIntro }}</p>
+          {%- endif %}
           <div class="height-2"></div>
         </div>
         {% include "work-rail.njk" %}
@@ -225,7 +260,7 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.faqs and hub.faqs.length %}
       <div class="section padding-3 bg-brand height-transition">
         <div class="container-medium">
-          <h2 class="relative service-faq-heading">FAQ</h2>
+          <h2 class="relative service-faq-heading">{% if hub.faqTitle %}{{ hl(hub.faqTitle) }}{% else %}FAQ{% endif %}</h2>
           <div class="height-1"></div>
           <div class="faq-list service-faq">
             {%- for faq in hub.faqs %}
@@ -246,6 +281,7 @@ const eleventyExcludeFromCollections = true;
 
       <div class="border-1 bg-cream">
         <div class="form-wrapper">
+          {%- set formIntro = hub.formIntro %}
           {% include "enquiry-form.njk" %}
         </div>
       </div>
