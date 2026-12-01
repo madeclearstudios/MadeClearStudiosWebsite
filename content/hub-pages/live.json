@@ -3,7 +3,7 @@
   "slug": "live",
   "parent": "production",
   "draft": false,
-  "hidden": true,
+  "hidden": false,
   "metaTitle": "Live cases, webinars and congress production | Made Clear",
   "metaDescription": "Live case filming and broadcast, KOL webinars from our London studio, and congress production at TCT, EuroPCR, ESC and CIRSE, for medtech education teams.",
   "heading": "Live cases and [[congress]] production",

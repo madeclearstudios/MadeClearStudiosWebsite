@@ -35,6 +35,11 @@
       <div class="container site-menu_inner">
         <nav class="site-menu_nav" aria-label="Main">
           <ul role="list" class="site-menu_list">
+            {#- The two hubs side by side on one row, above About -#}
+            <li class="site-menu_item site-menu_item--pair">
+              <a href="/production"{{ current("/production") }} class="site-menu_link">Production</a>
+              <a href="/campaigns"{{ current("/campaigns") }} class="site-menu_link">Campaigns</a>
+            </li>
             {%- for item in [
               { url: "/about", label: "About" },
               { url: "/services", label: "Services" },
@@ -45,13 +50,6 @@
             ] %}
             <li class="site-menu_item">
               <a href="{{ item.url }}"{{ current(item.url) }} class="site-menu_link">{{ item.label }}</a>
-              {%- if item.url == "/services" %}
-              <ul role="list" class="site-menu_sub">
-                {%- for cat in serviceCategories | published %}
-                <li><a href="/services#{{ cat.slug }}" class="site-menu_sublink">{{ cat.name }}</a></li>
-                {%- endfor %}
-              </ul>
-              {%- endif %}
             </li>
             {%- endfor %}
           </ul>
