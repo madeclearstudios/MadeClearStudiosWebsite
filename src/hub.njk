@@ -131,8 +131,20 @@ const eleventyExcludeFromCollections = true;
         <div class="container">
           <h2 class="relative text-align-center">{{ hl(hub.journeyTitle or "How it runs") }}</h2>
           <div class="height-1-5"></div>
-          <ol role="list" class="hub-journey_steps">
-            {%- for step in hub.journey %}<li><span class="text-size-xsmall font-600 hub-journey_num">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span><span class="h3">{{ step }}</span></li>{% endfor %}
+          {#- Each step a Home-style panel with a number badge: title, text and an optional link (strings still work) -#}
+          <ol role="list" class="hub-cards hub-steps">
+            {%- for step in hub.journey %}
+            {%- set stepTitle = step.title if step.title else step %}
+            {%- set stepTag = "a" if step.link else "div" %}
+            <li>
+              <{{ stepTag }}{% if step.link %} href="{{ step.link }}"{% endif %} class="hub-card home-service-panel{{ ' w-inline-block' if step.link }}">
+                <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
+                <h3>{{ stepTitle }}</h3>
+                {%- if step.text %}<p>{{ step.text }}</p>{% endif %}
+                {%- if step.link %}<span class="hub-card_more">{{ step.linkLabel or "Find out more" }} <span aria-hidden="true">→</span></span>{% endif %}
+              </{{ stepTag }}>
+            </li>
+            {%- endfor %}
           </ol>
         </div>
       </section>
@@ -251,6 +263,7 @@ const eleventyExcludeFromCollections = true;
           </div>
           <div class="height-4 t_height-2 m_height-1-5"></div>
           <div id="testimonial-slider" class="container-small">
+            {%- set testimonialFirst = hub.testimonialClient %}
             {% include "testimonials.njk" %}
           </div>
         </div>

@@ -463,7 +463,16 @@ content:
           - { name: showreel, label: Showreel, description: "A YouTube link, shown beside the intro.", type: string }
           - { name: showreelThumbnail, label: Showreel cover image, description: "Empty uses YouTube's own.", type: image }
           - { name: journeyTitle, label: Steps title, description: "e.g. How a campaign runs.", type: string }
-          - { name: journey, label: Steps, description: "e.g. Strategy, Creative, Distribution.", type: string, list: true }
+          - name: journey
+            label: Steps
+            description: "e.g. Strategy, Creative, Production, Distribution. Each a numbered panel."
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Step, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: link, label: Link, description: "Optional, e.g. /production", type: string }
+              - { name: linkLabel, label: Link text, description: "Empty shows Find out more.", type: string }
           - name: groups
             label: Service line groups
             type: object
@@ -500,8 +509,8 @@ content:
           - { name: imagesTitle, label: Photos heading, description: "e.g. Behind the scenes, or Image references. Empty hides the section.", type: string }
           - { name: images, label: Photos, type: image, list: true }
           - name: testimonialClient
-            label: Testimonial
-            description: "The client whose testimonial shows on this page."
+            label: Testimonial first
+            description: "The client whose testimonial opens the slider on this page."
             type: reference
             options: { collection: clients, search: name, value: "{fields.slug}", label: "{fields.name}" }
           - { name: faqTitle, label: FAQ heading, description: "Empty shows FAQ.", type: string }
