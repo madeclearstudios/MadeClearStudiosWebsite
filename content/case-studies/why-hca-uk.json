@@ -5,6 +5,20 @@
   "draft": false,
   "archived": false,
   "overview": "A series of short films for HCA Healthcare UK that answer the question every private patient asks before they book: why here? Shot across ten hospitals, a research institute and the people inside them, for HCA's website, social channels and patient communications.",
+  "stats": [
+    {
+      "number": "18",
+      "text": "hospital sites filmed"
+    },
+    {
+      "number": "60",
+      "text": "hours of footage captured"
+    },
+    {
+      "number": "14",
+      "text": "films produced"
+    }
+  ],
   "year": 2026,
   "month": "March",
   "coverPhoto": "/images/uploads/Why HCA Case Study.webp",
