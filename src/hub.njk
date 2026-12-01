@@ -57,26 +57,23 @@ const eleventyExcludeFromCollections = true;
     <main class="main">
 
       {#- Hero: the title, the values-led intro and a Contact us button; the showreel beside them when there is one -#}
-      <section class="section padding-3 service-intro hub-hero">
-        <div class="container">
-          <div class="grid _12-col gap-1 t_flex t_vertical">
-            <div class="{{ '_5-col' if hub.showreel else '_8-col' }} flex vertical gap-2 align-start t_gap-1-5">
-              <div class="flex vertical gap-0-75 align-start">
-                <h1 class="h2 service-intro_title"{% if parentHub %} data-chip="{{ parentHub.title }}"{% endif %}><span class="services-highlight is-multiline highlight-tight">{{ hub.title }}</span></h1>
-                <div class="text-rich-text w-richtext service-lead">{{ hub.intro | safe }}</div>
-              </div>
-              <a href="/contact" class="button primary w-inline-block"><div>Contact us</div><div class="hover-button-blur"></div></a>
+      <section class="section padding-3 hub-hero">
+        <div class="container-medium">
+          <div class="flex vertical gap-2 align-start t_gap-1-5">
+            <div class="flex vertical gap-0-75 align-start">
+              <h1 class="h2 service-intro_title"{% if parentHub %} data-chip="{{ parentHub.title }}"{% endif %}><span class="services-highlight is-multiline highlight-tight">{{ hub.title }}</span></h1>
+              <div class="text-rich-text w-richtext service-lead">{{ hub.intro | safe }}</div>
             </div>
-            {%- if hub.showreel %}
-            <div class="_7-col">
-              <a href="#" class="lightbox-video _16x9 w-inline-block w-lightbox hub-showreel" aria-label="Play the showreel">
-                <img src="{{ hub.showreelThumbnail or ({ link: hub.showreel } | videoThumbnail) }}" loading="lazy" alt="" class="video-thumbnail">
-                <div class="absolute width-5 w-embed"><svg viewbox="0 0 1600 1600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M800 40C380.8 40 40 380.8 40 800C40 1219.2 380.8 1560 800 1560C1219.2 1560 1560 1219.2 1560 800C1560 380.8 1219.2 40 800 40ZM1044.8 838.4L686.4 1076.8C655.999 1097.6 614.4 1075.2 614.4 1038.4V561.599C614.4 524.796 655.999 502.401 686.4 523.197L1044.8 761.597C1072 779.196 1072 820.8 1044.8 838.4Z" fill="currentColor"></path></svg></div>
-                <script type="application/json" class="w-json">{{ hub.showreel | lightboxJson | safe }}</script>
-              </a>
-            </div>
-            {%- endif %}
+            <a href="/contact" class="button primary w-inline-block"><div>Contact us</div><div class="hover-button-blur"></div></a>
           </div>
+          {%- if hub.showreel %}
+          <div class="height-2"></div>
+          <a href="#" class="lightbox-video _16x9 w-inline-block w-lightbox hub-showreel" aria-label="Play the showreel">
+            <img src="{{ hub.showreelThumbnail or ({ link: hub.showreel } | videoThumbnail) }}" loading="lazy" alt="" class="video-thumbnail">
+            <div class="absolute width-5 w-embed"><svg viewbox="0 0 1600 1600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M800 40C380.8 40 40 380.8 40 800C40 1219.2 380.8 1560 800 1560C1219.2 1560 1560 1219.2 1560 800C1560 380.8 1219.2 40 800 40ZM1044.8 838.4L686.4 1076.8C655.999 1097.6 614.4 1075.2 614.4 1038.4V561.599C614.4 524.796 655.999 502.401 686.4 523.197L1044.8 761.597C1072 779.196 1072 820.8 1044.8 838.4Z" fill="currentColor"></path></svg></div>
+            <script type="application/json" class="w-json">{{ hub.showreel | lightboxJson | safe }}</script>
+          </a>
+          {%- endif %}
         </div>
       </section>
 
@@ -139,15 +136,17 @@ const eleventyExcludeFromCollections = true;
         <div class="container">
           <h2 class="relative text-align-center">What we <span class="services-highlight">produce</span></h2>
           <div class="height-1-5"></div>
-          <ul role="list" class="hub-cards">
+          <ul role="list" class="hub-subgrid">
             {%- for slug in hub.subPages %}{% set sub = hubPages | findBy("slug", slug) %}{% if sub and not sub.draft %}
-            <li>
-              <a href="/{{ sub.path }}" class="hub-card home-service-panel w-inline-block">
-                <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
-                <h3>{{ sub.title }}</h3>
-                <p>{{ (sub.cardText or (sub.intro | striptags)) | metaDescription(150) }}</p>
-                <span class="hub-card_more">Find out more <span aria-hidden="true">→</span></span>
-              </a>
+            <li class="hub-sub">
+              {%- if sub.cardImage %}
+              <img src="{{ sub.cardImage }}" loading="lazy" alt="{{ sub.title }}" class="hub-sub_img" style="object-position: {{ imageFocus[sub.cardImage] or '50% 50%' }}">
+              {%- else %}
+              <div class="hub-sub_img media-placeholder">Photo</div>
+              {%- endif %}
+              <h3 class="hub-sub_title">{{ sub.title }}</h3>
+              <p>{{ (sub.cardText or (sub.intro | striptags)) | metaDescription(320) }}</p>
+              <a href="/{{ sub.path }}" class="button primary w-inline-block hub-sub_button"><div>Find out more<span class="visually-hidden"> about {{ sub.title }}</span></div><div class="hover-button-blur"></div></a>
             </li>
             {%- endif %}{% endfor %}
           </ul>

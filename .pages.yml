@@ -443,6 +443,7 @@ content:
           - { name: metaDescription, label: Search description, description: "About 155 characters at most.", type: text }
           - { name: intro, label: Intro (values-led), description: "The opening under the title (Alanna).", type: rich-text, options: { format: html } }
           - { name: cardText, label: Card text, description: "One line for this page's card on the Production page. Empty uses the start of the intro.", type: text }
+          - { name: cardImage, label: Card image, description: "The photo on this page's card on the Production page. Empty shows a placeholder.", type: image }
           - { name: answerFirst, label: What we make and who it's for, description: "Answer-first: start with one plain sentence that says what this is.", type: rich-text, options: { format: html } }
           - { name: showreel, label: Showreel, description: "A YouTube link, shown beside the intro.", type: string }
           - { name: showreelThumbnail, label: Showreel cover image, description: "Empty uses YouTube's own.", type: image }

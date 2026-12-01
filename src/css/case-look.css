@@ -258,3 +258,20 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 .case-look .hub-card.home-service-panel,
 .services-page.case-look .services-az_card.home-service-panel,
 .services-page.case-look .services-signpost.home-service-panel { aspect-ratio: auto; }
+/* Hub hero in one column: title and intro stacked above the showreel (Dec 2026) */
+.case-look.hub-page .hub-hero .service-lead p { max-width: 42rem; }
+/* Production's sub-category cards: a plain four-column grid (no panel, no hover), photo, title at h2 size,
+   text and a Find out more button. Four across on desktop, 2 x 2 on tablets (never a lone card), one on phones */
+.case-look.hub-page .hub-subgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.case-look.hub-page .hub-sub { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.case-look.hub-page .hub-sub_img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: var(--st-line); }
+.case-look.hub-page .hub-sub_img.media-placeholder { display: grid; place-items: center; }
+.case-look.hub-page .hub-sub .hub-sub_title { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.18; letter-spacing: -0.02em; }
+.case-look.hub-page .hub-sub p { flex: 1; }
+.case-look.hub-page .hub-sub_button { margin-top: 0.25rem; }
+@media screen and (max-width: 1199px) {
+  .case-look.hub-page .hub-subgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 599px) {
+  .case-look.hub-page .hub-subgrid { grid-template-columns: 1fr; }
+}
