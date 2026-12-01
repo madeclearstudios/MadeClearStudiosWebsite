@@ -2,7 +2,7 @@
   "clientName": "Shockwave Medical",
   "projectTitle": "The CALC Agency",
   "slug": "calc-agency",
-  "draft": true,
+  "draft": false,
   "archived": false,
   "order": 99,
   "overview": "A film-noir VR experience for Shockwave Medical that turns the four-part CALC checklist for calcified coronary lesions into a detective's office physicians can walk around and remember. Launched at EuroPCR 2026, winner of RX Club's VR prize the same year. ",
