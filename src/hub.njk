@@ -151,7 +151,34 @@ const eleventyExcludeFromCollections = true;
       {%- endif %}
 
       {#- Service lines, in groups (Campaigns: Strategy, Creative, Distribution; sub-categories: one group) -#}
-      {%- for group in hub.groups or [] %}
+      {#- combineGroups: every group's service lines in one numbered grid under one heading (combinedGroupsTitle),
+          with no group headings (Campaigns: "How a campaign runs", Strategy then Creative then Distribution) -#}
+      {%- if hub.combineGroups and not hub.hideGroups %}
+      {%- set allGroupSlugs = [] %}
+      {%- for group in hub.groups or [] %}{% for s in group.services or [] %}{% set allGroupSlugs = (allGroupSlugs.push(s), allGroupSlugs) %}{% endfor %}{% endfor %}
+      <section class="section padding-3 hub-group hub-group--combined">
+        <div class="container">
+          {%- if hub.combinedGroupsTitle %}<h2 class="relative text-align-center">{{ hl(hub.combinedGroupsTitle) }}</h2>
+          <div class="height-1-5"></div>{% endif %}
+          <ul role="list" class="hub-cards">
+            {%- set cardNo = 0 %}
+            {%- for s in allGroupSlugs %}{% set svcItem = services | published | findBy("slug", s) %}{% if svcItem %}{% set cardNo = cardNo + 1 %}
+            <li>
+              <a href="{{ ('/services/' + svcItem.slug) if (svcItem.hasPage and not svcItem.hidden) else ('/services#' + svcItem.slug) }}" class="hub-card home-service-panel w-inline-block">
+                <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + cardNo) if cardNo < 10 else cardNo }}</span>
+                <h3>{{ svcItem.name }}</h3>
+                <p>{{ svcItem.shortDescription | metaDescription(150) }}</p>
+                <span class="hub-card_more">Find out more <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            {%- endif %}{% endfor %}
+          </ul>
+        </div>
+      </section>
+      {%- endif %}
+
+      {#- hideGroups hides these sections but keeps the groups, which tag each service with its hub on the Services page -#}
+      {%- for group in (hub.groups if not (hub.hideGroups or hub.combineGroups) else []) or [] %}
       {%- set groupServices = services | published | whereIn("slug", group.services or []) %}
       {%- if groupServices.length %}
       <section class="section padding-3 hub-group">
