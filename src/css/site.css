@@ -1204,7 +1204,7 @@ html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem;
   min-height: calc(100% - 5rem); padding-top: 2rem; padding-bottom: 4rem; align-items: center;
 }
-.site-menu_list, .site-menu_sub { list-style: none; margin: 0; padding: 0; }
+.site-menu_list { list-style: none; margin: 0; padding: 0; }
 .site-menu_item { border-top: 1px solid rgba(255, 255, 255, 0.35); }
 .site-menu_item:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
 .site-menu_item { margin: 0; }
@@ -1214,12 +1214,9 @@ html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
   font-family: var(--_typography---font--headings-primary);
   font-size: var(--_typography---titles--h1); font-weight: 700; letter-spacing: .1875rem; text-transform: uppercase; line-height: 1.6;
 }
-.site-menu_sub { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: -0.5rem 0 1.1rem; }
-.site-menu_sublink { color: rgba(255, 255, 255, 0.75); text-decoration: none; font-size: var(--_typography---text--xsmall); font-weight: 600; letter-spacing: .11rem; }
-.site-menu_link, .site-menu_sublink { transition: color 0.2s ease; }
-.site-menu_link:hover, .site-menu_link:focus-visible, .site-menu_link[aria-current="page"],
-.site-menu_sublink:hover, .site-menu_sublink:focus-visible { color: #ff0; }
-.site-menu_link:focus-visible, .site-menu_sublink:focus-visible { outline: none; }
+.site-menu_link { transition: color 0.2s ease; }
+.site-menu_link:hover, .site-menu_link:focus-visible, .site-menu_link[aria-current="page"] { color: #ff0; }
+.site-menu_link:focus-visible { outline: none; }
 .site-menu_contact { justify-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 .site-menu_contact p { color: #fff; font-size: var(--_typography---text--small); line-height: 1.9; }
 .site-menu_contact a:not(.button) { color: #fff; text-decoration: none; }
@@ -1242,14 +1239,6 @@ html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   .site-menu, .menu-open .site-menu { transition: none; }
 }
-/* Phones and tablets: the service categories sit under Services as an indented tree */
-@media screen and (max-width: 991px) {
-  .site-menu_sub { flex-direction: column; flex-wrap: nowrap; gap: 0; margin: -0.4rem 0 1rem 0.35rem; padding-left: 1rem; border-left: 1px solid rgba(255, 255, 255, 0.35); }
-  .site-menu_sub li { position: relative; }
-  .site-menu_sub li::before { content: ""; position: absolute; left: -1rem; top: 50%; width: 0.65rem; border-top: 1px solid rgba(255, 255, 255, 0.35); }
-  .site-menu_sublink { display: inline-block; padding: 0.45rem 0; font-size: var(--_typography---text--small); }
-}
-
 /* About page: the "About" and "Our philosophy" titles stay in place on desktop while their copy scrolls past
    (.about-page gives the page wrapper overflow: clip so sticky works) */
 @media screen and (min-width: 992px) {
@@ -1348,3 +1337,10 @@ html.night-mode .work-tile_logo { filter: invert(1) grayscale(1); }
 /* "See the project" link under a testimonial's name (clients' testimonialLink): highlighter on hover */
 .testimonial-link { display: inline-block; margin-top: 0.75rem; color: inherit; text-decoration: none; }
 .testimonial-link:hover .service-name-highlight, .testimonial-link:focus-visible .service-name-highlight { background-size: 100% 100%; }
+
+/* Menu: Production and Campaigns side by side on the first row, split by a vertical line so they read as two
+   separate offerings */
+.site-menu_item--pair { display: flex; }
+.site-menu_item--pair .site-menu_link { flex: 1 1 0; min-width: 0; }
+.site-menu_item--pair .site-menu_link + .site-menu_link { border-left: 1px solid rgba(255, 255, 255, 0.35); padding-left: 2rem; }
+@media screen and (max-width: 767px) { .site-menu_item--pair .site-menu_link + .site-menu_link { padding-left: 1rem; } }
