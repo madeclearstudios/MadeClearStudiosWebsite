@@ -5,47 +5,89 @@
   "draft": false,
   "hidden": true,
   "metaTitle": "VR, 3D and interactive medtech content | Made Clear",
-  "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>",
-  "answerFirst": "<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>",
+  "metaDescription": "VR, 3D and interactive medtech content: KOL-led VR experiences, 3D models and sales tools for congress stands and field teams. We run the headsets too.",
+  "heading": "VR, 3D and interactive [[content]]",
+  "intro": "<p>Some things are easier to understand from the inside. We build VR, 3D and interactive experiences that put a clinician inside the anatomy and the procedure, and we run the headsets on the stand as well.</p>",
+  "heroButton": "Tell us what they need to experience",
+  "cardText": "VR, 3D and interactive content that puts a clinician inside the procedure. Our CALC Agency VR won the Rx Club's VR prize.",
+  "cardImage": "/images/uploads/webflow/69fc7f4f7ff1d45decc6ad97_0S7A0342-Enhanced-NR.jpg",
+  "cardLinkLabel": "See immersive and interactive",
+  "whyTitle": "What we make and [[who]] it's for",
+  "whyBody": "<p>We make VR medical experiences, 3D product and procedure experiences, interactive sales tools and campaign microsites for medtech companies. They're for product managers who need clinicians to understand how a device works, and marketing teams who want something worth stopping for on a congress stand and something reps can take into a hospital. Our VR work includes The Curious Case of Coronary Calcium, a 25-minute experience used at international congresses and by commercial teams, and The CALC Agency, which launched at EuroPCR 2026 and won the Rx Club's VR prize.</p>",
+  "pullQuote": "“I knew the data. But watching this, I believed it.”",
+  "pullQuoteAttribution": "A cardiologist after The Curious Case of Coronary Calcium, our VR experience for Shockwave",
+  "pullQuoteCaseStudy": "the-curious-case-of-coronary-calcium",
+  "whyBodyAfter": "",
+  "answerFirst": "",
   "journeyTitle": "",
   "journey": [],
   "groups": [
     {
-      "title": "Service lines",
+      "title": "What's [[included]]",
       "intro": "",
       "services": [
         "vr-experiences",
         "animation",
         "web-and-interactive-content"
+      ],
+      "summaries": [
+        {
+          "service": "vr-experiences",
+          "text": "Immersive films and simulations, presented by KOLs, that put a physician inside the artery."
+        },
+        {
+          "service": "animation",
+          "text": "Mechanism of action animation, 3D procedure animation and 3D product models."
+        },
+        {
+          "service": "web-and-interactive-content",
+          "text": "Microsites, touchscreen sales tools and 3D product explorers that keep a campaign working after launch."
+        }
       ]
     }
   ],
   "subPages": [],
   "productionArea": "immersive-interactive",
   "featuredCaseStudies": [],
-  "caseStudiesTitle": "Case studies",
+  "caseStudiesTitle": "Recent [[work]]",
   "showMicroStrip": false,
   "showreel": "https://youtu.be/-ST3BlL5ITc",
-  "imagesTitle": "Image references",
+  "imagesTitle": "",
   "images": [],
   "testimonialClient": "orsif",
+  "showreelThumbnail": "/images/8-1.jpg",
+  "caseStudiesIntro": "VR, 3D and interactive work for medtech companies.",
+  "hideTestimonials": true,
+  "faqTitle": "Questions we get [[asked]]",
+  "formIntro": "Tell us who needs to experience it, where and when. We'll come back with questions and a plan.",
   "faqs": [
     {
-      "question": "Lorem ipsum dolor sit amet?",
-      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "question": "What is a VR medical experience?",
+      "answer": "<p>An immersive film or simulation, viewed in a headset, that takes a physician inside the anatomy and the procedure. Ours are built around a real clinical case and presented by KOLs.</p>"
     },
     {
-      "question": "Consectetur adipiscing elit sed do?",
-      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "question": "Can you run VR on a congress stand?",
+      "answer": "<p>Yes. We supply the headsets and run the sessions. At EuroPCR 2026 we pushed the final build of The CALC Agency to six headsets remotely and kept three in use while three charged. At CIRSE 2026 we ran ten VR sessions for Shockwave Medical.</p>"
     },
     {
-      "question": "Eiusmod tempor incididunt ut labore?",
-      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+      "question": "Can reps use it in hospitals?",
+      "answer": "<p>Yes. We build versions that field reps can take on hospital visits, as well as the congress version.</p>"
+    },
+    {
+      "question": "How long should a VR experience be?",
+      "answer": "<p>It depends on where it's used. Dottering to Shocking, a training experience for the Shockwave E8 catheter, runs for ten minutes. The Curious Case of Coronary Calcium runs for 25.</p>"
+    },
+    {
+      "question": "How do you keep it clinically accurate?",
+      "answer": "<p>We script with KOLs and plan medical affairs review in from the start, so the anatomy, the device and the procedure are checked before the build is finished.</p>"
+    },
+    {
+      "question": "Do you build interactive sales tools?",
+      "answer": "<p>Yes. Touchscreen and desktop tools for reps and booths, including 3D cath lab scenes, product explorers, procedure modules and evidence libraries, with a content system so you can update them without a new build.</p>"
+    },
+    {
+      "question": "Can you build the stand around the experience?",
+      "answer": "<p>Yes. For The CALC Agency at EuroPCR 2026, we designed the stand around the experience and brought it to life on the congress floor.</p>"
     }
-  ],
-  "showreelThumbnail": "/images/8-1.jpg",
-  "cardText": "VR, 3D and interactive content that puts a clinician inside the procedure. Our CALC Agency VR won the Rx Club's VR prize.",
-  "cardImage": "",
-  "cardLinkLabel": "See immersive and interactive"
+  ]
 }

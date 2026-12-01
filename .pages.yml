@@ -317,6 +317,8 @@ content:
           - { name: testimonial, label: Testimonial, description: "Leave empty to keep this client out of the testimonial sliders.", type: text }
           - { name: authorRoleLine1, label: Testimonial author, type: string }
           - { name: authorRoleLine2, label: Author role, type: string }
+          - { name: testimonialLink, label: Testimonial links to, description: "Optional, e.g. /case-study/philips-ice-in-the-heart. Adds See the project under the name.", type: string }
+          - { name: testimonialHubsOnly, label: Placeholder (hidden hub pages only), description: "Tick while the quote waits for sign-off: it then only shows on the hidden hub pages, not on Home, About or Services.", type: boolean, default: false }
           - name: experts
             label: KOLs
             description: "The KOL count shown on the KOL page."
@@ -473,6 +475,7 @@ content:
           - { name: cardText, label: Card text, description: "One line for this page's card on the Production page. Empty uses the start of the intro.", type: text }
           - { name: cardImage, label: Card image, description: "The photo on this page's card on the Production page. Empty shows a placeholder.", type: image }
           - { name: cardLinkLabel, label: Card link text, description: "e.g. See live production. Empty shows Find out more.", type: string }
+          - { name: answerFirstTitle, label: What we make heading, description: "Empty shows What we make and who it's for. [[Brackets]] mark the highlight.", type: string }
           - { name: answerFirst, label: What we make and who it's for, description: "Answer-first: start with one plain sentence that says what this is.", type: rich-text, options: { format: html } }
           - { name: showreel, label: Showreel, description: "A YouTube link, shown beside the intro.", type: string }
           - { name: showreelThumbnail, label: Showreel cover image, description: "Empty uses YouTube's own.", type: image }
@@ -501,6 +504,17 @@ content:
                 label: Service lines
                 type: reference
                 options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}", multiple: true }
+              - name: summaries
+                label: Card summaries for this page
+                description: "Optional: replaces a service's shared summary on this page only."
+                type: object
+                list: true
+                fields:
+                  - name: service
+                    label: Service line
+                    type: reference
+                    options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}" }
+                  - { name: text, label: Summary, type: text }
           - name: subPages
             label: Sub-category cards
             description: "Production only: the pages shown as cards."
@@ -525,6 +539,7 @@ content:
           - { name: showMicroStrip, label: Show every micro case study, description: "Production: a rail of all published micro case studies.", type: boolean, default: false }
           - { name: imagesTitle, label: Photos heading, description: "e.g. Behind the scenes, or Image references. Empty hides the section.", type: string }
           - { name: images, label: Photos, type: image, list: true }
+          - { name: hideTestimonials, label: Hide the testimonials, description: "e.g. when the pull quote carries the page.", type: boolean, default: false }
           - name: testimonialClient
             label: Testimonial first
             description: "The client whose testimonial opens the slider on this page."
