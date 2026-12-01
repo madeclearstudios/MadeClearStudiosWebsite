@@ -36,6 +36,7 @@ const eleventyExcludeFromCollections = true;
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
   {% include "schema/site.njk" %}
+  <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
   {%- set parentHub = hubPages | findBy("slug", hub.parent) if hub.parent else null %}
   {%- if hub.faqs and hub.faqs.length %}
   <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": hub.faqs | faqSchema } | dump | replace("<", "\\u003c") | safe }}</script>
@@ -59,12 +60,10 @@ const eleventyExcludeFromCollections = true;
       {#- Hero: the title, the values-led intro and a Contact us button; the showreel beside them when there is one -#}
       <section class="section padding-3 hub-hero">
         <div class="container-medium">
-          <div class="flex vertical gap-2 align-start t_gap-1-5">
-            <div class="flex vertical gap-0-75 align-start">
-              <h1 class="h2 service-intro_title"{% if parentHub %} data-chip="{{ parentHub.title }}"{% endif %}><span class="services-highlight is-multiline highlight-tight">{{ hub.title }}</span></h1>
-              <div class="text-rich-text w-richtext service-lead">{{ hub.intro | safe }}</div>
-            </div>
-            <a href="/contact" class="button primary w-inline-block"><div>Contact us</div><div class="hover-button-blur"></div></a>
+          <div class="flex vertical gap-0-75 align-center text-align-center hub-hero_text">
+            <h1 class="h2 service-intro_title"{% if parentHub %} data-chip="{{ parentHub.title }}"{% endif %}><span class="services-highlight is-multiline highlight-tight">{{ hub.title }}</span></h1>
+            {#- As on service pages: the first paragraph in Clearface, the rest in Borna (.service-lead) -#}
+            <div class="text-rich-text w-richtext service-lead">{{ hub.intro | safe }}</div>
           </div>
           {%- if hub.showreel %}
           <div class="height-2"></div>
@@ -161,6 +160,7 @@ const eleventyExcludeFromCollections = true;
       {%- set areaMicros = (microCaseStudies | published | rejectattr("hidden") | whereIncludesAny("productionAreas", [hub.productionArea]) | newestFirst) if hub.productionArea else [] %}
       {%- set railCases = chosen.concat(areaCases | whereNotIn("slug", hub.featuredCaseStudies or [])) if hub.featuredCaseStudies and hub.featuredCaseStudies.length else areaCases %}
       {%- set railMicros = areaMicros %}
+      {%- set railCaseYears = true %}
       {%- if railCases.length or railMicros.length %}
       <section class="section padding-5" id="case-studies">
         <div class="container">
@@ -171,22 +171,7 @@ const eleventyExcludeFromCollections = true;
       </section>
       {%- endif %}
 
-      {#- Production hub: every published micro case study (congresses, hospitals, filming days), newest first -#}
-      {%- if hub.showMicroStrip %}
-      {%- set railCases = [] %}
-      {%- set railMicros = microCaseStudies | published | rejectattr("hidden") | newestFirst %}
-      {%- if railMicros.length %}
-      <section class="section padding-5">
-        <div class="container">
-          <h2 class="relative text-align-center">Congresses, hospitals and <span class="services-highlight">filming days</span></h2>
-          <div class="height-2"></div>
-        </div>
-        {% include "work-rail.njk" %}
-      </section>
-      {%- endif %}
-      {%- endif %}
-
-      {#- Behind the scenes / image references: stills and BTS photos (placeholders until photos are added) -#}
+      {#- Behind the scenes / image references: stills and BTS photos (only when the page has an images title) -#}
       {%- if hub.imagesTitle %}
       <section class="section padding-3">
         <div class="container">
@@ -207,26 +192,20 @@ const eleventyExcludeFromCollections = true;
       </section>
       {%- endif %}
 
-      {#- Testimonial in context: one client's quote, styled as on Home -#}
-      {%- set quoteClient = clients | published | findBy("slug", hub.testimonialClient) if hub.testimonialClient else null %}
-      {%- if quoteClient and quoteClient.testimonial %}
-      <section class="section padding-5 case-testimonial">
+      {#- Testimonials: the Home page slider ("What our clients say"), every client testimonial -#}
+      <section class="section padding-5 overflow-hidden">
         <div class="container-medium">
-          <div class="max-w-440 margin-0-auto">
-            <div class="flex vertical gap-4 t_gap-1-5 text-align-center align-center">
-              <blockquote class="text-align-center">{{ quoteClient.testimonial }}</blockquote>
-              <figcaption class="flex vertical align-center gap-2 t_gap-1-5">
-                <div class="flex vertical align-center text-align-center">
-                  <div class="h3">{{ quoteClient.authorRoleLine1 }}</div>
-                  <div class="text-size-xsmall text-italicize-italic font-500">{{ quoteClient.authorRoleLine2 }}</div>
-                  <div class="text-size-xsmall text-italicize-italic font-500">{{ quoteClient.name }}</div>
-                </div>
-              </figcaption>
+          <div class="flex justify-center">
+            <div class="flex vertical align-center text-align-center relative">
+              <h2 class="h2">What our <span class="services-highlight">clients say</span></h2>
             </div>
+          </div>
+          <div class="height-4 t_height-2 m_height-1-5"></div>
+          <div id="testimonial-slider" class="container-small">
+            {% include "testimonials.njk" %}
           </div>
         </div>
       </section>
-      {%- endif %}
 
       {#- FAQ, in the site-wide FAQ style; also FAQPage structured data in the head -#}
       {%- if hub.faqs and hub.faqs.length %}
@@ -267,5 +246,46 @@ const eleventyExcludeFromCollections = true;
   <script src="/js/contact-form.js" type="text/javascript"></script>
   <script src="/js/work-rail.js" defer></script>
   <script src="/js/faq.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    /* Testimonials Slider START */
+    const testimonialsSliderParent = document.querySelector('#testimonial-slider');
+    if (testimonialsSliderParent) {
+      const items = testimonialsSliderParent.querySelectorAll('.testimonial-item');
+      if (items.length > 2) {
+        testimonialsSliderParent.className = 'splide';
+        const track = testimonialsSliderParent.children[0];
+        const list = track && track.children[0];
+        if (track && list) {
+          track.className = 'splide__track';
+          list.className = 'splide__list';
+          items.forEach((item) => {
+            item.className = 'splide__slide';
+          });
+          const testimonialsSlider = new Splide('#testimonial-slider', {
+            type: 'loop', // endless: after the last testimonial comes the first again
+            arrowPath:
+            'M33.5488 18.7969C34.3537 19.3967 34.3537 20.6033 33.5488 21.2031L15.6465 34.5391C14.6571 35.2761 13.2502 34.5706 13.25 33.3369L13.25 6.66309C13.2502 5.42944 14.6571 4.72389 15.6465 5.46094L33.5488 18.7969Z',
+            classes: {
+              arrows: 'splide__arrows c_slider-arrows',
+              arrow: 'splide__arrow c_slider-arrow',
+            },
+            pagination: false,
+            gap: '6rem',
+            perPage: 2,
+            breakpoints: {
+              992: {
+                perPage: 1,
+              },
+            },
+          });
+          testimonialsSlider.mount();
+        }
+      }
+    }
+    /* Testimonials Slider END */
+  });
+  </script>
 </body>
 </html>

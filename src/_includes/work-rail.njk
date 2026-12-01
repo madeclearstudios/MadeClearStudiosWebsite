@@ -2,11 +2,12 @@
     card is cut off and can be dragged (mouse) or swiped (touch) into view. The year on the left changes to the
     year of the cards in view as the row moves. Expects `railMicros` (micro case studies) and, optionally,
     `railCases` (full case studies). Both are mixed into one row, newest first by year and month (workRailMix
-    filter); case studies show no date: they are marked "Case study" and come after the micro case studies. `railHideYear` drops the year column (Home's case study rail) and `railArrows` adds previous / next buttons under the row.
+    filter); case studies show no date: they are marked "Case study" and come after the micro case studies.
+    `railCaseYears` (hub pages) gives case studies their year in the year column instead, sorted in by date. `railHideYear` drops the year column (Home's case study rail) and `railArrows` adds previous / next buttons under the row.
     Behaviour in js/work-rail.js, styles in the "Work rail" block of css/site.css. -#}
-{%- set railItems = (railMicros or []) | workRailMix(railCases or []) %}
+{%- set railItems = (railMicros or []) | workRailMix(railCases or [], railCaseYears) %}
 {%- set railFirstItem = railItems[0] if railItems.length else null %}
-{%- set railFirst = ("Case study" if railFirstItem.kind == "case" else railFirstItem.item.year) if railFirstItem else "" %}
+{%- set railFirst = ("Case study" if (railFirstItem.kind == "case" and not railCaseYears) else railFirstItem.item.year) if railFirstItem else "" %}
 <div class="work-rail{{ ' work-rail--no-year' if railHideYear }}" data-work-rail>
   {%- if not railHideYear %}
   <div class="work-rail_year" aria-hidden="true">
@@ -32,7 +33,7 @@
       </a>
     </div>
     {%- else %}
-    <div role="listitem" class="work-rail_item" data-year="Case study">
+    <div role="listitem" class="work-rail_item" data-year="{{ (m.year or '') if railCaseYears else 'Case study' }}">
       <a href="/case-study/{{ m.slug }}" class="border-1 radius-0-25 padding-1-5 width-100-pct m_padding-1-25 height-100-pct flex vertical gap-1 work-tile w-inline-block" draggable="false">
         {%- if m.coverPhoto %}<img src="{{ m.coverPhoto }}" loading="lazy" alt="{{ m.title }}" class="width-100-pct _16x9 fit-cover radius-0-25" draggable="false">
         {%- else %}<div class="width-100-pct _16x9 radius-0-25 media-placeholder">Photo</div>{% endif %}

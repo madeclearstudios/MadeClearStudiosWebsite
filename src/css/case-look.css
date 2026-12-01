@@ -219,7 +219,6 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
   .case-look.hub-page .hub-journey_steps li:not(:last-child)::after { content: "↓"; margin-left: auto; }
 }
 /* New-look extras for hub pages (Dec 2026): Clearface lead under the title, centred section intros in Clearface */
-.case-look.hub-page .hub-hero .service-lead p { font-family: var(--st-serif); font-weight: 700; font-size: 1.15rem; line-height: 1.45; letter-spacing: 0; }
 .case-look.hub-page .hub-head p { font-family: var(--st-serif); font-weight: 700; letter-spacing: 0; max-width: 34rem; }
 .case-look.hub-page .hub-card { gap: 0.75rem; }
 .case-look.hub-page .hub-card .text-size-xsmall { align-self: flex-start; }
@@ -291,3 +290,6 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 .case-look.hub-page .hub-sub:hover .hub-sub_more-text,
 .case-look.hub-page .hub-sub_more:focus-visible .hub-sub_more-text { background-size: 100% 100%; color: #000; }
 @media (prefers-reduced-motion: reduce) { .case-look.hub-page .hub-sub_more-text { transition: none; } }
+/* Hub hero centred, with no button: the title, then the intro (first paragraph in Clearface, the rest in Borna,
+   as on service pages), then the showreel */
+.case-look.hub-page .hub-hero_text .service-lead p { max-width: 42rem; margin-left: auto; margin-right: auto; }

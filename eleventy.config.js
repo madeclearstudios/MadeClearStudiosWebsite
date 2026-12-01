@@ -173,7 +173,8 @@ export default function (eleventyConfig) {
   );
   // Work rails: micro case studies and full case studies in one row, newest first by year and month. Each entry is
   // { kind: "micro" | "case", item }. Undated items go last; undated case studies after undated micro case studies.
-  eleventyConfig.addFilter("workRailMix", (micros = [], cases = []) => {
+  // With `datedCases` (hub pages), case studies keep their year and sort in with the micro case studies by date.
+  eleventyConfig.addFilter("workRailMix", (micros = [], cases = [], datedCases = false) => {
     const monthNo = (m) => MONTHS.indexOf(m) + 1; // 0 when not set
     const all = [
       ...micros.map((item, i) => ({ kind: "micro", item, i })),
@@ -181,8 +182,8 @@ export default function (eleventyConfig) {
     ];
     // Case studies show no date, so they follow the micro case studies, in their Ordering order
     return all.sort((a, b) =>
-      (a.kind === "case") - (b.kind === "case") ||
-      (a.kind === "case" ? 0 : (b.item.year || 0) - (a.item.year || 0) || monthNo(b.item.month) - monthNo(a.item.month)) ||
+      (datedCases ? 0 : (a.kind === "case") - (b.kind === "case")) ||
+      (a.kind === "case" && !datedCases ? 0 : (b.item.year || 0) - (a.item.year || 0) || monthNo(b.item.month) - monthNo(a.item.month)) ||
       a.i - b.i
     );
   });
