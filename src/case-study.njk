@@ -75,7 +75,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
     "creator": { "@id": siteUrl + "/#organization" },
     "publisher": { "@id": siteUrl + "/#organization" },
     "sponsor": { "@type": "Organization", "name": csClientName } if csClientName else undefined,
-    "video": (cs.videos | playableVideos | videoSchema(csProject, csSeoDesc)) or undefined
+    "video": (cs.videos | playableVideos | videoSchema(csProject, csSeoDesc, cs | videoDate(("content/case-studies/" + cs.slug + ".json") | lastModified))) or undefined
   } | dump | replace("<", "\\u003c") | safe }}</script>
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",

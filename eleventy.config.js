@@ -264,20 +264,35 @@ export default function (eleventyConfig) {
   });
 
   // VideoObject structured data for a list of videos (YouTube only), for case study and project pages
-  eleventyConfig.addFilter("videoSchema", (videos = [], fallbackName = "", description = "") =>
+  // VideoObject structured data for each YouTube video on a page. Google needs name, thumbnailUrl and uploadDate:
+  // the date is the video's own `uploadDate` (set in Pages CMS) or the page's date passed in (videoDate filter).
+  eleventyConfig.addFilter("videoSchema", (videos = [], fallbackName = "", description = "", uploadDate = "") =>
     (videos || []).filter((v) => v && youtubeId(v.link)).map((v) => {
       const id = youtubeId(v.link);
       const thumb = v.thumbnail ? (v.thumbnail.startsWith("http") ? v.thumbnail : siteUrl + encodeURI(v.thumbnail)) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      const date = v.uploadDate || uploadDate;
       return {
         "@type": "VideoObject",
         name: v.title || fallbackName,
         description: description || v.title || fallbackName,
         thumbnailUrl: thumb,
+        uploadDate: date ? String(date).slice(0, 10) : undefined,
         embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
         contentUrl: `https://www.youtube.com/watch?v=${id}`,
+        publisher: { "@id": `${siteUrl}/#organization` },
       };
     })
   );
+  eleventyConfig.addFilter("youtubeIdOf", (url) => youtubeId(url || "") || "");
+  eleventyConfig.addFilter("merge", (a = {}, b = {}) => ({ ...a, ...b }));
+  // A page's date for its videos' uploadDate: Published on, else the project's month and year, else the year
+  eleventyConfig.addFilter("videoDate", (item = {}, fallback = "") => {
+    if (item.publishedOn) return String(item.publishedOn).slice(0, 10);
+    const m = MONTHS.indexOf(item.month) + 1;
+    if (item.year && m) return `${item.year}-${String(m).padStart(2, "0")}-01`;
+    if (item.year) return `${item.year}-01-01`;
+    return fallback;
+  });
 
   // Webflow lightbox data for a video link
   eleventyConfig.addFilter("lightboxJson", (url) => {

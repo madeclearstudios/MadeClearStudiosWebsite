@@ -28,6 +28,8 @@ permalink: index.html
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
   {% include "schema/site.njk" %}
+  {#- The showreel as a VideoObject (details in src/_data/showreel.js) -#}
+  <script type="application/ld+json">{{ ({ "@context": "https://schema.org" } | merge(([showreel] | videoSchema(showreel.title, showreel.description, showreel.uploadDate))[0])) | dump | replace("<", "\\u003c") | safe }}</script>
   <link href="
 https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 " rel="stylesheet">
@@ -148,7 +150,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   <path d="M800 40C380.8 40 40 380.8 40 800C40 1219.2 380.8 1560 800 1560C1219.2 1560 1560 1219.2 1560 800C1560 380.8 1219.2 40 800 40ZM1044.8 838.4L686.4 1076.8C655.999 1097.6 614.4 1075.2 614.4 1038.4V561.599C614.4 524.796 655.999 502.401 686.4 523.197L1044.8 761.597C1072 779.196 1072 820.8 1044.8 838.4Z" fill="currentColor"></path>
                 </svg></div>
               {#- Showreel: a YouTube link (played via the lightboxJson filter in eleventy.config.js); the cover photo stays as it is -#}
-              <script type="application/json" class="w-json">{{ "https://youtu.be/-ST3BlL5ITc" | lightboxJson | safe }}</script>
+              <script type="application/json" class="w-json">{{ showreel.link | lightboxJson | safe }}</script>
             </a>
           </div>
         </div>
