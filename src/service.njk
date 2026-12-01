@@ -51,7 +51,8 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
         "url": siteUrl + "/services/" + svc.slug,
         "areaServed": ["Europe", "United States"],
         "audience": { "@type": "Audience", "audienceType": "Medical device and cardiology companies" },
-        "provider": { "@type": "Organization", "@id": siteUrl + "/#organization", "name": "Made Clear Studios", "url": siteUrl + "/" }
+        "provider": { "@type": "Organization", "@id": siteUrl + "/#organization", "name": "Made Clear Studios", "url": siteUrl + "/" },
+        "subjectOf": (svc.videos | playableVideos | videoSchema(svc.name, svc.metaDescription or svc.shortDescription, ("content/services/" + svc.slug + ".json") | lastModified)) or undefined
       },
       {
         "@type": "BreadcrumbList",

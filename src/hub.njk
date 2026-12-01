@@ -36,6 +36,11 @@ const eleventyExcludeFromCollections = true;
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
   {% include "schema/site.njk" %}
+  {#- The page's showreel as a VideoObject: the site showreel's details when it is the same video -#}
+  {%- if hub.showreel %}
+  {%- set hubReel = showreel if (hub.showreel | youtubeIdOf) == (showreel.link | youtubeIdOf) else { link: hub.showreel, thumbnail: hub.showreelThumbnail } %}
+  <script type="application/ld+json">{{ ({ "@context": "https://schema.org" } | merge(([hubReel] | videoSchema(hubReel.title or (hub.title + " showreel"), hubReel.description or hub.metaDescription, hubReel.uploadDate or (("content/hub-pages/" + hub.slug + ".json") | lastModified)))[0] or {})) | dump | replace("<", "\\u003c") | safe }}</script>
+  {%- endif %}
   <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
   {%- set parentHub = hubPages | findBy("slug", hub.parent) if hub.parent else null %}
   {%- if hub.faqs and hub.faqs.length %}

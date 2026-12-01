@@ -49,7 +49,8 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
         "url": siteUrl + "/work/" + m.slug,
         "dateCreated": m.year | string,
         "creator": { "@type": "Organization", "name": "Made Clear Studios", "url": siteUrl },
-        "sourceOrganization": { "@type": "Organization", "name": m.clientLabel or (mClient.name if mClient) }
+        "sourceOrganization": { "@type": "Organization", "name": m.clientLabel or (mClient.name if mClient) },
+        "video": (m.videos | playableVideos | videoSchema(m.title, m.summary, m | videoDate(("content/micro-case-studies/" + m.slug + ".json") | lastModified))) or undefined
       },
       {
         "@type": "BreadcrumbList",

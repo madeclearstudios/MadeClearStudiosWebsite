@@ -154,6 +154,7 @@ content:
               - { name: title, label: Title, type: string }
               - { name: link, label: YouTube link, description: "Paste the YouTube link (e.g. https://youtu.be/… or https://www.youtube.com/watch?v=…; Shorts work too). Only YouTube links are shown on the site.", type: string, required: true }
               - { name: thumbnail, label: Thumbnail, description: "Leave empty to use the one from YouTube.", type: image }
+              - { name: uploadDate, label: Upload date, description: "Optional: when the video was published, for search engines. Empty uses the project's date.", type: date }
           - { name: overlay, label: Overlay, type: string, hidden: true }
 
       - name: micro-case-studies
@@ -213,6 +214,7 @@ content:
               - { name: title, label: Title, type: string }
               - { name: link, label: YouTube link, description: "Paste the YouTube link (e.g. https://youtu.be/… or https://www.youtube.com/watch?v=…; Shorts work too). Only YouTube links are shown on the site.", type: string, required: true }
               - { name: thumbnail, label: Thumbnail, description: "Leave empty to use the one from YouTube.", type: image }
+              - { name: uploadDate, label: Upload date, description: "Optional: when the video was published, for search engines. Empty uses the project's date.", type: date }
 
       - name: insights
         label: Insights
@@ -434,6 +436,7 @@ content:
               - { name: title, label: Title, type: string }
               - { name: link, label: YouTube link, description: "Paste the YouTube link (e.g. https://youtu.be/… or https://www.youtube.com/watch?v=…; Shorts work too). Only YouTube links are shown on the site.", type: string, required: true }
               - { name: thumbnail, label: Thumbnail, description: "Leave empty to use the one from YouTube.", type: image }
+              - { name: uploadDate, label: Upload date, description: "Optional: when the video was published, for search engines. Empty uses the project's date.", type: date }
           - { name: extraDescription, label: Extra description, type: rich-text, hidden: true, options: { format: html } }
           - { name: publishedOn, label: Published on, type: date, hidden: true }
 
