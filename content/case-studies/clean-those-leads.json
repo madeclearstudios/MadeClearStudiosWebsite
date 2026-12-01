@@ -7,6 +7,20 @@
   "publishedOn": "2026-09-24",
   "order": 2,
   "overview": "6 films about the contamination risks of lead aprons in real-world healthcare settings. Backed by research and frontline voices, they make one thing clear: It’s time to clean those leads.",
+  "stats": [
+    {
+      "number": "5.5m",
+      "text": "views in total"
+    },
+    {
+      "number": "217%",
+      "text": "more qualified service leads a month"
+    },
+    {
+      "number": "14×",
+      "text": "growth in searches for “lead apron clean”"
+    }
+  ],
   "year": 2025,
   "month": "November",
   "coverPhoto": "/images/uploads/webflow/6a05c3d871c78847a568b927_P1223055.jpg",
@@ -30,7 +44,7 @@
     "/images/uploads/webflow/69fdd0a8841c442b7027a279_1768838607972.jpeg",
     "/images/uploads/webflow/69fdd0a8783cdae3a60a81da_1776009275083.jpg"
   ],
-  "testimonial": "“What stood out most was the creativity. In an industry that can feel really cold, Made Clear are willing to push the boundaries and humanise it, and that matters enormously to use as a brand. Everything proposed was reasonable and considered; we never felt like we were being sold to. I had to trust the process, and it worked. The collaboration was good, the people are good, and I see this as a lifelong relationship, whatever business I’m in, I’ll come back.”",
+  "testimonial": "“What stood out most was the creativity. In an industry that can feel really cold, Made Clear are willing to push the boundaries and humanise it, and that matters enormously to us as a brand. Everything proposed was reasonable and considered; we never felt like we were being sold to. I had to trust the process, and it worked. The collaboration was good, the people are good, and I see this as a lifelong relationship, whatever business I’m in, I’ll come back.”",
   "authorName": "Hayley Cazares",
   "authorRoleLine1": "Marketing Director",
   "authorRoleLine2": "RadCare Services",
@@ -42,6 +56,9 @@
   "body3": "<p>The campaign launched on a dedicated microsite cleanthoseleads.com built as the long-term home for everything RCS stands for on lead apron hygiene. It houses the films, the evidence, and the calls to action for each audience segment.&nbsp;</p><p>​</p><p>We produced six short films, structured as an escalating story. The first introduced the problem through RCS founder Justin Mackay walking the halls of a hospital with an ATP reader, swabbing doorframes, mobile phones, bed rails, before culminating in swabbing a lead apron hanging on a rack. The apron won. By a significant margin.&nbsp;</p><p>‍</p><p>Subsequent films brought in a microbiologist to explain why wipes don't work and why biofilms cannot be broken down at the end of a shift. A real-life roulette wheel, built and filmed, made the point that every time you pick up a shared apron, you're taking a chance on what's living on it. And then we met Bill Schmelzer: a man who contracted MRSA, nearly died, still lives with the consequences twelve years later, and remains one of the most powerful advocates for why this matters. His film is not comfortable viewing. It is not meant to be.&nbsp;</p><p>‍</p><p>The campaign was distributed through targeted paid placements on LinkedIn and Instagram, and through partnerships with influencers in the rad tech and PCI nursing community: people with genuine credibility and reach within exactly the audiences we needed to move. </p>",
   "title4": "The outcome",
   "body4": "<p>What we already know is that the campaign succeeded in doing what most healthcare B2B campaigns do not: it made people feel something. The combination of real science, real patients, and deliberately uncomfortable creative produced a response that goes well beyond typical content engagement metrics.&nbsp;</p><p>‍</p><p>Because facts inform. But the right stories, told in the right way, make people feel, remember and act.&nbsp;</p><p>‍</p><p>Clean Those Leads is a demonstration of what Made Clear does at its best: strategy, creative, content, digital, distribution, and influencer partnerships, conceived and delivered under one roof. We ask the harder questions first: who are we actually trying to move, what do we need them to feel, and how do we build something that creates real commercial pressure rather than just awareness? That is where Made Clear starts.&nbsp; </p>",
+  "pullQuote": "“Before the campaign, the sales pitch meant explaining the problem from scratch. Now prospects arrive already convinced: they've seen the content, they feel something about it, and the conversation starts on second base.”",
+  "pullQuoteAttribution": "Sam Hart, Sales, RadCare Medical Services",
+  "pullQuoteAfter": "4",
   "videos": [
     {
       "title": "A Day in the Life of a Lead",
@@ -54,7 +71,7 @@
       "thumbnail": "/images/uploads/webflow/6ab521d6f1b27f93c60a89c1_HQhKDWxwj8M-HD.jpg"
     },
     {
-      "title": "The Dirty Truth",
+      "title": "Lead vs Life",
       "link": "https://youtu.be/bnO6Ib5LbHU",
       "thumbnail": "/images/uploads/webflow/6ab521ebfaf7d0b60e75099b_bnO6Ib5LbHU-HD.jpg"
     },
