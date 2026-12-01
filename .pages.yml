@@ -90,6 +90,14 @@ content:
           - { name: archived, label: Archived, type: boolean, default: false }
           - { name: order, label: Order, description: "Set the order in Ordering instead.", type: number, hidden: true }
           - { name: overview, label: Overview, description: "The intro under the title, also used on cards and in search results.", type: text }
+          - name: stats
+            label: Key numbers
+            description: "Optional, up to three: a number (e.g. 18, 60, 1.2m, 9.1/10) and a short explainer, shown under the overview. Keep numbers short so they fit the circle."
+            type: object
+            list: { max: 3 }
+            fields:
+              - { name: number, label: Number, type: string }
+              - { name: text, label: Explainer, description: "e.g. hospital sites filmed", type: string }
           - { name: year, label: Year, description: "When the project was made. Shown on the left of Featured work on the Case Studies page, and on its card in Recent work on service pages.", type: number }
           - name: month
             label: Month

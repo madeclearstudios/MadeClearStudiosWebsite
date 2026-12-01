@@ -65,6 +65,7 @@ The content that used to live in the Webflow CMS is in `content/`, one folder pe
 - Videos are **YouTube** links (any form: `youtu.be/…`, `youtube.com/watch?v=…`, `/embed/…`, `/shorts/…`). They play in YouTube's privacy-enhanced mode (`youtube-nocookie.com`), Shorts in a portrait player. With no uploaded thumbnail, YouTube's own is used. A few older Vimeo links still play until they're replaced; any other link is left out, with a warning in the build log (`playableVideos` filter in `eleventy.config.js`).
 - A case study's `videos` list holds up to 8 videos, shown two to a row below the story (one video runs full width).
 - Hero case studies show no date anywhere on the site (Nov 2026); their `year` and `month` are kept in the content but only micro case studies show dates.
+- **Key numbers** (`stats`, "Key numbers" in Pages CMS, optional, up to three): a number and a short explainer each, shown under the overview in the left column of a case study page. Each number sits in a yellow circle with a black stroke, bold Borna, sized down by its character count so it fits (`--stat-chars`); the explainer is Clearface at body size (`.case-stats` in `case-look.css`). Keep numbers short ("18", "1.2m", "9.1/10"). First used on Why HCA (Dec 2026). Like every claim on the site, the numbers must be true and match the copy.
 - Case studies list only the 15 main service lines in `services` (folded services were replaced by their main service, Nov 2026).
 - If you add a field to the content, add it to `.pages.yml` too, so it shows in the editor.
 
