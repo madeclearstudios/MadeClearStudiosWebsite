@@ -43,6 +43,35 @@ const eleventyExcludeFromCollections = true;
   {%- endif %}
   <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
   {%- set parentHub = hubPages | findBy("slug", hub.parent) if hub.parent else null %}
+  {#- What the page offers (Service, its service lines or sub-pages as an OfferCatalog) and where it sits (BreadcrumbList) -#}
+  {%- set hubOffers = [] %}
+  {%- for slug in hub.subPages or [] %}{% set sp = hubPages | findBy("slug", slug) %}{% if sp and not sp.draft %}
+  {%- set hubOffers = (hubOffers.push({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": sp.title, "url": siteUrl + "/" + sp.path, "provider": { "@id": siteUrl + "/#organization" } } }), hubOffers) %}
+  {%- endif %}{% endfor %}
+  {%- for group in hub.groups or [] %}{% for s in group.services or [] %}{% set sv = services | published | findBy("slug", s) %}{% if sv %}
+  {%- set hubOffers = (hubOffers.push({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": sv.name, "url": siteUrl + (("/services/" + sv.slug) if (sv.hasPage and not sv.hidden) else ("/services#" + sv.slug)), "provider": { "@id": siteUrl + "/#organization" } } }), hubOffers) %}
+  {%- endif %}{% endfor %}{% endfor %}
+  {%- set hubCrumbs = [{ "@type": "ListItem", "position": 1, "name": "Home", "item": siteUrl + "/" }] %}
+  {%- if parentHub %}{% set hubCrumbs = (hubCrumbs.push({ "@type": "ListItem", "position": 2, "name": parentHub.title, "item": siteUrl + "/" + parentHub.path }), hubCrumbs) %}{% endif %}
+  {%- set hubCrumbs = (hubCrumbs.push({ "@type": "ListItem", "position": hubCrumbs.length + 1, "name": hub.title, "item": siteUrl + "/" + hub.path }), hubCrumbs) %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": siteUrl + "/" + hub.path + "#service",
+        "name": (hub.heading | replace("[[", "") | replace("]]", "")) if hub.heading else hub.title,
+        "serviceType": hub.title,
+        "description": hub.metaDescription | metaDescription,
+        "url": siteUrl + "/" + hub.path,
+        "areaServed": ["United Kingdom", "Europe", "United States"],
+        "audience": { "@type": "Audience", "audienceType": "Medical device companies and hospital groups" },
+        "provider": { "@id": siteUrl + "/#organization" },
+        "hasOfferCatalog": { "@type": "OfferCatalog", "name": hub.title, "itemListElement": hubOffers } if hubOffers.length else undefined
+      },
+      { "@type": "BreadcrumbList", "itemListElement": hubCrumbs }
+    ]
+  } | dump | replace("<", "\\u003c") | safe }}</script>
   {%- if hub.faqs and hub.faqs.length %}
   <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": hub.faqs | faqSchema } | dump | replace("<", "\\u003c") | safe }}</script>
   {%- endif %}

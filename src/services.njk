@@ -28,6 +28,18 @@ permalink: services.html
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
   {% include "schema/site.njk" %}
+  {#- The page as a CollectionPage, with an ItemList of what it lists -#}
+  {%- set listItems = [] %}
+  {%- for it in services | published | mainServices | sort(false, false, "name") %}{% set listItems = (listItems.push({ "@type": "ListItem", "position": listItems.length + 1, "name": it.name, "url": siteUrl + (("/services/" + it.slug) if (it.hasPage and not it.hidden) else ("/services#" + it.slug)) }), listItems) %}{% endfor %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Medtech marketing and production services",
+    "url": siteUrl + "/services",
+    "isPartOf": { "@id": siteUrl + "/#website" },
+    "about": { "@id": siteUrl + "/#organization" },
+    "mainEntity": { "@type": "ItemList", "itemListElement": listItems }
+  } | dump | replace("<", "\\u003c") | safe }}</script>
   <link href="
 https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 " rel="stylesheet">
