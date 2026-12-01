@@ -76,6 +76,13 @@ const eleventyExcludeFromCollections = true;
         </div>
       </section>
 
+      {#- Client logo rows, as on Home -#}
+      <section class="section padding-3 overflow-hidden hub-logos">
+        <div class="container">
+          {% include "client-logo-rows.njk" %}
+        </div>
+      </section>
+
       {#- What we make and who it's for: an answer-first paragraph that search engines and AI assistants can quote -#}
       {%- if hub.answerFirst %}
       <section class="section padding-3 hub-answer">
@@ -251,6 +258,8 @@ const eleventyExcludeFromCollections = true;
   <script src="/js/work-rail.js" defer></script>
   <script src="/js/faq.js" type="text/javascript"></script>
   <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+  <script src="/js/client-logos.js"></script>
   <script>
   document.addEventListener('DOMContentLoaded', () => {
     /* Testimonials Slider START */

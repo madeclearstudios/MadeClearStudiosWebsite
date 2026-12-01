@@ -1339,3 +1339,8 @@ html.night-mode .list-full-width-link:hover .featured-row_service { color: #000;
 /* Night mode: the FAQ band is no longer yellow, so its text goes light on night mode's grey */
 html.night-mode .bg-brand { background: var(--main--grey-1) !important; }
 html.night-mode .bg-brand, html.night-mode .bg-brand *:not(.button):not(.button *) { color: var(--dark) !important; }
+
+/* Client logo on project cards (.work-tile, every page): above the eyebrow, left-aligned */
+.work-tile img.work-tile_logo, .case-look .work-tile img.work-tile_logo { border: 0 !important; box-shadow: none !important; aspect-ratio: auto; }
+.work-tile_logo { display: block; height: 2.25rem !important; max-width: 9rem; width: auto !important; width: auto; height: auto; object-fit: contain; object-position: left center; margin-bottom: 0.25rem; pointer-events: none; }
+html.night-mode .work-tile_logo { filter: invert(1) grayscale(1); }

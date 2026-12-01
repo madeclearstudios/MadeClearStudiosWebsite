@@ -1,0 +1,3 @@
+{#- The client's logo on a project card (.work-tile), from the Clients collection. Expects `tileClient` (a client slug). -#}
+{%- set tileClientItem = clients | findBy("slug", tileClient) if tileClient else null %}
+{%- if tileClientItem and tileClientItem.logo %}<img src="{{ tileClientItem.logo }}" loading="lazy" alt="{{ tileClientItem.name }}" class="work-tile_logo" draggable="false">{% endif %}

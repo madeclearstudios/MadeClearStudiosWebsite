@@ -25,6 +25,7 @@
         {%- if m.coverPhoto %}<img src="{{ m.coverPhoto }}" loading="lazy" alt="{{ m.title }}" class="width-100-pct _16x9 fit-cover radius-0-25" draggable="false">
         {%- else %}<div class="width-100-pct _16x9 radius-0-25 media-placeholder">Photo</div>{% endif %}
         <div class="flex vertical gap-0-5">
+          {%- set tileClient = m.client %}{% include "work-tile-logo.njk" %}
           {%- if mDate %}<p class="text-size-xsmall font-600 text-color-grey-4">{{ mDate }}</p>{% endif %}
           <h3>{{ m.title }}</h3>
           <p>{{ m.summary }}</p>
@@ -38,6 +39,7 @@
         {%- if m.coverPhoto %}<img src="{{ m.coverPhoto }}" loading="lazy" alt="{{ m.title }}" class="width-100-pct _16x9 fit-cover radius-0-25" draggable="false">
         {%- else %}<div class="width-100-pct _16x9 radius-0-25 media-placeholder">Photo</div>{% endif %}
         <div class="flex vertical gap-0-5">
+          {%- set tileClient = m.client %}{% include "work-tile-logo.njk" %}
           <p class="text-size-xsmall font-600 text-color-grey-4">Case study</p>
           <h3>{{ m.title }}</h3>
           <p>{{ m.overview }}</p>

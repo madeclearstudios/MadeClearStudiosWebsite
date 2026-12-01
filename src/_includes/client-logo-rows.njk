@@ -1,0 +1,26 @@
+{#- Client logo rows: two rows of logos scrolling in opposite directions (Client logos collection; `secondLine`
+    puts a logo on the second row). Needs Splide, its auto-scroll extension and js/client-logos.js. Used on Home and hub pages. -#}
+          <div class="c_slider-container">
+            <div class="c_slider-blur is--first"></div>
+            <div class="flex vertical gap-2 m_gap-1">
+              <div id="partners-slider-first" class="splide">
+                <div class="splide__track w-dyn-list">
+                  <div role="list" class="splide__list w-dyn-items">
+                    {%- for logo in clientLogos | published %}{% if not logo.secondLine %}
+                    <div role="listitem" class="flex align-center justify-center splide__slide w-dyn-item"><img src="{{ logo.logotype }}" loading="lazy" width="Auto" alt="{{ logo.name }}"></div>
+                    {%- endif %}{% endfor %}
+                  </div>
+                </div>
+              </div>
+              <div id="partners-slider-second" class="splide">
+                <div class="splide__track w-dyn-list">
+                  <div role="list" class="splide__list w-dyn-items">
+                    {%- for logo in clientLogos | published %}{% if logo.secondLine %}
+                    <div role="listitem" class="flex align-center justify-center splide__slide w-dyn-item"><img src="{{ logo.logotype }}" loading="lazy" width="Auto" alt="{{ logo.name }}"></div>
+                    {%- endif %}{% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="c_slider-blur is--second"></div>
+          </div>
