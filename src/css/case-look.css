@@ -293,3 +293,5 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 /* Hub hero centred, with no button: the title, then the intro (first paragraph in Clearface, the rest in Borna,
    as on service pages), then the showreel */
 .case-look.hub-page .hub-hero_text .service-lead p { max-width: 42rem; margin-left: auto; margin-right: auto; }
+/* Hub sub-category cards: the intro under "Content we produce", centred Borna body text */
+.case-look.hub-page .hub-subgrid_intro { max-width: 42rem; margin: 0 auto; text-align: center; font-family: var(--st-body); font-weight: 400; font-size: 0.95rem; line-height: 1.65; letter-spacing: 0.02em; }

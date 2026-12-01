@@ -465,6 +465,10 @@ content:
             description: "Production only: the pages shown as cards."
             type: reference
             options: { collection: hub-pages, search: title, value: "{fields.slug}", label: "{fields.title}", multiple: true }
+          - name: subPagesIntro
+            label: Sub-category cards intro
+            description: "The paragraph under \"Content we produce\", above the cards."
+            type: text
           - name: productionArea
             label: Production area
             description: "Sub-category pages: shows every published project ticked with this area (Production areas on case studies and micro case studies)."
