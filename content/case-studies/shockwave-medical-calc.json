@@ -15,7 +15,7 @@
     "vr-experiences",
     "campaign-creative-and-concepts",
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "animation",
     "congress-and-event-creative"
   ],
@@ -37,5 +37,10 @@
       "title": "The CALC Agency: Trailer",
       "link": "https://youtu.be/dPBkCOSmy1s"
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "live",
+    "immersive-interactive"
   ]
 }

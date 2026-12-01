@@ -1,0 +1,70 @@
+{
+  "title": "Campaigns",
+  "slug": "campaigns",
+  "parent": "",
+  "draft": false,
+  "hidden": true,
+  "metaTitle": "Medtech campaigns: strategy, creative and distribution | Made Clear",
+  "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>",
+  "answerFirst": "",
+  "journeyTitle": "How a campaign runs",
+  "journey": [
+    "Strategy",
+    "Creative",
+    "Distribution"
+  ],
+  "groups": [
+    {
+      "title": "Strategy",
+      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "services": [
+        "content-and-channel-strategy",
+        "campaign-strategy",
+        "brand-strategy-and-identity"
+      ]
+    },
+    {
+      "title": "Creative",
+      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "services": [
+        "campaign-creative-and-concepts"
+      ]
+    },
+    {
+      "title": "Distribution",
+      "intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+      "services": [
+        "distribution-strategy-and-channel-planning",
+        "platform-distribution-and-performance"
+      ]
+    }
+  ],
+  "subPages": [],
+  "productionArea": "",
+  "featuredCaseStudies": [
+    "the-curious-case-of-coronary-calcium",
+    "clean-those-leads",
+    "htn-rdn"
+  ],
+  "caseStudiesTitle": "Featured campaigns",
+  "showMicroStrip": false,
+  "showreel": "",
+  "imagesTitle": "",
+  "images": [],
+  "testimonialClient": "medtronic",
+  "faqs": [
+    {
+      "question": "Lorem ipsum dolor sit amet?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "question": "Consectetur adipiscing elit sed do?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "question": "Eiusmod tempor incididunt ut labore?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    }
+  ]
+}

@@ -105,6 +105,11 @@ content:
             label: Services
             type: reference
             options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}", multiple: true }
+          - name: productionAreas
+            label: Production areas
+            description: "Which Production pages show this project: MedTech video, Hospital video, Live, Immersive & interactive. Tick all that apply."
+            type: select
+            options: { multiple: true, values: [ { value: medtech-video, label: MedTech video production }, { value: hospital-video, label: Hospital video production }, { value: live, label: Live }, { value: immersive-interactive, label: Immersive & interactive } ] }
           - name: caseStudyCategory
             label: Case study category
             type: reference
@@ -174,6 +179,11 @@ content:
             label: Services
             type: reference
             options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}", multiple: true }
+          - name: productionAreas
+            label: Production areas
+            description: "Which Production pages show this project: MedTech video, Hospital video, Live, Immersive & interactive. Tick all that apply."
+            type: select
+            options: { multiple: true, values: [ { value: medtech-video, label: MedTech video production }, { value: hospital-video, label: Hospital video production }, { value: live, label: Live }, { value: immersive-interactive, label: Immersive & interactive } ] }
           - { name: summary, label: Summary, description: "One or two sentences, used under the title, on the service page and in search results.", type: text }
           - { name: body, label: Write-up, type: rich-text, options: { format: html } }
           - { name: captured, label: What we captured, type: string, list: true }
@@ -409,6 +419,77 @@ content:
           - { name: extraDescription, label: Extra description, type: rich-text, hidden: true, options: { format: html } }
           - { name: publishedOn, label: Published on, type: date, hidden: true }
 
+      - name: hub-pages
+        label: Hub pages
+        description: "The Campaigns and Production pages and the four Production sub-category pages. Hidden pages are live at their address for review only: not in menus, search or the sitemap."
+        type: collection
+        path: content/hub-pages
+        format: json
+        filename: "{fields.slug}.json"
+        view:
+          fields: [title, parent, hidden]
+          primary: title
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: slug, label: Address, description: "The last part of the address, e.g. live for /production/live.", type: string, required: true }
+          - name: parent
+            label: Sits under
+            description: "Empty for a top-level page (Campaigns, Production); production for the four sub-category pages."
+            type: select
+            options: { values: ["", campaigns, production] }
+          - { name: hidden, label: Hidden (review only), description: "Untick to publish. While ticked the page is out of menus, search and the sitemap.", type: boolean, default: true }
+          - { name: draft, label: Draft, description: "Not built at all.", type: boolean, default: false }
+          - { name: metaTitle, label: Search title, description: "About 62 characters at most.", type: string }
+          - { name: metaDescription, label: Search description, description: "About 155 characters at most.", type: text }
+          - { name: intro, label: Intro (values-led), description: "The opening under the title (Alanna).", type: rich-text, options: { format: html } }
+          - { name: cardText, label: Card text, description: "One line for this page's card on the Production page. Empty uses the start of the intro.", type: text }
+          - { name: answerFirst, label: What we make and who it's for, description: "Answer-first: start with one plain sentence that says what this is.", type: rich-text, options: { format: html } }
+          - { name: showreel, label: Showreel, description: "A YouTube link, shown beside the intro.", type: string }
+          - { name: showreelThumbnail, label: Showreel cover image, description: "Empty uses YouTube's own.", type: image }
+          - { name: journeyTitle, label: Steps title, description: "e.g. How a campaign runs.", type: string }
+          - { name: journey, label: Steps, description: "e.g. Strategy, Creative, Distribution.", type: string, list: true }
+          - name: groups
+            label: Service line groups
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Group title, type: string }
+              - { name: intro, label: Group intro, type: text }
+              - name: services
+                label: Service lines
+                type: reference
+                options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}", multiple: true }
+          - name: subPages
+            label: Sub-category cards
+            description: "Production only: the pages shown as cards."
+            type: reference
+            options: { collection: hub-pages, search: title, value: "{fields.slug}", label: "{fields.title}", multiple: true }
+          - name: productionArea
+            label: Production area
+            description: "Sub-category pages: shows every published project ticked with this area (Production areas on case studies and micro case studies)."
+            type: select
+            options: { values: [ { value: "", label: None }, { value: medtech-video, label: MedTech video production }, { value: hospital-video, label: Hospital video production }, { value: live, label: Live }, { value: immersive-interactive, label: Immersive & interactive } ] }
+          - { name: caseStudiesTitle, label: Case studies heading, type: string }
+          - name: featuredCaseStudies
+            label: Featured case studies
+            description: "Shown first in the case studies rail, in this order."
+            type: reference
+            options: { collection: case-studies, search: projectTitle, value: "{fields.slug}", label: "{fields.clientName} | {fields.projectTitle}", multiple: true }
+          - { name: showMicroStrip, label: Show every micro case study, description: "Production: a rail of all published micro case studies.", type: boolean, default: false }
+          - { name: imagesTitle, label: Photos heading, description: "e.g. Behind the scenes, or Image references. Empty hides the section.", type: string }
+          - { name: images, label: Photos, type: image, list: true }
+          - name: testimonialClient
+            label: Testimonial
+            description: "The client whose testimonial shows on this page."
+            type: reference
+            options: { collection: clients, search: name, value: "{fields.slug}", label: "{fields.name}" }
+          - name: faqs
+            label: FAQs
+            type: object
+            list: true
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Answer, type: rich-text, options: { format: html } }
       - name: service-categories
         label: Service categories
         description: Strategy, Creative, Production, Distribution.

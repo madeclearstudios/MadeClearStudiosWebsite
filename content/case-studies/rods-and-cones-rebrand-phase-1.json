@@ -12,7 +12,7 @@
   "caseStudyCategory": "",
   "services": [
     "campaign-strategy",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "content-and-channel-strategy"
   ],
   "client": "",
@@ -30,5 +30,6 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": []
 }

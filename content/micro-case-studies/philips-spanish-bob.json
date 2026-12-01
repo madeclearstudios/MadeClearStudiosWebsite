@@ -20,5 +20,9 @@
   "captured": [],
   "coverPhoto": "",
   "gallery": [],
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "live"
+  ]
 }

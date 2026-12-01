@@ -15,7 +15,7 @@
     "vr-experiences",
     "campaign-creative-and-concepts",
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "animation"
   ],
   "featuredOnKolPage": false,
@@ -41,5 +41,9 @@
       "link": "https://youtu.be/tR1ClTu4WWU",
       "thumbnail": "/images/uploads/DOTTER Storycircle.webp"
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
   ]
 }

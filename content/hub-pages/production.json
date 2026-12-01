@@ -1,0 +1,47 @@
+{
+  "title": "Production",
+  "slug": "production",
+  "parent": "",
+  "draft": false,
+  "hidden": true,
+  "metaTitle": "Medtech and healthcare video production | Made Clear",
+  "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "intro": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>",
+  "answerFirst": "",
+  "journeyTitle": "",
+  "journey": [],
+  "groups": [],
+  "subPages": [
+    "medtech-video-production",
+    "hospital-video-production",
+    "live",
+    "immersive-and-interactive"
+  ],
+  "productionArea": "",
+  "featuredCaseStudies": [
+    "the-calcium-masterclass",
+    "why-hca-uk",
+    "shockwave-medical-dottering-vr"
+  ],
+  "caseStudiesTitle": "Featured production work",
+  "showMicroStrip": true,
+  "showreel": "https://youtu.be/-ST3BlL5ITc",
+  "imagesTitle": "Behind the scenes",
+  "images": [],
+  "testimonialClient": "philips",
+  "faqs": [
+    {
+      "question": "Lorem ipsum dolor sit amet?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "question": "Consectetur adipiscing elit sed do?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "question": "Eiusmod tempor incididunt ut labore?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    }
+  ],
+  "showreelThumbnail": "/images/8-1.jpg"
+}

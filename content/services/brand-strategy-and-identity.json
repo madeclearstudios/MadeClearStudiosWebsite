@@ -1,0 +1,62 @@
+{
+  "name": "Brand strategy and identity",
+  "slug": "brand-strategy-and-identity",
+  "archived": false,
+  "draft": false,
+  "publishedOn": "2026-04-22",
+  "serviceCategory": "strategy",
+  "image": "",
+  "shortDescription": "Brand strategy and identity for MedTech companies and medical education brands: brand architecture, naming strategy, brand identity design and design and visual systems, built to stand out in cardiology.",
+  "whyThisMatters": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>",
+  "outcomesMainTitle": "",
+  "outcomesDescription": "",
+  "outcomesFirstTitle": "Lorem ipsum dolor",
+  "outcomesFirstDescription": "",
+  "outcomesSecondTitle": "Sit amet consectetur",
+  "outcomesSecondDescription": "",
+  "outcomesThirdTitle": "Adipiscing elit sed",
+  "outcomesThirdDescription": "",
+  "extraDescription": "",
+  "order": 3,
+  "hasPage": true,
+  "hidden": true,
+  "metaTitle": "Brand strategy and identity for medtech | Made Clear",
+  "metaDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  "process": [
+    {
+      "title": "Lorem ipsum",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+    },
+    {
+      "title": "Dolor sit amet",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+    },
+    {
+      "title": "Consectetur",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+    },
+    {
+      "title": "Adipiscing elit",
+      "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Lorem ipsum dolor sit amet?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "question": "Consectetur adipiscing elit?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    },
+    {
+      "question": "Sed do eiusmod tempor?",
+      "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>"
+    }
+  ],
+  "relatedServices": [
+    "campaign-strategy",
+    "content-and-channel-strategy",
+    "campaign-creative-and-concepts"
+  ]
+}

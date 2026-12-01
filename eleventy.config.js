@@ -83,6 +83,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("where", (items = [], key, value) => items.filter((i) => i[key] === value));
   eleventyConfig.addFilter("whereIn", (items = [], key, values = []) => items.filter((i) => values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludes", (items = [], key, value) => items.filter((i) => (i[key] || []).includes(value)));
+  eleventyConfig.addFilter("whereNotIn", (items = [], key, values = []) => items.filter((i) => !values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludesAny", (items = [], key, values = []) => items.filter((i) => (i[key] || []).some((v) => values.includes(v))));
 
   // Service families: smaller services are folded into a main service page with "partOf" (e.g. 3D model development

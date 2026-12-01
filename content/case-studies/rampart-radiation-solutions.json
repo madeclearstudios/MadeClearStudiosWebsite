@@ -11,7 +11,7 @@
   "overlay": "",
   "caseStudyCategory": "",
   "services": [
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "vr-experiences",
     "web-and-interactive-content",
     "distribution-strategy-and-channel-planning",
@@ -32,5 +32,9 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
+  ]
 }

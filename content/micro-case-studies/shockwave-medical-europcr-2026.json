@@ -24,5 +24,9 @@
     "Launch evening coverage",
     "Congress sizzle reel"
   ],
-  "coverPhoto": "/images/uploads/EuroPCR 2026 Made Clear Studios.webp"
+  "coverPhoto": "/images/uploads/EuroPCR 2026 Made Clear Studios.webp",
+  "productionAreas": [
+    "medtech-video",
+    "live"
+  ]
 }

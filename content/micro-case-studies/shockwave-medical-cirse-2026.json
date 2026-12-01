@@ -30,5 +30,10 @@
     "/images/uploads/Shockwave Peripheral Team.webp",
     "/images/uploads/CIRSE 2026 VR Deployment-1.webp",
     "/images/uploads/Shockwave KOLs Cirse.webp"
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "live",
+    "immersive-interactive"
   ]
 }
