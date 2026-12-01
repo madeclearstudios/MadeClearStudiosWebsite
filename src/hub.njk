@@ -151,7 +151,8 @@ const eleventyExcludeFromCollections = true;
       {%- endif %}
 
       {#- Service lines, in groups (Campaigns: Strategy, Creative, Distribution; sub-categories: one group) -#}
-      {%- for group in hub.groups or [] %}
+      {#- hideGroups hides these sections but keeps the groups, which tag each service with its hub on the Services page -#}
+      {%- for group in (hub.groups if not hub.hideGroups else []) or [] %}
       {%- set groupServices = services | published | whereIn("slug", group.services or []) %}
       {%- if groupServices.length %}
       <section class="section padding-3 hub-group">

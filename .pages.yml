@@ -487,6 +487,7 @@ content:
               - { name: text, label: Text, type: text }
               - { name: link, label: Link, description: "Optional, e.g. /production", type: string }
               - { name: linkLabel, label: Link text, description: "Empty shows Find out more.", type: string }
+          - { name: hideGroups, label: Hide the service line sections, description: "The groups still tag each service with this hub on the Services page.", type: boolean, default: false }
           - name: groups
             label: Service line groups
             type: object
