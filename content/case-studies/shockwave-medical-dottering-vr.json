@@ -15,9 +15,11 @@
     "vr-experiences",
     "campaign-creative-and-concepts",
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "animation"
   ],
+  "inProduction": true,
+  "inCampaigns": false,
   "featuredOnKolPage": false,
   "publishedOn": "2026-11-27",
   "title1": "Diagnosis",
@@ -41,5 +43,9 @@
       "link": "https://youtu.be/tR1ClTu4WWU",
       "thumbnail": "/images/uploads/DOTTER Storycircle.webp"
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
   ]
 }

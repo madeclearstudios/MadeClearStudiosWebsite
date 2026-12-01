@@ -23,5 +23,9 @@
   ],
   "coverPhoto": "",
   "gallery": [],
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "live",
+    "immersive-interactive"
+  ]
 }

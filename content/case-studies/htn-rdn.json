@@ -22,6 +22,8 @@
     "live-webinars",
     "content-and-channel-strategy"
   ],
+  "inProduction": false,
+  "inCampaigns": true,
   "client": "medtronic",
   "featuredOnKolPage": true,
   "imageSlider": [],
@@ -68,5 +70,9 @@
       "link": "https://vimeo.com/571615192?share=copy&fl=sv&fe=ci",
       "thumbnail": ""
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "live"
   ]
 }

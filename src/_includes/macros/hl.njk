@@ -1,0 +1,3 @@
+{#- New-look section heading: the last word on a yellow highlight block, as on Home ("Our <services>"), or the words
+    marked [[like this]] (hlText filter in eleventy.config.js). Usage: {% from "macros/hl.njk" import hl %} … {{ hl("Case studies") }} -#}
+{% macro hl(text) -%}{{ text | hlText | safe }}{%- endmacro %}

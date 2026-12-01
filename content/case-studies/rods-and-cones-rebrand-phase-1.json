@@ -12,9 +12,11 @@
   "caseStudyCategory": "",
   "services": [
     "campaign-strategy",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "content-and-channel-strategy"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -30,5 +32,6 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": []
 }

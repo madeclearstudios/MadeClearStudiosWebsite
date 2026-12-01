@@ -18,6 +18,8 @@
     "kol-content",
     "distribution-strategy-and-channel-planning"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "egg-medical",
   "featuredOnKolPage": true,
   "imageSlider": [
@@ -61,5 +63,8 @@
       "link": "https://vimeo.com/800486657?share=copy&fl=sv&fe=ci",
       "thumbnail": ""
     }
+  ],
+  "productionAreas": [
+    "medtech-video"
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "title": "Production",
+  "slug": "production",
+  "parent": "",
+  "draft": false,
+  "hidden": true,
+  "metaTitle": "Medtech and healthcare video production | Made Clear",
+  "metaDescription": "Medtech and healthcare video production: device films, KOL interviews, live cases and VR, made by a crew that knows the cath lab and the theatre team.",
+  "eyebrow": "Production",
+  "heading": "Medtech and healthcare [[video]] production",
+  "intro": "<p>You know your device better than anyone. We help the people who'll use it see it working, and we run the whole production, from the KOL's diary to the final review round, so you can get on with the launch.</p>",
+  "heroButton": "Tell us what you need to explain",
+  "whyTitle": "Why [[production]] matters in healthcare",
+  "whyBody": "<p>Clinicians are trained to trust data, so they're used to seeing trial results on a PowerPoint slide or in a journal article. What changes their thinking is seeing a device work in a real procedure, or hearing a peer they respect explain why they changed their practice.</p>",
+  "pullQuote": "“I knew the data. But watching this, I believed it.”",
+  "pullQuoteAttribution": "A cardiologist after The Curious Case of Coronary Calcium, our VR experience for Shockwave",
+  "pullQuoteCaseStudy": "the-curious-case-of-coronary-calcium",
+  "whyBodyAfter": "<p>That only happens when the production is right. We know exactly what's going to happen in the procedure. The operator is briefed, the patient has consented, and the theatre team knows what our crew will be doing in the room. Once filming starts, it's like we're not there. We work with clinicians in the cath lab and at congresses such as TCT, EuroPCR, ESC, ACC, SCAI and CIRSE.</p><p>If your brief is bigger than the content itself, and you need the strategy and distribution too, start with <a href=\"/campaigns\">Campaigns</a>.</p>",
+  "answerFirst": "",
+  "journeyTitle": "",
+  "journey": [],
+  "groups": [],
+  "subPages": [
+    "medtech-video-production",
+    "hospital-video-production",
+    "live",
+    "immersive-and-interactive"
+  ],
+  "subPagesIntro": "",
+  "productionArea": "",
+  "featuredCaseStudies": [],
+  "caseStudiesTitle": "Recent [[work]]",
+  "caseStudiesIntro": "Films, VR and education series for medtech companies and hospital groups.",
+  "showMicroStrip": false,
+  "showreel": "https://youtu.be/-ST3BlL5ITc",
+  "imagesTitle": "",
+  "images": [],
+  "testimonialClient": "",
+  "faqTitle": "Questions we get [[asked]]",
+  "formIntro": "Tell us what you need to explain, who needs to understand it and when you need it. We'll come back with questions and a plan.",
+  "faqs": [
+    {
+      "question": "What kinds of video do you produce?",
+      "answer": "<p>Device and procedure films, KOL interviews, mechanism of action animation, patient education, documentary series, live cases, webinars and VR. Most of our work is for medtech companies in cardiology, and we also make films for hospital groups such as HCA Healthcare UK.</p>"
+    },
+    {
+      "question": "Do you film procedures and live cases?",
+      "answer": "<p>Yes, in cath labs and theatres. Before the day we meet the consultant and check the imaging feed, ideally on a recce. On the day we set up well before the first patient, brief the team in five minutes and keep one crew member in theatre. Patients are consented on the hospital's filming forms, and no patient faces, names or data appear in the final film.</p>"
+    },
+    {
+      "question": "Will filming slow down the list?",
+      "answer": "<p>No. Patient care comes first, there are no retakes, and we step out whenever we're asked. A fixed 360° camera runs unattended, so the team can work as normal, and we pack down promptly so the list carries on.</p>"
+    },
+    {
+      "question": "Can you find and book the KOLs?",
+      "answer": "<p>Yes. We work with leading interventional cardiologists across Europe and the US. Congresses are often the easiest place to film them, because they're already in one place.</p>"
+    },
+    {
+      "question": "Do you work with medical affairs review?",
+      "answer": "<p>Yes. We build medical affairs review into the schedule from the first conversation, and we expect scripts, animation and edits to go through it. When we film in a hospital, the consultant and the hospital approve the edit too.</p>"
+    },
+    {
+      "question": "Which congresses do you produce at?",
+      "answer": "<p>TCT, EuroPCR, ESC, ACC, SCAI and CIRSE. We film on stands, run interviews and produce content for use during and after the meeting.</p>"
+    },
+    {
+      "question": "Do you work with hospitals as well as medtech companies?",
+      "answer": "<p>Yes. We make patient education and brand films for hospital groups. For HCA Healthcare UK we've filmed across ten hospitals and a research institute, and we've worked with NHS cardiac centres too.</p>"
+    }
+  ],
+  "showreelThumbnail": "/images/8-1.jpg"
+}

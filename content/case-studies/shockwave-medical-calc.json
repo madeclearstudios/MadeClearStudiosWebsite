@@ -15,10 +15,12 @@
     "vr-experiences",
     "campaign-creative-and-concepts",
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "animation",
     "congress-and-event-creative"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "featuredOnKolPage": false,
   "publishedOn": "2026-11-30",
   "body1": "<p>CALC Agency was built for Shockwave Medical to teach one thing well: a four-part checklist that interventional cardiologists can run through before choosing how to modify a calcified coronary lesion. Calcium morphology, Area, Length and depth, Complexity.</p><p></p><p>The checklist was sound. The challenge was making it stick. On a congress floor a physician gives you a few minutes between sessions, and a slide with four letters on it is forgotten by the next coffee.</p><p></p><p>We'd already taken physicians inside a calcified artery with The Curious Case of Coronary Calcium. This time the brief was narrower and harder: teach a decision-making framework rather than tell the story of a disease, and make sure people could still recall it when they took the headset off.</p>",
@@ -37,5 +39,10 @@
       "title": "The CALC Agency: Trailer",
       "link": "https://youtu.be/dPBkCOSmy1s"
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "live",
+    "immersive-interactive"
   ]
 }

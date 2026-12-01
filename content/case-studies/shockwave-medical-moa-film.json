@@ -14,10 +14,12 @@
     "campaign-strategy",
     "content-and-channel-strategy",
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "animation",
     "web-and-interactive-content"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "shockwave-medical",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -33,5 +35,9 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
+  ]
 }

@@ -83,6 +83,23 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("where", (items = [], key, value) => items.filter((i) => i[key] === value));
   eleventyConfig.addFilter("whereIn", (items = [], key, values = []) => items.filter((i) => values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludes", (items = [], key, value) => items.filter((i) => (i[key] || []).includes(value)));
+  // The hub pages (Campaigns, Production) a service line sits in: listed in the hub's own groups or in one of
+  // its sub-category pages' groups. Used for the tags on the Services A-Z.
+  eleventyConfig.addFilter("hubsFor", (slug, hubPages = []) => hubPages
+    .filter((h) => !h.parent && !h.draft)
+    .filter((h) => [h, ...hubPages.filter((c) => c.parent === h.slug && !c.draft)]
+      .some((page) => (page.groups || []).some((g) => (g.services || []).includes(slug)))));
+  // New-look headings: words in [[double brackets]] go on a yellow highlight block. With no brackets, the last word
+  // is highlighted (mode "last") or the whole text (mode "all"). Returns escaped HTML.
+  eleventyConfig.addFilter("hlText", (text = "", mode = "last") => {
+    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const t = esc(text || "");
+    if (/\[\[.+?\]\]/.test(t)) return t.replace(/\[\[(.+?)\]\]/g, '<span class="services-highlight">$1</span>');
+    if (mode === "all") return `<span class="services-highlight">${t}</span>`;
+    const i = t.trim().lastIndexOf(" ");
+    return i < 0 ? `<span class="services-highlight">${t}</span>` : `${t.slice(0, i)} <span class="services-highlight">${t.slice(i + 1)}</span>`;
+  });
+  eleventyConfig.addFilter("whereNotIn", (items = [], key, values = []) => items.filter((i) => !values.includes(i[key])));
   eleventyConfig.addFilter("whereIncludesAny", (items = [], key, values = []) => items.filter((i) => (i[key] || []).some((v) => values.includes(v))));
 
   // Service families: smaller services are folded into a main service page with "partOf" (e.g. 3D model development
@@ -166,7 +183,8 @@ export default function (eleventyConfig) {
   );
   // Work rails: micro case studies and full case studies in one row, newest first by year and month. Each entry is
   // { kind: "micro" | "case", item }. Undated items go last; undated case studies after undated micro case studies.
-  eleventyConfig.addFilter("workRailMix", (micros = [], cases = []) => {
+  // With `datedCases` (hub pages), case studies keep their year and sort in with the micro case studies by date.
+  eleventyConfig.addFilter("workRailMix", (micros = [], cases = [], datedCases = false) => {
     const monthNo = (m) => MONTHS.indexOf(m) + 1; // 0 when not set
     const all = [
       ...micros.map((item, i) => ({ kind: "micro", item, i })),
@@ -174,8 +192,8 @@ export default function (eleventyConfig) {
     ];
     // Case studies show no date, so they follow the micro case studies, in their Ordering order
     return all.sort((a, b) =>
-      (a.kind === "case") - (b.kind === "case") ||
-      (a.kind === "case" ? 0 : (b.item.year || 0) - (a.item.year || 0) || monthNo(b.item.month) - monthNo(a.item.month)) ||
+      (datedCases ? 0 : (a.kind === "case") - (b.kind === "case")) ||
+      (a.kind === "case" && !datedCases ? 0 : (b.item.year || 0) - (a.item.year || 0) || monthNo(b.item.month) - monthNo(a.item.month)) ||
       a.i - b.i
     );
   });

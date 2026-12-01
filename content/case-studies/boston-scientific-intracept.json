@@ -12,9 +12,11 @@
   "caseStudyCategory": "",
   "services": [
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "vr-experiences"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "boston-scientific",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -30,5 +32,9 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
+  ]
 }

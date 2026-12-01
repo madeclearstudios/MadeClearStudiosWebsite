@@ -228,6 +228,21 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   <div class="overlay-wrapper"></div>
                 </div>
                 {%- endif %}
+                {#- Hub tags (Production / Campaigns, ticked in Pages CMS), stacked on yellow, above the services. They link to
+                    the hub once it is published (always on previews and locally) -#}
+                {%- set csHubs = [] %}
+                {%- if cs.inProduction %}{% set csHubs = (csHubs.push({ slug: "production", name: "Production" }), csHubs) %}{% endif %}
+                {%- if cs.inCampaigns %}{% set csHubs = (csHubs.push({ slug: "campaigns", name: "Campaigns" }), csHubs) %}{% endif %}
+                {%- if csHubs.length %}
+                <div role="list" class="flex vertical gap-0-5 align-start case-hub-tags">
+                  {%- for tag in csHubs %}{% set tagHub = hubPages | findBy("slug", tag.slug) %}
+                  <p role="listitem" class="text-size-xsmall font-600 case-hub-tag">
+                    {%- if tagHub and not tagHub.draft and (not tagHub.hidden or buildContext != "production") %}<a href="/{{ tagHub.path }}" class="case-service-link"><span class="services-highlight">{{ tag.name }}</span></a>
+                    {%- else %}<span class="case-service-link"><span class="services-highlight">{{ tag.name }}</span></span>{% endif %}
+                  </p>
+                  {%- endfor %}
+                </div>
+                {%- endif %}
                 <div class="flex vertical gap-1 align-start">
                   <h3 class="h4 relative">Services</h3>
                   <div class="w-dyn-list">
@@ -374,6 +389,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   {%- if other.coverPhoto %}<img src="{{ other.coverPhoto }}" loading="lazy" alt="{{ other.title }}" class="width-100-pct _16x9 fit-cover radius-0-25">
                   {%- else %}<div class="width-100-pct _16x9 radius-0-25 media-placeholder">Photo</div>{% endif %}
                   <div class="flex vertical gap-0-5">
+                    {%- set tileClient = other.client %}{% include "work-tile-logo.njk" %}
                     <p class="text-size-xsmall font-600 text-color-grey-4">Case study</p>
                     <h3>{{ other.title }}</h3>
                     <p class="{{ 'w-dyn-bind-empty' if not other.overview }}">{{ other.overview }}</p>

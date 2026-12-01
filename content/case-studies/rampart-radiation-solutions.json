@@ -11,12 +11,14 @@
   "overlay": "",
   "caseStudyCategory": "",
   "services": [
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "vr-experiences",
     "web-and-interactive-content",
     "distribution-strategy-and-channel-planning",
     "animation"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "rampart-ic",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -32,5 +34,9 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
+  ]
 }

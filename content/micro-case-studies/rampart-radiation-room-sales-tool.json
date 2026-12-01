@@ -23,5 +23,9 @@
   ],
   "coverPhoto": "",
   "gallery": [],
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
+  ]
 }

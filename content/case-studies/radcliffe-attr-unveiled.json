@@ -13,8 +13,10 @@
   "services": [
     "campaign-strategy",
     "medical-film-and-documentary",
-    "brand-strategy"
+    "brand-strategy-and-identity"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -30,5 +32,8 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video"
+  ]
 }

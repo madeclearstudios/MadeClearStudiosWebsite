@@ -18,6 +18,8 @@
     "web-and-interactive-content",
     "campaign-creative-and-concepts"
   ],
+  "inProduction": false,
+  "inCampaigns": true,
   "client": "orsif",
   "featuredOnKolPage": true,
   "imageSlider": [],
@@ -39,5 +41,9 @@
       "link": "https://www.youtube.com/embed/w1PoLwVi2Qw?si=UlJPkvKUYqTEvDmy",
       "thumbnail": "/images/uploads/webflow/6ab51474500d02ea30b02be5_w1PoLwVi2Qw-HD.jpg"
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
   ]
 }

@@ -15,9 +15,11 @@
     "vr-experiences",
     "campaign-creative-and-concepts",
     "medical-film-and-documentary",
-    "brand-strategy",
+    "brand-strategy-and-identity",
     "animation"
   ],
+  "inProduction": false,
+  "inCampaigns": false,
   "client": "shockwave-medical",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -33,5 +35,9 @@
   "body3": "",
   "title4": "",
   "body4": "",
-  "videos": []
+  "videos": [],
+  "productionAreas": [
+    "medtech-video",
+    "immersive-interactive"
+  ]
 }

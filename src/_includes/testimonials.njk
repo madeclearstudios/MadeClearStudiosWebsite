@@ -1,7 +1,10 @@
-{#- Client testimonials slider (Clients collection: testimonial, logo, person, role, company). -#}
+{#- Client testimonials slider (Clients collection: testimonial, logo, person, role, company). Set `testimonialFirst`
+    (a client slug) to start the slider with that client (hub pages do). -#}
 <div class="w-dyn-list">
               <div role="list" class="flex gap-6 t_vertical t_gap-3 w-dyn-items">
-                {%- for client in clients | published %}{% if client.testimonial %}
+                {%- set tClients = clients | published %}
+                {%- if testimonialFirst %}{% set tClients = (tClients | whereIn("slug", [testimonialFirst])).concat(tClients | whereNotIn("slug", [testimonialFirst])) %}{% endif %}
+                {%- for client in tClients %}{% if client.testimonial %}
                 <div role="listitem" class="testimonial-item w-dyn-item">
                   <div class="max-w-440 height-100-pct margin-0-auto">
                     <div class="flex vertical gap-4 t_gap-1-5 justify-space-between height-100-pct">

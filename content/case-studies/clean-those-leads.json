@@ -33,6 +33,8 @@
     "campaign-creative-and-concepts",
     "medical-film-and-documentary"
   ],
+  "inProduction": false,
+  "inCampaigns": true,
   "client": "radcare-medical-services",
   "featuredOnKolPage": true,
   "imageSlider": [
@@ -88,5 +90,8 @@
       "link": "https://youtu.be/Xa019ffO7Tc",
       "thumbnail": "/images/uploads/webflow/6ab5222cbe112177617263ea_Xa019ffO7Tc-HD.jpg"
     }
+  ],
+  "productionAreas": [
+    "medtech-video"
   ]
 }

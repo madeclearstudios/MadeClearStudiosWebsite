@@ -19,6 +19,8 @@
     "kol-content",
     "platform-distribution-and-performance"
   ],
+  "inProduction": true,
+  "inCampaigns": false,
   "client": "shockwave-medical",
   "featuredOnKolPage": false,
   "imageSlider": [],
@@ -40,5 +42,9 @@
       "link": "https://www.youtube.com/embed/J3-fZvUYvDg?si=u_DHQQ-hWYxiMY9q",
       "thumbnail": "/images/uploads/webflow/6ab51413ffd83f8ffbf4b970_J3-fZvUYvDg-HD.jpg"
     }
+  ],
+  "productionAreas": [
+    "medtech-video",
+    "live"
   ]
 }
