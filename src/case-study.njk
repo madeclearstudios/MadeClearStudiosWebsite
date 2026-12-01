@@ -260,22 +260,48 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
               </div>
               <div class="height-4 t_height-3"></div>
               {%- endif %}
+              {#- The story's four sections. An optional pull quote (pullQuote, pullQuoteAttribution) sits after the section
+                  named in pullQuoteAfter (default 4, The outcome), large in Clearface with a yellow rule -#}
               <div class="flex vertical gap-5 t_gap-4 m_gap-3">
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title1 }}">{{ cs.title1 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body1 }}">{{ cs.body1 | tidyHtml | safe }}</div>
+                  {%- if cs.pullQuote and (cs.pullQuoteAfter or "4") == "1" %}
+                  <figure class="case-pullquote">
+                    <blockquote>{{ cs.pullQuote }}</blockquote>
+                    {%- if cs.pullQuoteAttribution %}<figcaption class="text-size-xsmall font-600">{{ cs.pullQuoteAttribution }}</figcaption>{% endif %}
+                  </figure>
+                  {%- endif %}
                 </div>
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title2 }}">{{ cs.title2 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body2 }}">{{ cs.body2 | tidyHtml | safe }}</div>
+                  {%- if cs.pullQuote and (cs.pullQuoteAfter or "4") == "2" %}
+                  <figure class="case-pullquote">
+                    <blockquote>{{ cs.pullQuote }}</blockquote>
+                    {%- if cs.pullQuoteAttribution %}<figcaption class="text-size-xsmall font-600">{{ cs.pullQuoteAttribution }}</figcaption>{% endif %}
+                  </figure>
+                  {%- endif %}
                 </div>
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title3 }}">{{ cs.title3 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body3 }}">{{ cs.body3 | tidyHtml | safe }}</div>
+                  {%- if cs.pullQuote and (cs.pullQuoteAfter or "4") == "3" %}
+                  <figure class="case-pullquote">
+                    <blockquote>{{ cs.pullQuote }}</blockquote>
+                    {%- if cs.pullQuoteAttribution %}<figcaption class="text-size-xsmall font-600">{{ cs.pullQuoteAttribution }}</figcaption>{% endif %}
+                  </figure>
+                  {%- endif %}
                 </div>
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title4 }}">{{ cs.title4 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body4 }}">{{ cs.body4 | tidyHtml | safe }}</div>
+                  {%- if cs.pullQuote and (cs.pullQuoteAfter or "4") == "4" %}
+                  <figure class="case-pullquote">
+                    <blockquote>{{ cs.pullQuote }}</blockquote>
+                    {%- if cs.pullQuoteAttribution %}<figcaption class="text-size-xsmall font-600">{{ cs.pullQuoteAttribution }}</figcaption>{% endif %}
+                  </figure>
+                  {%- endif %}
                 </div>
               </div>
             </div>

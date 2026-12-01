@@ -90,6 +90,12 @@ content:
           - { name: archived, label: Archived, type: boolean, default: false }
           - { name: order, label: Order, description: "Set the order in Ordering instead.", type: number, hidden: true }
           - { name: overview, label: Overview, description: "The intro under the title, also used on cards and in search results.", type: text }
+          - { name: pullQuote, label: Pull quote, description: "Optional: a short quote set large in the story, e.g. a client line. Include the quote marks.", type: text }
+          - { name: pullQuoteAttribution, label: Pull quote attribution, description: "e.g. Sam Hart, Sales, RadCare Medical Services", type: string }
+          - name: pullQuoteAfter
+            label: Pull quote goes after
+            type: select
+            options: { values: [ { value: "1", label: Section 1 }, { value: "2", label: Section 2 }, { value: "3", label: Section 3 }, { value: "4", label: Section 4 (default) } ] }
           - name: stats
             label: Key numbers
             description: "Optional, up to three: a number (e.g. 18, 60, 1.2m, 9.1/10) and a short explainer, shown under the overview. Keep numbers short so they fit the circle."

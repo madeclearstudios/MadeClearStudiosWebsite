@@ -212,3 +212,12 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 }
 .case-look .case-stat_text { font-family: var(--st-serif); font-weight: 700; font-size: 0.95rem; line-height: 1.4; letter-spacing: 0; }
 html.night-mode .case-look .case-stat_number { border-color: var(--light); }
+/* Case study pull quote (pullQuote): an inline quote in the story, large Clearface Bold Italic with a yellow rule,
+   the same style as the hub pages' pull quote */
+.case-look .case-pullquote { margin: 1.75rem 0 0; }
+.case-look .case-pullquote blockquote {
+  font-family: var(--st-serif); font-weight: 700; font-style: italic; font-size: 1.75rem; line-height: 1.3; letter-spacing: 0;
+  border-left: 6px solid var(--st-yellow); padding-left: 1.5rem; margin: 0;
+}
+.case-look .case-pullquote figcaption { margin-top: 1rem; padding-left: calc(1.5rem + 6px); text-align: left; }
+@media (max-width: 767px) { .case-look .case-pullquote blockquote { font-size: 1.4rem; } }
