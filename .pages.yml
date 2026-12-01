@@ -487,6 +487,8 @@ content:
               - { name: text, label: Text, type: text }
               - { name: link, label: Link, description: "Optional, e.g. /production", type: string }
               - { name: linkLabel, label: Link text, description: "Empty shows Find out more.", type: string }
+          - { name: combineGroups, label: Show the service lines as one grid, description: "Every group's service lines in one numbered grid under one heading, with no group headings.", type: boolean, default: false }
+          - { name: combinedGroupsTitle, label: Service line grid heading, description: "e.g. How a campaign [[runs]]", type: string }
           - { name: hideGroups, label: Hide the service line sections, description: "The groups still tag each service with this hub on the Services page.", type: boolean, default: false }
           - name: groups
             label: Service line groups

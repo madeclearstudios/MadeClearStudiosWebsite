@@ -18,33 +18,10 @@
   "whyBodyAfter": "<p>We produce everything ourselves, so the idea in the strategy workshop is the idea in the finished film. If you only need something made, start with <a href=\"/production\">Production</a>.</p>",
   "answerFirst": "",
   "journeyTitle": "How a campaign [[runs]]",
-  "journey": [
-    {
-      "title": "Strategy",
-      "text": "We start with the commercial problem: who has to change their mind, what's stopping them and where they'll see us.",
-      "link": "",
-      "linkLabel": ""
-    },
-    {
-      "title": "Creative",
-      "text": "One idea that can carry the whole campaign, from the hero film to the sales deck.",
-      "link": "",
-      "linkLabel": ""
-    },
-    {
-      "title": "Production",
-      "text": "Films, VR, animation and live content, made by our own crew.",
-      "link": "/production",
-      "linkLabel": "See Production"
-    },
-    {
-      "title": "Distribution",
-      "text": "Paid and organic social, clinician influencers, congress stands and sales content, planned so the work reaches the people it was made for.",
-      "link": "",
-      "linkLabel": ""
-    }
-  ],
-  "hideGroups": true,
+  "journey": [],
+  "combineGroups": true,
+  "combinedGroupsTitle": "How a campaign [[runs]]",
+  "hideGroups": false,
   "groups": [
     {
       "title": "Strategy",
