@@ -134,7 +134,7 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.subPages and hub.subPages.length %}
       <section class="section padding-3 hub-group">
         <div class="container">
-          <h2 class="relative text-align-center">What we <span class="services-highlight">produce</span></h2>
+          <h2 class="relative text-align-center">Video content we <span class="services-highlight">produce</span></h2>
           <div class="height-1-5"></div>
           <ul role="list" class="hub-subgrid">
             {%- for slug in hub.subPages %}{% set sub = hubPages | findBy("slug", slug) %}{% if sub and not sub.draft %}
@@ -145,8 +145,8 @@ const eleventyExcludeFromCollections = true;
               <div class="hub-sub_img media-placeholder">Photo</div>
               {%- endif %}
               <h3 class="hub-sub_title">{{ sub.title }}</h3>
-              <p>{{ (sub.cardText or (sub.intro | striptags)) | metaDescription(320) }}</p>
-              <a href="/{{ sub.path }}" class="button primary w-inline-block hub-sub_button"><div>Find out more<span class="visually-hidden"> about {{ sub.title }}</span></div><div class="hover-button-blur"></div></a>
+              <p>{{ (sub.cardText or (sub.intro | striptags)) | metaDescription(420) }}</p>
+              <a href="/{{ sub.path }}" class="hub-sub_more"><span class="hub-sub_more-text">Find out more</span><span class="visually-hidden"> about {{ sub.title }}</span></a>
             </li>
             {%- endif %}{% endfor %}
           </ul>

@@ -275,3 +275,19 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 @media screen and (max-width: 599px) {
   .case-look.hub-page .hub-subgrid { grid-template-columns: 1fr; }
 }
+/* Sub-category cards, refined: titles at h3 size held to a two-line block, so every card's text starts on
+   the same line; a text "Find out more" link that gets the yellow highlighter on hover (the whole card is the link) */
+.case-look.hub-page .hub-sub { position: relative; }
+.case-look.hub-page .hub-sub .hub-sub_title {
+  font-size: 1.1rem; line-height: 1.25; letter-spacing: -0.01em;
+  min-height: calc(2em * 1.25); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.case-look.hub-page .hub-sub_more { color: inherit; text-decoration: none; font: 600 0.85rem/1.4 var(--st-head); letter-spacing: 0.06em; }
+.case-look.hub-page .hub-sub_more::after { content: ""; position: absolute; inset: 0; }
+.case-look.hub-page .hub-sub_more-text {
+  padding: 0.05em 0.15em; background: linear-gradient(var(--st-yellow), var(--st-yellow)) no-repeat 0 100% / 0% 100%;
+  transition: background-size 0.2s ease;
+}
+.case-look.hub-page .hub-sub:hover .hub-sub_more-text,
+.case-look.hub-page .hub-sub_more:focus-visible .hub-sub_more-text { background-size: 100% 100%; color: #000; }
+@media (prefers-reduced-motion: reduce) { .case-look.hub-page .hub-sub_more-text { transition: none; } }
