@@ -339,7 +339,7 @@ const eleventyExcludeFromCollections = true;
       {%- if hub.faqs and hub.faqs.length %}
       <div class="section padding-3 bg-brand height-transition">
         <div class="container-medium">
-          <h2 class="relative service-faq-heading">{% if hub.faqTitle %}{{ hl(hub.faqTitle) }}{% else %}FAQ{% endif %}</h2>
+          <h2 class="relative service-faq-heading">{% if hub.faqTitle %}{{ hl(hub.faqTitle) }}{% else %}Frequently Asked <span class="services-highlight">Questions</span>{% endif %}</h2>
           <div class="height-1"></div>
           <div class="faq-list service-faq">
             {%- for faq in hub.faqs %}
