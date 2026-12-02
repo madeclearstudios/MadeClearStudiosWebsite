@@ -369,3 +369,20 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 @media (prefers-reduced-motion: reduce) {
   .case-look h1 .services-highlight { animation: none; --title-hl: 100%; }
 }
+
+/* Services page panels (A to Z and How we work), Dec 2026: no box, outline or hard shadow, just a thin line above and
+   below each; the hub tags are flat yellow chips with soft corners */
+.services-page.case-look .services-az_list { padding: 0; column-gap: 2rem; row-gap: 0; }
+.services-page.case-look .services-az_card.home-service-panel,
+.services-page.case-look .services-signpost.home-service-panel {
+  border: 0 !important; border-top: 1px solid var(--st-ink) !important;
+  border-radius: 0 !important; box-shadow: none !important; transform: none !important; background: transparent; padding: 1.75rem 0;
+}
+/* one line between rows (each panel's top line) and one closing line under the list */
+.services-page.case-look .services-az_list, .services-page.case-look .services-signposts_grid { border-bottom: 1px solid var(--st-ink); }
+.services-page.case-look .services-az_card.home-service-panel:hover,
+.services-page.case-look .services-signpost.home-service-panel:hover { background: transparent !important; transform: none !important; box-shadow: none !important; }
+.services-page.case-look .services-az_card:hover h3, .services-page.case-look .services-signpost:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.services-page.case-look .services-az_tag { border: 0; border-radius: 4px; padding: 0.2rem 0.55rem; }
+.services-page.case-look .services-signposts_grid { gap: 0 2rem; }
+html.night-mode .services-page.case-look .services-az_card:hover *, html.night-mode .services-page.case-look .services-signpost:hover * { color: inherit; }
