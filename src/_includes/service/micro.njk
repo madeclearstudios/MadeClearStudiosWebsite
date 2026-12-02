@@ -1,7 +1,6 @@
 {#- Body of a micro case study page (src/micro-case-study.njk). Expects `m` (an item from microCaseStudies.json). -#}
 {%- set mClient = clients | findBy("slug", m.client) %}
 {%- set mServices = m.services | toMainServices(services) %}
-{%- set moreFromClient = caseStudies | published | where("client", m.client) | sortByOrder %}
 {%- if m.hidden %}
       <div class="review-banner">Review only: this page is hidden from visitors and search engines. Set <code>"hidden": false</code> in microCaseStudies.json to publish it.</div>
 {%- endif %}
@@ -82,32 +81,7 @@
       {%- set svc = null %}
       {%- include "service/media.njk" %}
 
-      {%- if moreFromClient.length or mServices.length %}
-      <section class="section padding-5">
-        <div class="container">
-          <div class="flex vertical align-center text-align-center gap-1">
-            {%- if moreFromClient.length %}
-            <h2 class="relative">More with {{ mClient.name if mClient else "this client" }}</h2>
-            <div class="height-1"></div>
-            <div class="flex gap-1 children-wrap justify-center">
-              {%- for cs in moreFromClient %}
-              <a href="/case-study/{{ cs.slug }}" class="button-secondary w-inline-block">
-                <div class="text-size-xsmall font-600 relative">
-                  <div class="text-breaking-no-wrap">{{ cs.title }}</div>
-                  <div class="button-secondary-bg"></div>
-                </div>
-              </a>
-              {%- endfor %}
-            </div>
-            {%- endif %}
-            {%- for s in mServices %}{% if s.hasPage and not s.hidden %}
-            <div class="height-2"></div>
-            <a href="/services/{{ s.slug }}" class="button primary w-inline-block">
-              <div>More about {{ s.name | lower }}</div>
-              <div class="hover-button-blur"></div>
-            </a>
-            {%- endif %}{% endfor %}
-          </div>
-        </div>
-      </section>
-      {%- endif %}
+      {#- The project's services, in the FAQ layout (replaced the "More with <client>" buttons, Dec 2026) -#}
+      {%- set relatedList = mServices %}
+      {%- set relatedTitle = "Services on this project" %}
+      {% include "related-services.njk" %}

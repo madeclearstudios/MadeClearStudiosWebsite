@@ -80,27 +80,6 @@
         </div>
       </section>
 
-      {#- Recent work: micro case studies first, then any full case studies using this service -#}
-      {%- if micros.length or bigCases.length or svc.hidden %}
-      <section class="section padding-5" id="recent-work">
-        <div class="container">
-          <div class="flex vertical gap-0-5">
-            <h2 class="relative">Recent work</h2>
-            <p>{{ svc.recentWorkIntro or "Projects we have delivered with this service." }}</p>
-          </div>
-          <div class="height-2"></div>
-        </div>
-        {%- set railMicros = micros | newestFirst %}
-        {%- set railCases = bigCases %}
-        {% include "work-rail.njk" %}
-      </section>
-      {%- endif %}
-
-      {%- set gallery = svc.gallery or [] %}
-      {%- set skipGallery = true %}
-      {%- set videos = svc.videos | playableVideos %}
-      {%- include "service/media.njk" %}
-
       {#- FAQs: the questions people (and answer engines) ask; also published as FAQPage structured data -#}
       {%- if svc.faqs and svc.faqs.length %}
       <div class="section padding-3 bg-brand height-transition">
@@ -126,24 +105,28 @@
       </div>
       {%- endif %}
 
-      {#- Related services -#}
-      {%- if related.length %}
-      <section class="section padding-5">
+      {#- Recent work: micro case studies first, then any full case studies using this service -#}
+      {%- if micros.length or bigCases.length or svc.hidden %}
+      <section class="section padding-5" id="recent-work">
         <div class="container">
-          <h2 class="relative">Related services</h2>
+          <div class="flex vertical gap-0-5">
+            <h2 class="relative">Recent work</h2>
+            <p>{{ svc.recentWorkIntro or "Projects we have delivered with this service." }}</p>
+          </div>
           <div class="height-2"></div>
-          <ul role="list" class="grid _12-col col-gap-5 row-gap-1-25 t_flex t_vertical t_gap-0 service-list">
-            {%- for r in related %}
-            {%- set rCat = serviceCategories | findBy("slug", r.serviceCategory) %}
-            <li class="_6-col">
-              <a href="{{ ('/services/' + r.slug) if (r.hasPage and not r.hidden) else ('/services#' + (rCat.slug if rCat else '')) }}" class="flex justify-space-between align-center padding-vertical padding-1-25 relative c_arrow-link height-100-pct gap-1 service-link-row">
-                <h3>{{ r.name }}</h3>
-                <span class="arrow-play" aria-hidden="true">▶</span>
-                <div class="divider absolute bottom-0"></div>
-              </a>
-            </li>
-            {%- endfor %}
-          </ul>
         </div>
+        {%- set railMicros = micros | newestFirst %}
+        {%- set railCases = bigCases %}
+        {% include "work-rail.njk" %}
       </section>
       {%- endif %}
+
+      {%- set gallery = svc.gallery or [] %}
+      {%- set skipGallery = true %}
+      {%- set videos = svc.videos | playableVideos %}
+      {%- include "service/media.njk" %}
+
+      {#- Related services, in the FAQ layout -#}
+      {%- set relatedList = related %}
+      {%- set relatedTitle = "Related services" %}
+      {% include "related-services.njk" %}

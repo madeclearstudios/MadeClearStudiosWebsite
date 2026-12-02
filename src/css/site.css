@@ -1385,3 +1385,20 @@ html.night-mode .button-secondary { border-color: var(--dark); }
   background: #ff0 !important; background-image: none !important; color: #000; padding: 0.02em 0.12em;
   -webkit-backdrop-filter: none; backdrop-filter: none; animation: none;
 }
+
+/* Related services (service pages; the project's services on micro case studies), Dec 2026: the FAQ layout on the
+   white page, the heading on the left and each service on the right as a white panel with a thin outline, 6px
+   corners, a small gap and the ▶ arrow; the name underlines on hover */
+.related-panels_grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start; }
+.related-panels_title { margin: 0; position: sticky; top: 2rem; }
+.related-panels_list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.related-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.4rem 1.15rem 1.5rem;
+  background: var(--light); border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 6px; color: var(--dark); text-decoration: none; }
+.related-panel_name { font: 600 1rem/1.35 Borna, "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.005em; }
+.related-panel:hover .related-panel_name, .related-panel:focus-visible .related-panel_name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.related-panel .arrow-play { font-size: 0.75rem; margin: 0; }
+html.night-mode .related-panel { border-color: rgba(255, 255, 255, 0.2); }
+@media (max-width: 991px) {
+  .related-panels_grid { grid-template-columns: 1fr; row-gap: 1.5rem; }
+  .related-panels_title { position: static; }
+}

@@ -1,0 +1,21 @@
+{#- Related services in the FAQ layout: the heading on the left (sticky on desktop) and each service on the right as
+    its own white panel with a thin outline, 6px corners and the ▶ arrow. Expects `relatedList` (services) and
+    optionally `relatedTitle`. Used on service pages and micro case studies. Styles: "Related services" in site.css -#}
+{%- if relatedList and relatedList.length %}
+<section class="section padding-3 related-panels">
+  <div class="container related-panels_grid">
+    <h2 class="relative related-panels_title">{{ relatedTitle or "Related services" }}</h2>
+    <ul role="list" class="related-panels_list">
+      {%- for r in relatedList %}
+      {%- set rCat = serviceCategories | findBy("slug", r.serviceCategory) %}
+      <li>
+        <a href="{{ ('/services/' + r.slug) if (r.hasPage and not r.hidden) else ('/services#' + (rCat.slug if rCat else '')) }}" class="related-panel">
+          <span class="related-panel_name">{{ r.name }}</span>
+          <span class="arrow-play" aria-hidden="true">▶</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
