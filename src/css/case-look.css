@@ -427,3 +427,16 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 html.night-mode .lab-btn { border-color: var(--light); }
 html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
 @media (prefers-reduced-motion: reduce) { .lab-btn { transition: none; } }
+/* Home lab: the yellow highlighter on "award-winning medtech content agency" sweeps in from the left on page load.
+   The site-wide highlight rule is !important, which an animation can't override, so the width runs through a
+   registered custom property (--lab-hl) that the !important background-size reads */
+@property --lab-hl { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.case-look.home-look main .lab-hero_copy h1 .services-highlight {
+  --lab-hl: 0%;
+  background: linear-gradient(var(--st-yellow), var(--st-yellow)) no-repeat 0 0 / var(--lab-hl) 100% !important;
+  animation: lab-highlight-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+}
+@keyframes lab-highlight-in { from { --lab-hl: 0%; } to { --lab-hl: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .case-look.home-look main .lab-hero_copy h1 .services-highlight { animation: none; --lab-hl: 100%; }
+}
