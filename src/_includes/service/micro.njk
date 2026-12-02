@@ -29,15 +29,6 @@
                   <p>{{ mDate }}</p>
                 </div>
                 {%- endif %}
-                {%- if mServices.length %}
-                <div class="flex vertical gap-0-5">
-                  <p class="text-size-xsmall font-600 text-color-grey-4">Service</p>
-                  {%- for s in mServices %}
-                  {%- set sCat = serviceCategories | findBy("slug", s.serviceCategory) %}
-                  <p><a href="{{ ('/services/' + s.slug) if (s.hasPage and not s.hidden) else ('/services#' + (sCat.slug if sCat else '')) }}" class="link-dark">{{ s.name }}</a></p>
-                  {%- endfor %}
-                </div>
-                {%- endif %}
               </div>
             </div>
             <div class="_8-col">
