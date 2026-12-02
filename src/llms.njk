@@ -10,6 +10,14 @@ eleventyExcludeFromCollections: true
 
 Contact: hello@madeclearstudios.com, +44 (0) 1865 965389, {{ siteUrl }}/contact
 
+## How we work: Campaigns and Production
+{%- for hub in hubPages %}{% if not hub.draft and not hub.hidden and not hub.parent %}
+- [{{ hub.title }}]({{ siteUrl }}/{{ hub.path }}): {{ hub.metaDescription | striptags | trim }}
+{%- for sub in hubPages %}{% if sub.parent == hub.slug and not sub.draft and not sub.hidden %}
+  - [{{ sub.title }}]({{ siteUrl }}/{{ sub.path }}): {{ (sub.cardText or sub.metaDescription) | striptags | trim }}
+{%- endif %}{% endfor %}
+{%- endif %}{% endfor %}
+
 ## Services
 {%- for cat in serviceCategories | published | sortByOrder %}
 - {{ cat.name }}: {{ (cat.teaser or cat.description) | striptags | replace("\n", " ") | trim }}
@@ -32,9 +40,21 @@ Contact: hello@madeclearstudios.com, +44 (0) 1865 965389, {{ siteUrl }}/contact
 - [{{ insight.title }}]({{ siteUrl }}/insights/{{ insight.slug }}){% if insight.overview %}: {{ insight.overview | striptags | replace("\n", " ") | trim }}{% endif %}
 {%- endfor %}
 
+## Frequently asked questions
+{#- Every hub page's FAQs, question and answer, so assistants can quote them directly -#}
+{%- for hub in hubPages %}{% if not hub.draft and not hub.hidden and hub.faqs and hub.faqs.length %}
+
+### {{ hub.title }} ({{ siteUrl }}/{{ hub.path }})
+{%- for faq in hub.faqs %}
+- {{ faq.question }} {{ faq.answer | striptags | replace("\n", " ") | trim }}
+{%- endfor %}
+{%- endif %}{% endfor %}
+
 ## Key pages
 - [About]({{ siteUrl }}/about): who we are, our philosophy and FAQs
-- [Services]({{ siteUrl }}/services): all services by category
+- [Services]({{ siteUrl }}/services): every service, A to Z
+- [Campaigns]({{ siteUrl }}/campaigns): medtech marketing campaigns, from strategy to results
+- [Production]({{ siteUrl }}/production): medtech and healthcare video production
 - [Case studies]({{ siteUrl }}/case-studies): featured work and the full body of work
 - [KOL Hub]({{ siteUrl }}/kol-hub): the cardiologists and key opinion leaders we have worked with
 - [Medical device marketing agency]({{ siteUrl }}/medical-device-marketing-agency): how we work with medtech and medical device companies, what we do, case studies and FAQs

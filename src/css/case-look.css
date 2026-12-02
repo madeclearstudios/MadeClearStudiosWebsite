@@ -369,3 +369,5 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 }
 .case-look.home-look .home-hub-az a { color: inherit; text-decoration: none; font-weight: 600; }
 @media (max-width: 767px) { .case-look.home-look .home-hub-panels { grid-template-columns: 1fr; } }
+/* Home "Our work" intro: Borna body text, not the Clearface section-intro style */
+.case-look.home-look main section > .container > .flex.vertical > p.home-work-intro { font-family: var(--st-body); font-weight: 400; font-size: 0.95rem; line-height: 1.65; letter-spacing: 0.02em; max-width: 27rem; }

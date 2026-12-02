@@ -48,7 +48,9 @@ export default function (eleventyConfig) {
     const out = this.page.outputPath;
     if (!out || !out.endsWith(".html") || this.page.url === "/404.html" || /name="robots" content="noindex"/.test(content)) return content;
     const path = this.page.url === "/" ? "/" : this.page.url.replace(/\.html$/, "");
-    return content.replace("</head>", `  <link rel="canonical" href="${siteUrl}${path}">\n</head>`);
+    // og:url matches the canonical, so shares and search engines agree on the page's address
+    const ogUrl = /property="og:url"/.test(content) ? "" : `  <meta property="og:url" content="${siteUrl}${path}">\n`;
+    return content.replace("</head>", `  <link rel="canonical" href="${siteUrl}${path}">\n${ogUrl}</head>`);
   });
 
   // /llms.txt is plain text: undo the HTML escaping templates apply (&amp; &#39; ...)
