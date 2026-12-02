@@ -417,3 +417,33 @@ html.night-mode .services-page.case-look .services-az_card:hover *, html.night-m
 @media (max-width: 767px) { .case-look.home-look .home-hub-panels { row-gap: 0; } }
 /* Related services sit in the new look's heading style on service and micro case study pages */
 .case-look .related-panels_title { font-family: var(--st-head); text-transform: none; letter-spacing: -0.02em; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1.18; }
+
+/* ===== Soft panels (Dec 2026): the neo-brutalist look is gone =====
+   Cards are "soft panels": a 1px light outline, 6px corners like the buttons and a very gentle shadow underneath
+   (--soft-*). List rows use a thin line above each row and one under the list instead. No hard shadows, no lift. */
+.case-look {
+  --soft-border: 1px solid rgba(0, 0, 0, 0.15);
+  --soft-radius: 6px;
+  --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --soft-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(0, 0, 0, 0.07);
+}
+html.night-mode .case-look { --soft-border: 1px solid rgba(255, 255, 255, 0.2); --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); --soft-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5); }
+.case-look { --st-line: 1px solid var(--st-ink); --st-shadow: none; --st-shadow-sm: none; }
+/* Soft panels: project cards, How it works boxes, hub cards and steps, KOL cards, outcomes, old related rows */
+.case-look .work-tile, .case-look .service-steps > li, .case-look .home-service-panel, .case-look.hub-page .hub-journey_steps li,
+.case-look #experts-slider .splide__slide > div, .case-look .service-outcome, .case-look .service-link-row {
+  border: var(--soft-border) !important; border-radius: var(--soft-radius) !important; box-shadow: var(--soft-shadow) !important;
+  transform: none !important; background: var(--st-paper) !important; transition: box-shadow 0.2s ease;
+}
+.case-look .work-tile:hover, .case-look a.home-service-panel:hover, .case-look a.home-service-panel:focus-visible, .case-look .service-link-row:hover { box-shadow: var(--soft-shadow-hover) !important; }
+.case-look a.home-service-panel:hover h3, .case-look .service-link-row:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.case-look .service-steps > li:hover, .case-look .service-steps > li:hover * , .case-look .home-service-panel:hover * { color: inherit; }
+.case-look .service-steps .service-ticks li { border: 0 !important; box-shadow: none !important; background: none !important; border-radius: 0 !important; }
+.case-look .work-tile img, .case-look .work-tile .media-placeholder { border: 0 !important; border-radius: 4px !important; }
+.case-look #experts-slider .splide__slide > div { overflow: hidden; }
+.case-look .service-intro { border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
+/* Badges and tick boxes keep their shape, with soft corners */
+.case-look .service-step-num, .case-look .home-service-panel .text-size-xsmall { border-radius: 4px; }
+.case-look .service-ticks li::before, .case-look .micro-list li::before, .case-look .service-outcome::before { border-width: 1px !important; border-radius: 3px; }
+/* Home "What we do" keeps the line style (a line above each panel, one under the pair) */
+.case-look.home-look .home-hub-panels .home-service-panel { border: 0 !important; border-top: 1px solid var(--st-ink) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
