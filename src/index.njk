@@ -73,40 +73,43 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
     </div>
     {% include "nav.njk" %}
     <main class="main">
-      <section class="section padding-3 overflow-hidden">
-        <div class="container-medium">
-          {#- Hero: a liquid drop that sits over the copy and magnifies it (js/fluid-blob.js, lens mode) -#}
-          <div class="c_hero-height">
-            <div class="flex justify-center align-center m_width-100-pct relative">
-              <div class="water-bubble-placeholder blob-lens-stage"><img src="/images/hi-res-blob-p-1080.avif" loading="eager" fetchpriority="high" alt="" class="cover water-bubble-img"><canvas class="water-bubble fluid-blob fluid-blob-lens" data-blob-mode="lens" aria-hidden="true"></canvas></div>
-              <div class="absolute z-1 blob-lens-copy">
-                <div class="max-width-360">
-                  <div class="flex vertical align-center text-align-center gap-1-25">
-                    <p class="text-size-normal">When your science can change lives, your content should change behaviour.</p>
-                    <a href="/contact" class="button primary w-inline-block">
-                      <div>Work With Us</div>
-                    </a>
-                  </div>
-                </div>
+      <section class="section padding-3 lab-hero">
+        <div class="container">
+          <div class="lab-hero_grid">
+            {#- Left: the headline, the award-winning paragraph, the Rx Club badge and two buttons -#}
+            <div class="lab-hero_copy">
+              <h1 class="h2">Made Clear is the <span class="services-highlight is-multiline"><span class="no-wrap">award-winning</span> medtech content agency</span>.</h1>
+              <p class="lab-hero_lead">We are a content agency for medtech and healthcare, with deep roots in cardiology. We bring together the art of emotional storytelling and the science of medicine, getting the most important advances into the minds of the people that matter.</p>
+              <div class="lab-hero_actions">
+                {#- Play reel in brand yellow, turning white on hover; Production and Campaigns white with a thin outline, filling yellow on hover -#}
+                <a href="#" class="lab-btn lab-btn--reel w-inline-block w-lightbox" aria-label="Play the showreel"><span class="lab-btn_icon" aria-hidden="true">▶</span>Play reel
+                  <script type="application/json" class="w-json">{{ showreel.link | lightboxJson | safe }}</script>
+                </a>
+                <a href="/production" class="lab-btn">Production</a>
+                <a href="/campaigns" class="lab-btn">Campaigns</a>
+              </div>
+              <div class="award-badge lab-hero_award">
+                <img src="/images/awards/rx-club-logo.png" width="600" height="370" loading="lazy" alt="The Rx Club" class="award-badge-logo">
+                <span class="award-badge-text font-600 text-size-xsmall">Award-winning work,<br>recognised by The Rx Club</span>
               </div>
             </div>
-          </div>
-          <div class="height-5"></div>
-          <div class="height-1"></div>
-          <div class="flex vertical align-center text-align-center gap-0-75">
-            <div class="max-w-450">
-              <h1 class="h2">Made Clear is the <span class="services-highlight is-multiline"><span class="no-wrap">award-winning</span> medtech content agency</span>.</h1>
-            </div>
-            <div class="max-w-408">
-              <p>We are a content agency for medtech and healthcare, with deep roots in cardiology. We bring together the art of emotional storytelling and the science of medicine, getting the most important advances into the minds of the people that matter.</p>
-            </div>
-            <div class="award-badge">
-              <img src="/images/awards/rx-club-logo.png" width="600" height="370" loading="lazy" alt="The Rx Club" class="award-badge-logo">
-              <span class="award-badge-text font-600 text-size-xsmall">Award-winning work,<br>recognised by The Rx Club</span>
+            {#- Right: the first six published hero case studies (Ordering order) with a cover photo, in a wide / narrow
+                mosaic. Each fades in, and on hover gets a translucent yellow layer with the client, the project and an arrow -#}
+            <div class="lab-mosaic" role="list" aria-label="Featured case studies">
+              {%- set labCases = (caseStudies | published | sortByOrder | selectattr("coverPhoto")).slice(0, 6) %}
+              {%- for cs in labCases %}
+              <a role="listitem" href="/case-study/{{ cs.slug }}" class="lab-tile{{ ' lab-tile--wide' if loop.index in [1, 4, 5] }}" style="--i: {{ loop.index0 }}">
+                <img src="{{ cs.coverPhoto }}" alt="" class="lab-tile_img" loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" style="object-position: {{ imageFocus[cs.coverPhoto] or '50% 50%' }}">
+                <span class="lab-tile_overlay">
+                  <span class="lab-tile_client">{{ cs.clientName }}</span>
+                  <span class="lab-tile_project">{{ cs.projectTitle }}</span>
+                  <span class="lab-tile_arrow" aria-hidden="true">▶</span>
+                </span>
+              </a>
+              {%- endfor %}
             </div>
           </div>
         </div>
-        <div class="height-2"></div>
       </section>
       <section class="section padding-5 overflow-hidden">
         <div class="container">
@@ -251,7 +254,6 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
   <script src="/js/webflow.js" type="text/javascript"></script>
   <script src="/js/contact-form.js" type="text/javascript"></script>
   <script src="/js/work-rail.js" defer></script>
-  <script src="/js/fluid-blob.js" type="text/javascript"></script>
   <script>
   document.addEventListener('DOMContentLoaded', () => {
     /* Navlink Services Click START */
