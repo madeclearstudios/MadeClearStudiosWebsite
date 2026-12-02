@@ -386,3 +386,21 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 .services-page.case-look .services-az_tag { border: 0; border-radius: 4px; padding: 0.2rem 0.55rem; }
 .services-page.case-look .services-signposts_grid { gap: 0 2rem; }
 html.night-mode .services-page.case-look .services-az_card:hover *, html.night-mode .services-page.case-look .services-signpost:hover * { color: inherit; }
+
+/* Photos and video thumbnails (Dec 2026): no hard shadow, a 1px black line and 6px corners like the buttons. Covers
+   service page galleries, case study and micro case study galleries and cover photos, the scrolling photo strip,
+   video thumbnails and the hub showreel and sub-page cards */
+.case-look .lightbox-video,
+.case-look .case-body_cover,
+.case-look .case-gallery .media-grid-item,
+.case-look .micro-gallery .media-grid-item,
+.case-look .service-gallery .media-grid-item,
+.case-look .video-gallery a,
+.case-look .c_image-slider,
+.case-look.hub-page .hub-showreel,
+.case-look.hub-page .hub-sub_img {
+  border: 1px solid var(--st-ink) !important; border-radius: 6px !important; box-shadow: none !important; overflow: hidden;
+}
+.case-look .lightbox-video img, .case-look .video-gallery img, .case-look .service-gallery img,
+.case-look .case-gallery img, .case-look .micro-gallery img { border-radius: 0 !important; }
+.case-look .c_image-slider-item { padding: 0; }
