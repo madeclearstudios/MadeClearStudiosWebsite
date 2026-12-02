@@ -449,3 +449,28 @@ html.night-mode .case-look { --soft-border: 1px solid rgba(255, 255, 255, 0.2); 
 .case-look .service-ticks li::before, .case-look .micro-list li::before, .case-look .service-outcome::before { border-width: 1px !important; border-radius: 3px; }
 /* Home "What we do" keeps the line style (a line above each panel, one under the pair) */
 .case-look.home-look .home-hub-panels .home-service-panel { border: 0 !important; border-top: 1px solid var(--st-ink) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
+
+/* Page headers on Insights, Case Studies and the KOL Hub (Dec 2026), in the Services / hub style: a Borna title in
+   sentence case with a highlighted word (it sweeps in, as on every new-look h1) and a Clearface lead. Only the header
+   carries the case-look class, so the rest of those pages keep their own look; it sits on the page's own background. */
+.case-look.page-hero { background: transparent; }
+.case-look.page-hero h1 {
+  font-family: var(--st-head); text-transform: none; letter-spacing: -0.02em; color: var(--st-ink);
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1.18; margin: 0;
+}
+.case-look.page-hero .services-hero_lead p { font-family: var(--st-serif); font-weight: 700; font-size: 1.1rem; line-height: 1.45; letter-spacing: 0; }
+.case-look.page-hero .services-hero_lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.case-look.page-hero .services-hero_lead a:hover { background: var(--st-yellow); color: #000; text-decoration: none; }
+html.night-mode .case-look.page-hero h1 { color: var(--light); }
+html.night-mode .case-look.page-hero h1 .services-highlight { color: #000; }
+/* Production's "Content we produce" cards as one soft panel each (Dec 2026): the photo runs edge to edge across the
+   top (rounded only by the panel's top corners) and the outline carries on down past the link; gentle shadow,
+   a little deeper on hover */
+.case-look.hub-page .hub-sub {
+  border: var(--soft-border); border-radius: var(--soft-radius); box-shadow: var(--soft-shadow); background: var(--st-paper);
+  overflow: hidden; padding: 0 0 1.5rem; gap: 1rem; transition: box-shadow 0.2s ease;
+}
+.case-look.hub-page .hub-sub:hover { box-shadow: var(--soft-shadow-hover); }
+.case-look.hub-page .hub-sub .hub-sub_img { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.case-look.hub-page .hub-sub > :not(.hub-sub_img) { margin-left: 1.5rem; margin-right: 1.5rem; }
+.case-look.hub-page .hub-subgrid { gap: 2rem 1.5rem; }
