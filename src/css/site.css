@@ -1431,3 +1431,12 @@ html.night-mode { --soft-border: 1px solid rgba(255, 255, 255, 0.2); --soft-shad
 .featured-row:hover h3, .panel-row:hover h3, .featured-row:hover h2, .panel-row:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .featured-row img._16x9, .panel-row img._16x9 { border: 1px solid var(--dark) !important; border-radius: 6px !important; }
 .featured-row_service { border-width: 1px !important; border-radius: 6px !important; }
+/* Insights rows stack as they scroll (sticky list items): each row keeps the page's solid colour, so it covers the
+   one beneath instead of showing through */
+.w-dyn-item.sticky:has(> .panel-row) { background-color: var(--main--light-green-2); }
+.w-dyn-item.sticky:has(> .featured-row) { background-color: var(--light); }
+/* Night mode: a word on a yellow highlight stays black (the FAQ heading's "Questions", new-look headings and titles) */
+html.night-mode .service-faq-heading .services-highlight,
+html.night-mode .bg-brand .service-faq-heading .services-highlight.services-highlight,
+html.night-mode .case-look .services-highlight,
+html.night-mode .case-look .service-name-highlight { color: #000 !important; }
