@@ -101,13 +101,15 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
   background: var(--st-yellow); color: #000; font: 700 11px/1 var(--st-head);
   letter-spacing: 0.1em; text-transform: uppercase; padding: 0.45rem 0.55rem;
 }
-/* Clearface for the lead lines: the strapline under the title, the explainer's first paragraph, the outcomes intro */
-.case-look main .service-intro_sticky > div:first-child > p,
+/* Clearface for the lead lines: the explainer's first paragraph on service pages, the write-up's first paragraph on
+   micro case studies, the outcomes intro. The strapline under a service page title is Borna, as under a micro case
+   study title (Dec 2026) */
 .case-look main .service-lead p:first-child,
+.case-look main .micro-lead > p:first-of-type,
 .case-look main .service-outcomes > div:first-child > p {
   font-family: var(--st-serif); font-weight: 700; letter-spacing: 0; line-height: 1.45;
 }
-.case-look main .service-lead p:first-child { font-size: 1.25rem; }
+.case-look main .service-lead p:first-child, .case-look main .micro-lead > p:first-of-type { font-size: 1.25rem; }
 .case-look .service-intro { border-bottom: var(--st-line); }
 /* Outcomes: outlined cards with a hard shadow and a yellow tick box */
 .case-look .service-outcomes .service-list { display: flex; flex-direction: column; gap: 1rem; padding: 0 5px 5px 0; }
