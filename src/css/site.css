@@ -703,13 +703,16 @@ html.night-mode .faq-item { border-color: rgba(255, 255, 255, 0.2) !important; }
 .work-rail--no-year { gap: 0; padding-left: max(var(--_spacings---section--section-padding, 1.25rem), calc((100% - 85rem) / 2)); }
 .work-rail_arrows { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
 .work-rail_arrows[hidden] { display: none; }
+/* Previous / next: flat buttons in the site-wide style (brand yellow, 6px corners, white on hover) with the ▶ arrow */
 .work-rail_arrow {
   display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
-  background: #ff0; color: #000; border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 var(--dark);
-  transition: transform 0.15s, box-shadow 0.15s;
+  background: #ff0; color: #000; border: 1px solid #ff0; border-radius: 6px; box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-.work-rail_arrow:hover:not(:disabled), .work-rail_arrow:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--dark); }
-.work-rail_arrow:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--dark); }
+.work-rail_arrow:hover:not(:disabled), .work-rail_arrow:focus-visible { background: #fff; border-color: #000; }
+.work-rail_arrow:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.work-rail_arrow-icon { display: block; font-size: 0.8rem; line-height: 1; }
+.work-rail_arrow-icon.is-prev { transform: scaleX(-1); }
 .work-rail_arrow:disabled { opacity: 0.35; cursor: default; }
 .home-work-all { margin-top: 2rem; }
 @media (prefers-reduced-motion: reduce) { .work-rail_arrow { transition: none; } }
