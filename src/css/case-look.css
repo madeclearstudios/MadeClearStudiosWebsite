@@ -49,12 +49,7 @@
 .case-look .work-tile img,
 .case-look .work-tile .media-placeholder { border-radius: 0 !important; border: var(--st-line); }
 .case-look .work-rail_year-value { font: 700 2rem/1 var(--st-head); }
-.case-look .button.primary {
-  background: var(--st-yellow) !important; color: var(--st-ink) !important; border: var(--st-line) !important;
-  border-radius: 0 !important; box-shadow: var(--st-shadow-sm); font-family: var(--st-head); font-weight: 700; letter-spacing: 0.04em;
-}
 .case-look .button.primary .hover-button-blur { display: none; }
-.case-look .button.primary:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--st-ink); }
 .case-look .vector-bg { display: none !important; }
 .case-look .lightbox-video,
 .case-look .case-body_cover,
@@ -67,13 +62,8 @@
 .case-look .lightbox-video img,
 .case-look .video-gallery img { border-radius: 0 !important; }
 .case-look .c_image-slider-item { padding: 0 6px 8px 0; }
-.case-look .button-secondary {
-  display: inline-block; padding: 0.75rem 1.25rem; margin: 0; background: var(--st-paper); color: var(--st-ink);
-  border: var(--st-line); box-shadow: var(--st-shadow-sm); text-decoration: none;
-}
 .case-look .button-secondary .button-secondary-bg { display: none; }
 .case-look .button-secondary .text-size-xsmall { font: 700 0.85rem/1 var(--st-head); letter-spacing: 0.04em; }
-.case-look .button-secondary:hover { background: var(--st-yellow); }
 .case-look .micro-list li { position: relative; padding: 0.4rem 0 0.4rem 2rem !important; font-family: var(--st-head); font-weight: 700; }
 .case-look .micro-list .divider { display: none; }
 .case-look .micro-list li::before {
@@ -84,12 +74,6 @@
 .case-look .case-nav a,
 .case-look [class*="case-nav"] a { border-radius: 0 !important; }
 .case-look main .case-hero_title { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.18; }
-.case-look .button-secondary { transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s; }
-.case-look .button-secondary:hover,
-.case-look .button-secondary:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--st-ink); background: var(--st-yellow); }
-.case-look .button-secondary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--st-ink); }
-.case-look .button.primary { transition: transform 0.15s, box-shadow 0.15s; }
-.case-look .button.primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--st-ink); }
 @media (prefers-reduced-motion: reduce) {
   .case-look .button-secondary, .case-look .button.primary { transition: none;}
 }

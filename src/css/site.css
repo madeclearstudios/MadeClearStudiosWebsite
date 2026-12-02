@@ -616,23 +616,6 @@ html.night-mode .footer-links_more:hover svg, html.night-mode .footer-links_more
 @font-face { font-family: "Clearface Std"; src: url("../fonts/ClearfaceStd-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Clearface Std"; src: url("../fonts/ClearfaceStd-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 
-/* MENU (closed) and Close (open): square yellow buttons, 2px black outline, hard shadow; lift on hover, press in on
-   click. On the black menu panel the shadow is white so it still shows. */
-.menu-toggle {
-  border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000;
-  font-family: Borna, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.1em;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.menu-toggle:hover, .menu-toggle:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #000; }
-.menu-toggle:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
-.site-menu .menu-toggle { box-shadow: 4px 4px 0 #fff; }
-.site-menu .menu-toggle:hover, .site-menu .menu-toggle:focus-visible { box-shadow: 6px 6px 0 #fff; }
-.site-menu .menu-toggle:active { box-shadow: 2px 2px 0 #fff; }
-.site-menu .menu-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-html.night-mode .menu-toggle { box-shadow: 4px 4px 0 #fff; }
-html.night-mode .menu-toggle:hover, html.night-mode .menu-toggle:focus-visible { box-shadow: 6px 6px 0 #fff; }
-html.night-mode .menu-toggle:active { box-shadow: 2px 2px 0 #fff; }
-
 /* Partner banner as a black stats band: yellow label chip, heavy sentence-case headline with a yellow block,
    Clearface intro, stat values with a yellow rule on the left instead of outlined cards */
 .partner-banner_eyebrow { display: inline-block; background: #ff0; color: #000; padding: 0.4rem 0.55rem; font-family: Borna, "Helvetica Neue", Arial, sans-serif; }
@@ -642,11 +625,6 @@ html.night-mode .menu-toggle:active { box-shadow: 2px 2px 0 #fff; }
 .partner-banner_stat { border-radius: 0; border: 0; border-left: 3px solid #ff0; background: transparent; }
 .partner-banner_stat:hover { border-color: #ff0; background: rgba(255, 255, 255, 0.04); }
 .partner-banner_value { font-family: Borna, "Helvetica Neue", Arial, sans-serif; font-weight: 700; }
-.partner-banner .button.primary { border: 2px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #fff; transition: transform 0.15s, box-shadow 0.15s; }
-.partner-banner .button.primary .hover-button-blur { display: none; }
-.partner-banner .button.primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #fff; }
-.partner-banner .button.primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #fff; }
-@media (prefers-reduced-motion: reduce) { .menu-toggle, .partner-banner .button.primary { transition: none; } }
 
 /* Project cards (.work-tile: Body of work on Case Studies, Recent work, Further case studies) in the bold panel
    style on every page: 2px outline and a hard shadow that lifts on hover. --dark / --light swap in night mode. */
@@ -1186,7 +1164,7 @@ html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
   background: #ff0; color: #000;
   font-size: var(--_typography---text--small); font-weight: 700; text-transform: uppercase; line-height: 1;
   cursor: pointer;
-  /* Outline, square corners, shadow, font and the hover / click movement: "New look, site-wide parts" above */
+  /* Outline, corners, font and hover: "Buttons" at the end of this file */
 }
 .menu-toggle:focus-visible { outline: 2px solid #ff0; outline-offset: 3px; }
 .menu-open, .menu-open body { overflow: hidden; }
@@ -1355,3 +1333,31 @@ h1 .services-highlight.is-multiline { background-position: 0 100%; animation: ti
 @media (prefers-reduced-motion: reduce) {
   h1.services-highlight, h1 .services-highlight.is-multiline { animation: none; }
 }
+
+
+/* ===== Buttons (Dec 2026): flat, thin outline, 6px corners, brand yellow, no hard shadow =====
+   Primary buttons (.button.primary, the form's Submit, MENU / Close) are brand yellow and turn white on hover;
+   secondary buttons (.button-secondary) are white with a thin outline and fill yellow on hover. Arrows in links and
+   cards are the Play reel ▶ (.arrow-play). Replaces the outline-and-hard-shadow buttons. */
+.button.primary, .menu-toggle {
+  background: #ff0 !important; color: #000 !important; border: 1px solid #ff0 !important; border-radius: 6px !important; box-shadow: none !important;
+  font-family: Borna, "Helvetica Neue", Arial, sans-serif; font-weight: 600; letter-spacing: 0.01em; text-transform: none;
+  transform: none !important; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.hover-button-blur { display: none !important; } /* the old blur over buttons, including the one beside the form's Submit */
+.button.primary:hover, .button.primary:focus-visible, .menu-toggle:hover, .menu-toggle:focus-visible { background: #fff !important; border-color: #000 !important; color: #000 !important; }
+.menu-toggle { letter-spacing: 0.08em; text-transform: uppercase; }
+.site-menu .menu-toggle:hover, .site-menu .menu-toggle:focus-visible, .partner-banner .button.primary:hover, .partner-banner .button.primary:focus-visible { border-color: #fff !important; }
+.button-secondary, .case-look .button-secondary {
+  display: inline-flex; align-items: center; padding: 0.7rem 1.15rem; margin: 0; border: 1px solid var(--dark); border-radius: 6px;
+  background: var(--light); color: var(--dark); text-decoration: none; box-shadow: none !important; transform: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.button-secondary .button-secondary-bg { display: none; }
+.button-secondary .text-size-xsmall { font: 600 0.85rem/1 Borna, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.01em; }
+.button-secondary:hover, .button-secondary:focus-visible, .case-look .button-secondary:hover, .case-look .button-secondary:focus-visible { background: #ff0; color: #000; }
+.button-secondary:hover *, .button-secondary:focus-visible * { color: #000; }
+.button.primary:focus-visible, .button-secondary:focus-visible, .menu-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.arrow-play { display: inline-block; font-size: 0.7em; margin-left: 0.3em; vertical-align: 0.08em; }
+html.night-mode .button-secondary { border-color: var(--dark); }
+@media (prefers-reduced-motion: reduce) { .button.primary, .button-secondary, .menu-toggle { transition: none; } }

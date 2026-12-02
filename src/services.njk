@@ -128,7 +128,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                 </div>
                 {%- endif %}
                 <p>{{ service.shortDescription | metaDescription(170) }}</p>
-                {%- if live %}<a href="/services/{{ service.slug }}" class="services-az_more" aria-hidden="true" tabindex="-1">Read more <span>→</span></a>{% endif %}
+                {%- if live %}<a href="/services/{{ service.slug }}" class="services-az_more" aria-hidden="true" tabindex="-1">Read more <span class="arrow-play">▶</span></a>{% endif %}
               </div>
             </li>
             {%- endfor %}
@@ -150,7 +150,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
               <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
               <h3>{{ h.title }}{% if h.hidden %} <span class="services-signpost_hidden">Hidden page</span>{% endif %}</h3>
               <p>{{ (h.cardText or (h.intro | striptags)) | metaDescription(160) }}</p>
-              <span class="services-az_more">Go to {{ h.title }} <span aria-hidden="true">→</span></span>
+              <span class="services-az_more">Go to {{ h.title }} <span class="arrow-play" aria-hidden="true">▶</span></span>
             </a>
             {%- endfor %}
           </div>
