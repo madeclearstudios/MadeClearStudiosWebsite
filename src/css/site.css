@@ -638,25 +638,37 @@ html.night-mode .footer-links_more:hover svg, html.night-mode .footer-links_more
 .work-rail_track { padding-top: 6px; padding-left: 6px; margin-left: -6px; padding-bottom: 14px; scroll-padding-left: 6px; }
 @media (prefers-reduced-motion: reduce) { .work-tile { transition: none; } }
 
-/* FAQ (service pages, About, medical device marketing agency page) in the bold panel style: a grey band closed
-   off with lines, each question an outlined card with a hard shadow and a yellow +/- box. --dark / --light swap
-   in night mode; the +/- box stays black on yellow. */
-.bg-brand { background: #f1f1f1 !important; border-top: 2px solid var(--dark); border-bottom: 2px solid var(--dark); }
-.faq-list { display: flex; flex-direction: column; gap: 0.9rem; padding: 0 5px 5px 0; }
+/* FAQ (About, service pages, the medical device marketing agency page and the hub pages), Dec 2026: the heading
+   ("Frequently Asked Questions") on the left and the questions on the right, offset, as one simple panel: a thin
+   each question its own panel with a thin outline and 6px corners like the buttons, a small gap between them, no shadow, and the ▶ icon pointing down (closed) or up (open).
+   --dark / --light swap in night mode. */
+.bg-brand { background: #f2f2f0 !important; border: 0 !important; }
+.bg-brand > .container-medium:has(.faq-list) {
+  max-width: 85rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; align-items: start;
+}
+.bg-brand > .container-medium:has(.faq-list) > .height-1 { display: none; }
+.bg-brand > .container-medium:has(.faq-list) > .service-faq-heading { margin: 0; padding: 0; position: sticky; top: 2rem; }
+.faq-list { display: flex; flex-direction: column; gap: 0.5rem; padding: 0; }
 .faq-item {
-  background: var(--light) !important; border: 2px solid var(--dark) !important; border-radius: 0 !important;
-  box-shadow: 5px 5px 0 var(--dark); position: relative; text-align: left;
+  background: var(--light) !important; border: 1px solid rgba(0, 0, 0, 0.18) !important; border-radius: 6px !important; box-shadow: none !important;
+  position: relative; text-align: left; width: 100%; overflow: hidden;
 }
-.faq-title h3 { font-size: 1rem; }
+.faq-title h3 { font-family: Borna, "Helvetica Neue", Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: -0.005em; line-height: 1.35; text-transform: none; }
 .faq-title h3::before { content: none !important; }
-.faq-title { position: relative; align-items: center; padding-right: 3.25rem; }
+.faq-title { position: relative; align-items: center; padding: 1.15rem 3.25rem 1.15rem 1.5rem !important; }
+/* The open / close icon is the Play reel ▶, pointing down when closed and up when open */
 .faq-title::after {
-  content: ""; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
-  width: 1.4rem; height: 1.4rem; box-sizing: border-box; border: 2px solid #000;
-  background: linear-gradient(#000, #000) center / 0.7rem 2px no-repeat, linear-gradient(#000, #000) center / 2px 0.7rem no-repeat, #ff0;
+  content: "▶"; position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%) rotate(90deg);
+  font-size: 0.75rem; line-height: 1; color: currentColor; transition: transform 0.25s ease;
 }
-.faq-item.is-open .faq-title::after, .faq-item[aria-expanded="true"] .faq-title::after {
-  background: linear-gradient(#000, #000) center / 0.7rem 2px no-repeat, #ff0;
+.faq-item.is-open .faq-title::after, .faq-item[aria-expanded="true"] .faq-title::after { transform: translateY(-50%) rotate(-90deg); }
+.faq-item .faq-bottom { padding-left: 1.5rem !important; padding-right: 3.25rem !important; }
+.faq-item:hover .faq-title h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+html.night-mode .faq-item { border-color: rgba(255, 255, 255, 0.2) !important; }
+@media (prefers-reduced-motion: reduce) { .faq-title::after { transition: none; } }
+@media (max-width: 991px) {
+  .bg-brand > .container-medium:has(.faq-list) { grid-template-columns: 1fr; row-gap: 1.5rem; }
+  .bg-brand > .container-medium:has(.faq-list) > .service-faq-heading { position: static; }
 }
 
 /* Testimonials on every page (sliders, the KOL Hub single quote, case study quotes), as on Home: Clearface Bold
@@ -1075,8 +1087,7 @@ html.cs-anim .cs-reveal.is-in { opacity: 1; transform: none; }
 html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
 
 /* Service page FAQ: the heading sits in the yellow box, with smaller questions */
-.service-faq-heading { color: #000; padding: 0 var(--_sizes---1); }
-.service-faq .faq-title { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.service-faq-heading { color: var(--dark); }
 
 /* How it works boxes on service pages turn yellow on hover (text stays black, in night mode too) */
 .service-steps li { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease; }
@@ -1151,7 +1162,7 @@ html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
 /* FAQ questions (About and service pages) are solid black on the yellow box, not faded until hovered.
    Text on solid yellow stays black in night mode too. */
 .faq-item { opacity: 1; }
-.bg-brand .faq-item, .bg-brand .faq-item .faq-title h3, .bg-brand .faq-item .text-rich-text { color: #000; }
+.bg-brand .faq-item, .bg-brand .faq-item .faq-title h3, .bg-brand .faq-item .text-rich-text { color: var(--dark); }
 
 /* Menu (_includes/nav.njk, js/site-menu.js): the nav bar holds a yellow MENU pill (left), the logo (centre) and the
    night mode switch (right). The button drops down a black panel: pages on the left in the page-title style, white,
@@ -1364,3 +1375,13 @@ h1 .services-highlight.is-multiline { background-position: 0 100%; animation: ti
 .arrow-play { display: inline-block; font-size: 0.7em; margin-left: 0.3em; vertical-align: 0.08em; }
 html.night-mode .button-secondary { border-color: var(--dark); }
 @media (prefers-reduced-motion: reduce) { .button.primary, .button-secondary, .menu-toggle { transition: none; } }
+/* The FAQ heading in the new-look style on every page (About and the medical device marketing agency page sit
+   outside the new look): Borna, sentence case, with "Questions" on a solid yellow block */
+.bg-brand .service-faq-heading {
+  font-family: Borna, "Helvetica Neue", Arial, sans-serif; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700;
+  line-height: 1.18; letter-spacing: -0.02em; text-transform: none;
+}
+.bg-brand .service-faq-heading .services-highlight {
+  background: #ff0 !important; background-image: none !important; color: #000; padding: 0.02em 0.12em;
+  -webkit-backdrop-filter: none; backdrop-filter: none; animation: none;
+}
