@@ -1402,3 +1402,32 @@ html.night-mode .related-panel { border-color: rgba(255, 255, 255, 0.2); }
   .related-panels_grid { grid-template-columns: 1fr; row-gap: 1.5rem; }
   .related-panels_title { position: static; }
 }
+
+/* ===== Soft panels (Dec 2026): the neo-brutalist look is gone =====
+   Cards are "soft panels": a 1px light outline, 6px corners like the buttons and a very gentle shadow underneath
+   (--soft-*). List rows use a thin line above each row and one under the list instead. No hard shadows, no lift. */
+:root {
+  --soft-border: 1px solid rgba(0, 0, 0, 0.15);
+  --soft-radius: 6px;
+  --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --soft-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 6px 16px rgba(0, 0, 0, 0.07);
+}
+html.night-mode { --soft-border: 1px solid rgba(255, 255, 255, 0.2); --soft-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); --soft-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.5); }
+/* Soft panels: project cards, FAQ questions, related services */
+.work-tile, .faq-item, .related-panel {
+  border: var(--soft-border) !important; border-radius: var(--soft-radius) !important; box-shadow: var(--soft-shadow) !important;
+  transform: none !important; transition: box-shadow 0.2s ease;
+}
+.work-tile:hover, .work-tile:focus-visible, .related-panel:hover, .related-panel:focus-visible { box-shadow: var(--soft-shadow-hover) !important; }
+.work-tile { overflow: hidden; }
+.work-tile img, .work-tile .media-placeholder { border: 0 !important; border-radius: 4px !important; }
+/* List rows (Featured work on Case Studies, the Insights list): a thin line above each row and one under the list */
+.w-dyn-item:has(> .featured-row), .w-dyn-item:has(> .panel-row) { padding: 0 !important; }
+.featured-row, .panel-row {
+  border: 0 !important; border-top: 1px solid var(--dark) !important; border-radius: 0 !important; box-shadow: none !important;
+  transform: none !important; background-color: transparent !important; padding-left: 0 !important; padding-right: 0 !important;
+}
+.w-dyn-items:has(.featured-row), .w-dyn-items:has(.panel-row) { border-bottom: 1px solid var(--dark); }
+.featured-row:hover h3, .panel-row:hover h3, .featured-row:hover h2, .panel-row:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.featured-row img._16x9, .panel-row img._16x9 { border: 1px solid var(--dark) !important; border-radius: 6px !important; }
+.featured-row_service { border-width: 1px !important; border-radius: 6px !important; }
