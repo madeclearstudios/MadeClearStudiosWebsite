@@ -355,3 +355,5 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
   font-family: var(--st-head); text-transform: none; letter-spacing: -0.02em; color: var(--st-ink);
   font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1.18;
 }
+/* Home "Our work" intro: Borna body text, not the Clearface section-intro style */
+.case-look.home-look main section > .container > .flex.vertical > p.home-work-intro { font-family: var(--st-body); font-weight: 400; font-size: 0.95rem; line-height: 1.65; letter-spacing: 0.02em; max-width: 27rem; }
