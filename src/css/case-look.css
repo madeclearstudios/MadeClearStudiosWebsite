@@ -371,3 +371,17 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 @media (max-width: 767px) { .case-look.home-look .home-hub-panels { grid-template-columns: 1fr; } }
 /* Home "Our work" intro: Borna body text, not the Clearface section-intro style */
 .case-look.home-look main section > .container > .flex.vertical > p.home-work-intro { font-family: var(--st-body); font-weight: 400; font-size: 0.95rem; line-height: 1.65; letter-spacing: 0.02em; max-width: 27rem; }
+
+/* Page titles (h1) in the new look: the yellow highlight sweeps in from the left on page load (skipped for reduced
+   motion). The highlight rule above is !important, which an animation can't override, so its width runs through
+   the registered custom property --title-hl, which the !important background-size reads */
+@property --title-hl { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.case-look h1 .services-highlight {
+  --title-hl: 0%;
+  background: linear-gradient(var(--st-yellow), var(--st-yellow)) no-repeat 0 0 / var(--title-hl) 100% !important;
+  animation: title-highlight-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+}
+@keyframes title-highlight-in { from { --title-hl: 0%; } to { --title-hl: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .case-look h1 .services-highlight { animation: none; --title-hl: 100%; }
+}

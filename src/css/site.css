@@ -1344,3 +1344,14 @@ html.night-mode .work-tile_logo { filter: invert(1) grayscale(1); }
 .site-menu_item--pair .site-menu_link { flex: 1 1 0; min-width: 0; }
 .site-menu_item--pair .site-menu_link + .site-menu_link { border-left: 1px solid rgba(255, 255, 255, 0.35); padding-left: 2rem; }
 @media screen and (max-width: 767px) { .site-menu_item--pair .site-menu_link + .site-menu_link { padding-left: 1rem; } }
+
+/* Page titles on the older-style pages (Case Studies, Insights, the medical device marketing agency page): the
+   brushstroke highlight behind the h1 sweeps in from the left on page load (skipped for reduced motion). The new-look
+   pages do the same in case-look.css */
+h1.services-highlight { background-position: 0 100%; animation: title-brush-in 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both; }
+h1 .services-highlight.is-multiline { background-position: 0 100%; animation: title-brush-in-lines 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both; }
+@keyframes title-brush-in { from { background-size: 0% auto; } to { background-size: 100% auto; } }
+@keyframes title-brush-in-lines { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  h1.services-highlight, h1 .services-highlight.is-multiline { animation: none; }
+}
