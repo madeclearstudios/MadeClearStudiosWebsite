@@ -404,3 +404,16 @@ html.night-mode .services-page.case-look .services-az_card:hover *, html.night-m
 .case-look .lightbox-video img, .case-look .video-gallery img, .case-look .service-gallery img,
 .case-look .case-gallery img, .case-look .micro-gallery img { border-radius: 0 !important; }
 .case-look .c_image-slider-item { padding: 0; }
+
+/* Home "What we do" panels (Production, Campaigns) in the Services line style (Dec 2026): no box or shadow, a thin
+   line above each and one below the pair; the title underlines on hover */
+.case-look.home-look .home-hub-panels { padding: 0; column-gap: 2rem; border-bottom: 1px solid var(--st-ink); }
+.case-look.home-look .home-hub-panels .home-service-panel {
+  border: 0 !important; border-top: 1px solid var(--st-ink) !important; border-radius: 0 !important; box-shadow: none !important;
+  transform: none !important; background: transparent !important; padding: 1.75rem 0 !important;
+}
+.case-look.home-look .home-hub-panels .home-service-panel:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.case-look.home-look .home-hub-panels .home-service-panel:hover * { color: inherit; }
+@media (max-width: 767px) { .case-look.home-look .home-hub-panels { row-gap: 0; } }
+/* Related services sit in the new look's heading style on service and micro case study pages */
+.case-look .related-panels_title { font-family: var(--st-head); text-transform: none; letter-spacing: -0.02em; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 700; line-height: 1.18; }
