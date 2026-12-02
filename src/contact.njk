@@ -9,6 +9,8 @@ navDivider: true
   <title>Contact Made Clear | MedTech &amp; Healthcare Content Agency</title>
   <meta content="Tell us your brief. Made Clear plans, creates and distributes medtech, medical device and healthcare content, from KOL video to animation. Get in touch." name="description">
   <meta content="Contact Made Clear | MedTech &amp; Healthcare Content Agency" property="og:title">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
   <meta content="Tell us your brief. Made Clear plans, creates and distributes medtech, medical device and healthcare content, from KOL video to animation. Get in touch." property="og:description">
   <meta content="/images/uploads/webflow/69de682b2ec267211badcd31_open-graph.png" property="og:image">
   <meta content="Contact Made Clear | MedTech &amp; Healthcare Content Agency" name="twitter:title">
@@ -25,6 +27,7 @@ navDivider: true
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
   {% include "schema/site.njk" %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Made Clear Studios", "url": siteUrl + "/contact", "about": { "@id": siteUrl + "/#organization" } } | dump | safe }}</script>
 </head>
 <body class="bg-cream">
   <div class="page-wrapper">

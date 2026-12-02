@@ -8,6 +8,8 @@ permalink: case-studies.html
   <title>MedTech &amp; Medical Device Marketing Case Studies | Made Clear</title>
   <meta content="Device launches, KOL films, medical animation, VR and patient education films for medtech, cardiology and healthcare brands. See how we make it land." name="description">
   <meta content="MedTech &amp; Medical Device Marketing Case Studies | Made Clear" property="og:title">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
   <meta content="Device launches, KOL films, medical animation, VR and patient education films for medtech, cardiology and healthcare brands. See how we make it land." property="og:description">
   <meta content="/images/uploads/webflow/69de682b2ec267211badcd31_open-graph.png" property="og:image">
   <meta content="MedTech &amp; Medical Device Marketing Case Studies | Made Clear" name="twitter:title">
@@ -23,7 +25,19 @@ permalink: case-studies.html
   <link href="/images/webclip.png" rel="apple-touch-icon">
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
-  {% include "schema/site.njk" %}<!--  Finsweet Attributes  -->
+  {% include "schema/site.njk" %}
+  {#- The page as a CollectionPage, with an ItemList of what it lists -#}
+  {%- set listItems = [] %}
+  {%- for it in caseStudies | published | sortByOrder %}{% set listItems = (listItems.push({ "@type": "ListItem", "position": listItems.length + 1, "name": it.title, "url": siteUrl + "/case-study/" + it.slug }), listItems) %}{% endfor %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Medtech and medical device marketing case studies",
+    "url": siteUrl + "/case-studies",
+    "isPartOf": { "@id": siteUrl + "/#website" },
+    "about": { "@id": siteUrl + "/#organization" },
+    "mainEntity": { "@type": "ItemList", "itemListElement": listItems }
+  } | dump | replace("<", "\\u003c") | safe }}</script><!--  Finsweet Attributes  -->
   <script async="" type="module" src="https://cdn.jsdelivr.net/npm/@finsweet/attributes@2/attributes.js" fs-list=""></script>
 </head>
 <body>
