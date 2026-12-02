@@ -175,7 +175,7 @@ const eleventyExcludeFromCollections = true;
                 <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
                 <h3>{{ stepTitle }}</h3>
                 {%- if step.text %}<p>{{ step.text }}</p>{% endif %}
-                {%- if step.link %}<span class="hub-card_more">{{ step.linkLabel or "Find out more" }} <span aria-hidden="true">→</span></span>{% endif %}
+                {%- if step.link %}<span class="hub-card_more">{{ step.linkLabel or "Find out more" }} <span class="arrow-play" aria-hidden="true">▶</span></span>{% endif %}
               </{{ stepTag }}>
             </li>
             {%- endfor %}
@@ -202,7 +202,7 @@ const eleventyExcludeFromCollections = true;
                 <span class="text-size-xsmall font-600" aria-hidden="true">{{ ("0" + cardNo) if cardNo < 10 else cardNo }}</span>
                 <h3>{{ svcItem.name }}</h3>
                 <p>{{ svcItem.shortDescription | metaDescription(150) }}</p>
-                <span class="hub-card_more">Find out more <span aria-hidden="true">→</span></span>
+                <span class="hub-card_more">Find out more <span class="arrow-play" aria-hidden="true">▶</span></span>
               </a>
             </li>
             {%- endif %}{% endfor %}
@@ -232,7 +232,7 @@ const eleventyExcludeFromCollections = true;
                 {#- A page can give its own summary for a card (group.summaries); otherwise the service's shared one -#}
                 {%- set cardSummary = (group.summaries or []) | findBy("service", svcItem.slug) %}
                 <p>{{ cardSummary.text if (cardSummary and cardSummary.text) else (svcItem.shortDescription | metaDescription(150)) }}</p>
-                <span class="hub-card_more">Find out more <span aria-hidden="true">→</span></span>
+                <span class="hub-card_more">Find out more <span class="arrow-play" aria-hidden="true">▶</span></span>
               </a>
             </li>
             {%- endif %}{% endfor %}
