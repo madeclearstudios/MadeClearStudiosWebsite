@@ -265,6 +265,17 @@ export default function (eleventyConfig) {
     return id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "";
   });
 
+  // Google wants uploadDate as a full ISO 8601 date and time with a time zone (e.g. 2026-05-01T09:00:00+00:00):
+  // a bare date is flagged "missing a time zone", and anything it can't parse as "invalid datetime"
+  const isoDateTime = (value) => {
+    if (!value) return undefined;
+    const s = String(value).trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(s)) return s;
+    const ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const d = ymd ? new Date(Date.UTC(+ymd[1], +ymd[2] - 1, +ymd[3])) : new Date(s);
+    if (isNaN(d)) return undefined;
+    return d.toISOString().slice(0, 10) + "T09:00:00+00:00";
+  };
   // VideoObject structured data for a list of videos (YouTube only), for case study and project pages
   // VideoObject structured data for each YouTube video on a page. Google needs name, thumbnailUrl and uploadDate:
   // the date is the video's own `uploadDate` (set in Pages CMS) or the page's date passed in (videoDate filter).
@@ -278,7 +289,7 @@ export default function (eleventyConfig) {
         name: v.title || fallbackName,
         description: description || v.title || fallbackName,
         thumbnailUrl: thumb,
-        uploadDate: date ? String(date).slice(0, 10) : undefined,
+        uploadDate: isoDateTime(date),
         embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
         contentUrl: `https://www.youtube.com/watch?v=${id}`,
         publisher: { "@id": `${siteUrl}/#organization` },
