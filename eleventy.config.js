@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import Image, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 export default function (eleventyConfig) {
   // Static assets exported from Webflow, copied as-is
@@ -306,6 +306,24 @@ export default function (eleventyConfig) {
     if (item.year) return `${item.year}-01-01`;
     return fallback;
   });
+
+  // Vidstack player source for a video link: "youtube/<id>" or "vimeo/<id>" (with a private link's hash)
+  eleventyConfig.addFilter("playerSrc", (url) => {
+    const id = youtubeId(url);
+    if (id) return `youtube/${id}`;
+    const vm = vimeoMatch(url);
+    return vm ? `vimeo/${vm[1]}${vm[2] ? `?hash=${vm[2]}` : ""}` : "";
+  });
+  // Video posters are a <media-poster>, not an <img>, so the image transform doesn't shrink them: this makes a
+  // 1600px WebP of a local poster (an uploaded thumbnail can be several thousand pixels wide). Remote URLs pass through
+  eleventyConfig.addNunjucksAsyncFilter("posterSrc", async (src, done) => {
+    try {
+      if (!src || /^https?:/.test(src)) return done(null, src || "");
+      const meta = await Image("src" + decodeURI(src), { widths: [1600], formats: ["webp"], outputDir: "_site/img/", urlPath: "/img/", cacheOptions: { duration: "1y" } });
+      done(null, meta.webp[meta.webp.length - 1].url);
+    } catch (e) { console.warn(`[videos] Poster not resized: ${src}`); done(null, src); }
+  });
+  eleventyConfig.addFilter("isShort", (url) => /youtube\.com\/shorts\//.test(String(url || "")));
 
   // Webflow lightbox data for a video link
   eleventyConfig.addFilter("lightboxJson", (url) => {
