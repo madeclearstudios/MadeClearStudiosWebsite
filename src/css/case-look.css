@@ -534,3 +534,10 @@ html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
 /* Home showreel in a Vidstack player (Dec 2026, src/index.njk): the same frame as video thumbnails (1px black line,
    6px corners), brand yellow for the player's progress bar and focus rings */
 .case-look .home-showreel { display: block; border: 1px solid var(--st-ink); border-radius: 6px; overflow: hidden; background: #000; --video-brand: #ff0; --video-border-radius: 6px; }
+
+/* Home headline typing (Dec 2026, src/index.njk): the highlighted words retype on a loop; a thin black caret blinks
+   after them while the script runs. An empty highlight keeps a sliver of yellow so the caret has somewhere to sit */
+.case-look .hero-type.is-typing .hero-type_text::after { content: ""; display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; vertical-align: -0.08em; background: currentColor; animation: hero-caret 1s steps(1) infinite; }
+.case-look .hero-type.is-typing { display: inline-block; min-width: 0.3em; }
+@keyframes hero-caret { 50% { opacity: 0; } }
+.case-look .hero-type-line { display: block; }
