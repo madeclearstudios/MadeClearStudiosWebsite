@@ -540,3 +540,21 @@ html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
    YouTube Shorts are portrait, held to a phone-like width */
 media-player.video-player { display: block; background: #000; --video-brand: #ff0; --video-border-radius: 6px; }
 media-player.video-player.is-short { max-width: 22rem; margin-left: auto; margin-right: auto; }
+
+/* Centre play button on every Vidstack player (Dec 2026): Vidstack's own <media-play-button>, in the primary
+   button style (brand yellow, thin outline, 6px corners, white on hover) with the Play reel ▶. Shown while the
+   video is paused, gone once it plays; the phone layout's own centre play is hidden while ours shows. */
+media-player .mc-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+  display: inline-flex; align-items: center; padding: 0.85rem 1.4rem; cursor: pointer;
+  background: #ff0; color: #000; border: 1px solid #ff0; border-radius: 6px;
+  font: 600 1rem/1 Borna, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+media-player .mc-play:hover, media-player .mc-play:focus-visible { background: #fff; border-color: #000; }
+media-player .mc-play:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+media-player[data-playing] .mc-play, media-player[data-started]:not([data-paused]) .mc-play { opacity: 0; pointer-events: none; }
+media-player[data-paused] .vds-video-layout[data-sm] .vds-controls .vds-play-button,
+media-player[data-paused] .vds-video-layout .vds-load-container .vds-play-button { display: none; }
+html.night-mode media-player .mc-play { color: #000; }
+@media (prefers-reduced-motion: reduce) { media-player .mc-play { transition: none; } }

@@ -6,6 +6,7 @@
 <media-player class="lightbox-video video-player{{ ' is-short' if video.link | isShort }}" title="{{ video.title or 'Video' }}" src="{{ video.link | playerSrc }}" playsinline aspect-ratio="{{ '9/16' if video.link | isShort else '16/9' }}" load="visible">
                 <media-provider><media-poster class="vds-poster"{% if video.thumbnail %} src="{{ video.thumbnail | posterSrc }}"{% endif %} alt="{{ video.title }}"></media-poster></media-provider>
                 <media-video-layout></media-video-layout>
+                <media-play-button class="mc-play" aria-label="Play">Play<span class="arrow-play" aria-hidden="true">▶</span></media-play-button>
               </media-player>
 {%- else %}
 <div class="lightbox-video _16x9 w-dyn-bind-empty"></div>

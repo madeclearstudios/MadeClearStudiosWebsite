@@ -114,6 +114,7 @@ const eleventyExcludeFromCollections = true;
           <media-player class="lightbox-video hub-showreel video-player" title="Made Clear showreel" src="{{ hub.showreel | playerSrc }}" playsinline aspect-ratio="16/9" load="visible">
             <media-provider><media-poster class="vds-poster"{% if hub.showreelThumbnail %} src="{{ hub.showreelThumbnail | posterSrc }}"{% endif %} alt=""></media-poster></media-provider>
             <media-video-layout></media-video-layout>
+            <media-play-button class="mc-play" aria-label="Play">Play<span class="arrow-play" aria-hidden="true">▶</span></media-play-button>
           </media-player>
           {%- endif %}
         </div>
