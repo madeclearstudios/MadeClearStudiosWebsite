@@ -530,3 +530,7 @@ html.night-mode .case-look.page-hero h1 .services-highlight { color: #000; }
 html.night-mode .lab-btn { border-color: var(--light); }
 html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
 @media (prefers-reduced-motion: reduce) { .lab-btn { transition: none; } }
+
+/* Home showreel in a Vidstack player (Dec 2026, src/index.njk): the same frame as video thumbnails (1px black line,
+   6px corners), brand yellow for the player's progress bar and focus rings */
+.case-look .home-showreel { display: block; border: 1px solid var(--st-ink); border-radius: 6px; overflow: hidden; background: #000; --video-brand: #ff0; --video-border-radius: 6px; }
