@@ -543,4 +543,4 @@ html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
 .case-look .hero-type-line { display: block; }
 /* The Made Clear logo stands in for the words at the start of the headline (alt "Made Clear", so it still reads as
    text); night mode turns it white through the site-wide img[alt="Made Clear"] rule in site.css */
-.case-look .hero-type-title .hero-logo { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.06em; margin-right: 0.04em; }
+.case-look .hero-type-title .hero-logo { display: inline-block; height: 0.8em; width: auto; vertical-align: 0; margin-right: 0.08em; }
