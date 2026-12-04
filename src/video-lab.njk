@@ -67,10 +67,6 @@ eleventyExcludeFromCollections: true
     .vo-btn--primary:hover { background: #fff; border-color: #000; }
     .vo-end_panel { max-width: none; padding: 1rem; }
     .vo-end .vo-actions { flex-wrap: nowrap; }
-    /* Chips under the player fill yellow from the left as their chapter plays (--fill, set from Vidstack's currentTime) */
-    .vo-chapters .vo-btn { --fill: 0%; background: linear-gradient(to right, #ff0 var(--fill), #fff var(--fill)); }
-    .vo-chapters .vo-btn:hover { background: #ff0; }
-    .vo-chapters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
     .vo-notes { max-width: 64rem; margin: 2rem auto 0; font-family: Borna, sans-serif; font-size: 0.95rem; line-height: 1.6; }
     .vo-notes li { margin-bottom: 0.35rem; }
     /* Chapters menu: the site's MENU pill top left of the picture; it drops a black panel over the player with the
@@ -112,6 +108,8 @@ eleventyExcludeFromCollections: true
             <media-player id="vo-player" title="{{ showreel.title }}" src="youtube/{{ ytId }}" playsinline crossorigin aspect-ratio="16/9">
               <media-provider>
                 <media-poster class="vds-poster" src="{{ showreel.thumbnail }}" alt=""></media-poster>
+                {#- Vidstack's own chapters: segments on the progress bar, the chapter name in the controls, a list in settings -#}
+                <track kind="chapters" src="/video-lab-chapters.vtt" srclang="en" label="Chapters" default>
               </media-provider>
               {#- Overlay: hotspots, the card a hotspot opens, and the end screen -#}
               <div class="vo-layer" id="vo-layer">
@@ -158,15 +156,13 @@ eleventyExcludeFromCollections: true
               </div>
               <media-video-layout></media-video-layout>
             </media-player>
-            {#- Chapter chips outside the player: each jumps the film to a moment -#}
-            <div class="vo-chapters" id="vo-chapters"></div>
           </div>
           <div class="vo-notes">
             <p><strong>What this tests</strong></p>
             <ul>
               <li>The current chapter's title shows as a yellow lozenge above the controls, stepping from the left edge (chapter one) to the right edge (the last chapter) like a playhead, with a pulsing dot, appearing at the chapter's in point and going at its out point.</li>
               <li>A play modal (Shockwave logo, title, intro) opens over the film when the page loads, with Play; it opens again whenever the film is paused, with Resume. Find out more is on the right, and the small X closes it so the regular player controls can be used. Clicking a lozenge pauses the film and brings it up. It works in fullscreen too.</li>
-              <li>The chips under the player jump to each moment, and fill yellow from the left as their chapter plays.</li>
+              <li>Vidstack's own chapters: the progress bar is split into the chapters and fills as the film plays, the current chapter's name shows in the controls, and the settings menu lists the chapters.</li>
               <li>The yellow Chapters button, top left of the picture (the site menu's style), drops a black panel with six placeholder chapters, each with a short placeholder paragraph; choosing one jumps there. Close or Escape shuts it.</li>
               <li>At the end, a small panel offers Visit website (Shockwave Medical) and Watch again.</li>
               <li>The times, positions and copy are placeholders in a list in this page's script, easy to change or move into Pages CMS.</li>
@@ -179,17 +175,14 @@ eleventyExcludeFromCollections: true
   <script>
   (() => {
     // Placeholder chapters: name and in and out points (seconds). One list drives the bottom-right lozenge (shown
-    // between in and out), the Chapters menu and the chips under the player
-    const lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.";
-    const chapters = ["one", "two", "three", "four", "five", "six"].map((n, i) => ({ name: "Chapter " + n, start: i * 8, end: (i + 1) * 8, text: lorem }));
+    // between in and out), the Chapters menu; the same list (src/_data/videoLab.js) builds Vidstack's chapters track
+    const chapters = {{ videoLab.chapters | dump | safe }};
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
     customElements.whenDefined("media-player").then(() => {
       const player = document.getElementById("vo-player");
       const layer = document.getElementById("vo-layer");
       const card = document.getElementById("vo-card");
       const end = document.getElementById("vo-end");
-      const chips = document.getElementById("vo-chapters");
-      const chipEls = [];
       const spots = chapters.map((c, i) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "vo-hotspot";
@@ -198,11 +191,6 @@ eleventyExcludeFromCollections: true
         b.lastChild.textContent = c.name;
         b.addEventListener("click", () => { if (player.paused) openCard(); else player.pause(); });
         layer.insertBefore(b, card);
-        const chip = document.createElement("button");
-        chip.type = "button"; chip.className = "vo-btn"; chip.textContent = `${fmt(c.start)} ${c.name}`;
-        chip.addEventListener("click", () => jump(c.start));
-        chips.appendChild(chip);
-        chipEls.push(chip);
         return b;
       });
       // Play modal. "started" switches its button from Play to Resume; "quiet" stops it opening for a pause we caused
@@ -250,7 +238,6 @@ eleventyExcludeFromCollections: true
       const updateSpots = () => {
         const t = player.currentTime;
         spots.forEach((b, i) => b.classList.toggle("is-on", t >= chapters[i].start && t < chapters[i].end && !card.classList.contains("is-open")));
-        chipEls.forEach((chip, i) => { const c = chapters[i]; chip.style.setProperty("--fill", Math.min(100, Math.max(0, (t - c.start) / (c.end - c.start) * 100)) + "%"); });
       };
       player.subscribe(({ currentTime, ended }) => { updateSpots(); if (ended) end.classList.add("is-open"); });
       new MutationObserver(updateSpots).observe(card, { attributes: true, attributeFilter: ["class"] });
