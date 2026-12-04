@@ -21,9 +21,7 @@ permalink: index.html
   <link href="/css/site.css" rel="stylesheet" type="text/css">
   <link rel="preload" href="/fonts/ClearfaceStd-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link href="/css/case-look.css" rel="stylesheet" type="text/css">
-  <link href="/js/vendor/vidstack-1.15.7/theme.css" rel="stylesheet" type="text/css">
-  <link href="/js/vendor/vidstack-1.15.7/video.css" rel="stylesheet" type="text/css">
-  <script type="module" src="/js/vendor/vidstack-1.15.7/vidstack.js"></script>
+  {% include "vidstack-assets.njk" %}
   <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
   <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
   <link href="/images/favicon-dark.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
@@ -85,9 +83,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
               <p class="lab-hero_lead">We are a content agency for medtech and healthcare, with deep roots in cardiology. We bring together the art of emotional storytelling and the science of medicine, getting the most important advances into the minds of the people that matter.</p>
               <div class="lab-hero_actions">
                 {#- Play reel in brand yellow, turning white on hover; Production and Campaigns white with a thin outline, filling yellow on hover -#}
-                <a href="#" class="lab-btn lab-btn--reel w-inline-block w-lightbox" aria-label="Play the showreel"><span class="lab-btn_icon" aria-hidden="true">▶</span>Play reel
-                  <script type="application/json" class="w-json">{{ showreel.link | lightboxJson | safe }}</script>
-                </a>
+                <a href="#showreel" class="lab-btn lab-btn--reel w-inline-block" data-play-reel aria-label="Play the showreel"><span class="lab-btn_icon" aria-hidden="true">▶</span>Play reel</a>
                 <a href="/production" class="lab-btn">Production</a>
                 <a href="/campaigns" class="lab-btn">Campaigns</a>
               </div>
@@ -161,9 +157,9 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
           {#- Showreel: plays in place in a Vidstack player (js/vendor/vidstack-1.15.7), from YouTube, with the player's
               own controls; the cover photo is the poster until it starts -#}
           {%- set reelId = showreel.link | youtubeIdOf %}
-          <media-player class="home-showreel" title="{{ showreel.title }}" src="youtube/{{ reelId }}" playsinline aspect-ratio="16/9" load="visible">
+          <media-player id="showreel" class="home-showreel" title="{{ showreel.title }}" src="youtube/{{ reelId }}" playsinline aspect-ratio="16/9" load="visible">
             <media-provider>
-              <media-poster class="vds-poster" src="/images/0863faea6fdcf64dec9895aa9ce7f99c_8-1-p-1600.jpg" alt=""></media-poster>
+              <media-poster class="vds-poster" src="{{ '/images/8-1.jpg' | posterSrc }}" alt=""></media-poster>
             </media-provider>
             <media-video-layout></media-video-layout>
           </media-player>
@@ -544,5 +540,14 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/j
     /* Experts Slider END */
   });
 </script>
+  <script>
+  // Play reel (hero): scrolls to the showreel and starts it
+  document.querySelector("[data-play-reel]")?.addEventListener("click", (e) => {
+    const p = document.getElementById("showreel"); if (!p) return;
+    e.preventDefault();
+    p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    customElements.whenDefined("media-player").then(() => p.play().catch(() => {}));
+  });
+  </script>
 </body>
 </html>

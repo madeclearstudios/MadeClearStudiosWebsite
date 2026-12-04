@@ -534,3 +534,9 @@ html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
 /* Home showreel in a Vidstack player (Dec 2026, src/index.njk): the same frame as video thumbnails (1px black line,
    6px corners), brand yellow for the player's progress bar and focus rings */
 .case-look .home-showreel { display: block; border: 1px solid var(--st-ink); border-radius: 6px; overflow: hidden; background: #000; --video-brand: #ff0; --video-border-radius: 6px; }
+
+/* Every video plays in place in a Vidstack player (Dec 2026, _includes/video-lightbox.njk, the hub showreel): the
+   frame comes from the lightbox-video rules above (1px black line, 6px corners), brand yellow for the progress bar.
+   YouTube Shorts are portrait, held to a phone-like width */
+media-player.video-player { display: block; background: #000; --video-brand: #ff0; --video-border-radius: 6px; }
+media-player.video-player.is-short { max-width: 22rem; margin-left: auto; margin-right: auto; }
