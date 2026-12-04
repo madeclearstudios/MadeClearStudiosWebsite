@@ -535,6 +535,16 @@ html.night-mode .lab-btn--reel { border-color: var(--st-yellow); }
    6px corners), brand yellow for the player's progress bar and focus rings */
 .case-look .home-showreel { display: block; border: 1px solid var(--st-ink); border-radius: 6px; overflow: hidden; background: #000; --video-brand: #ff0; --video-border-radius: 6px; }
 
+/* Home headline typing (Dec 2026, src/index.njk): the highlighted words retype on a loop; a thin black caret blinks
+   after them while the script runs. An empty highlight keeps a sliver of yellow so the caret has somewhere to sit */
+.case-look .hero-type.is-typing .hero-type_text::after { content: ""; display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; vertical-align: -0.08em; background: currentColor; animation: hero-caret 1s steps(1) infinite; }
+.case-look .hero-type.is-typing { display: inline-block; min-width: 0.3em; }
+@keyframes hero-caret { 50% { opacity: 0; } }
+.case-look .hero-type-line { display: block; }
+/* The Made Clear logo stands in for the words at the start of the headline (alt "Made Clear", so it still reads as
+   text); night mode turns it white through the site-wide img[alt="Made Clear"] rule in site.css */
+.case-look .hero-type-title .hero-logo { display: inline-block; height: 0.93em; width: auto; vertical-align: -0.105em; margin-right: 0.08em; }
+
 /* Every video plays in place in a Vidstack player (Dec 2026, _includes/video-lightbox.njk, the hub showreel): the
    frame comes from the lightbox-video rules above (1px black line, 6px corners), brand yellow for the progress bar.
    YouTube Shorts are portrait, held to a phone-like width */
