@@ -1,0 +1,248 @@
+---
+permalink: video-lab.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Video lab: a hidden test page (noindex, out of the sitemap and every menu) for trying an interactive overlay on a
+    video with Vidstack (https://vidstack.io), self-hosted in js/vendor/vidstack-1.15.7 (MIT). The player plays the
+    showreel through Vidstack's YouTube provider; an mp4 works the same way (swap `src`). Each chapter's title shows as
+    a lozenge bottom right between its in and out points (the `chapters` list in the script below); clicking it pauses the film and opens a card inside the player, so it also
+    works in fullscreen. At the end, a choice screen. Styles are in this file. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Video lab | Made Clear</title>
+  <meta name="robots" content="noindex">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link href="/css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="/css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/made-clear-wip.webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/site.css" rel="stylesheet" type="text/css">
+  <link href="/css/case-look.css" rel="stylesheet" type="text/css">
+  <link href="/js/vendor/vidstack-1.15.7/theme.css" rel="stylesheet" type="text/css">
+  <link href="/js/vendor/vidstack-1.15.7/video.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  {% include "theme.njk" %}
+  <script type="module" src="/js/vendor/vidstack-1.15.7/vidstack.js"></script>
+  <style>
+    .vo-wrap { max-width: 64rem; margin: 0 auto; }
+    .vo-wrap media-player { border-radius: 6px; overflow: hidden; background: #000; --video-brand: #ff0; }
+    /* The overlay sits over the picture, under Vidstack's controls; only the hotspots and cards take clicks */
+    .vo-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+    .vo-hotspot {
+      /* --f (0 to 1) is the chapter's place along the film: chapter one sits at the left edge, the last at the right, like a playhead */
+      --f: 0; position: absolute; left: calc(1rem + var(--f) * (100% - 2rem)); bottom: 5rem; transform: translateX(calc(var(--f) * -100%)) translateY(0.5rem) scale(0.9); transform-origin: center bottom; opacity: 0; pointer-events: none;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem 0.55rem 0.6rem; white-space: nowrap;
+      background: #ff0; color: #000; border: 0; border-radius: 999px; cursor: pointer;
+      font: 600 0.85rem/1 Borna, "Helvetica Neue", Arial, sans-serif; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .vo-hotspot.is-on { opacity: 1; transform: translateX(calc(var(--f) * -100%)); pointer-events: auto; }
+    .vo-hotspot_label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+    .vo-hotspot_dot { position: relative; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #000; }
+    .vo-hotspot_dot::after { content: ""; position: absolute; inset: -0.35rem; border-radius: 50%; border: 2px solid #000; animation: vo-pulse 1.4s ease-out infinite; }
+    @keyframes vo-pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+    .vo-card, .vo-end {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.55); pointer-events: auto;
+    }
+    .vo-card.is-open, .vo-end.is-open { display: flex; }
+    .vo-card_panel, .vo-end_panel {
+      max-width: 26rem; background: #fff; color: #000; border-radius: 6px; padding: 1.5rem;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); font-family: Borna, "Helvetica Neue", Arial, sans-serif;
+    }
+    .vo-card_panel { position: relative; }
+    .vo-card_x { position: absolute; top: 0.6rem; right: 0.6rem; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #000; cursor: pointer; }
+    .vo-card_x:hover, .vo-card_x:focus-visible { background: #ff0; }
+    .vo-card_logo { display: block; height: 1.75rem; width: auto; margin: 0 2.5rem 1rem 0; }
+    .vo-card_eyebrow { display: inline-block; background: #ff0; padding: 0.3rem 0.45rem; font: 700 11px/1 Borna, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+    .vo-card_title { margin: 0.75rem 0 0.5rem; font: 700 1.4rem/1.2 Borna, sans-serif; letter-spacing: -0.01em; }
+    .vo-card_text { margin: 0 0 1.25rem; font: 700 1rem/1.45 "Clearface Std", Georgia, serif; }
+    .vo-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .vo-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.65rem 1rem; border: 1px solid #000; border-radius: 6px; background: #fff; color: #000; font: 600 0.85rem/1 Borna, sans-serif; text-decoration: none; cursor: pointer; }
+    .vo-btn--primary { background: #ff0; border-color: #ff0; }
+    .vo-btn:hover { background: #ff0; }
+    .vo-btn--primary:hover { background: #fff; border-color: #000; }
+    .vo-end_panel { max-width: none; padding: 1rem; }
+    .vo-end .vo-actions { flex-wrap: nowrap; }
+    .vo-notes { max-width: 64rem; margin: 2rem auto 0; font-family: Borna, sans-serif; font-size: 0.95rem; line-height: 1.6; }
+    .vo-notes li { margin-bottom: 0.35rem; }
+    /* Chapters menu: the site's MENU pill top left of the picture; it drops a black panel over the player with the
+       chapters in the menu's page-title style (white, yellow on hover) and a Close pill in the same place */
+    .vo-menu-btn { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 40; }
+    .vo-menu {
+      position: absolute; inset: 0; z-index: 50; overflow-y: auto; background: #000; color: #fff;
+      padding: 4rem 1.5rem 1.5rem; transform: translateY(-100%); visibility: hidden;
+      transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s linear 0.5s;
+    }
+    .vo-menu.is-open { transform: none; visibility: visible; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s; }
+    .vo-menu .vo-menu-close { top: 0.75rem; left: 0.75rem; }
+    .vo-menu .menu-toggle:hover, .vo-menu .menu-toggle:focus-visible { border-color: #fff !important; }
+    .vo-menu_list { list-style: none; margin: 0 auto; padding: 0; max-width: 40rem; }
+    .vo-menu .site-menu_link { width: 100%; display: block; padding: 0.9rem 0; background: none; border: 0; text-align: left; cursor: pointer; font-size: calc(var(--_typography---titles--h1) * 0.5); }
+    .vo-menu_row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .vo-menu_text { display: block; margin-top: 0.35rem; font: 400 var(--_typography---text--small, 14px)/1.5 Borna, sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, 0.75); }
+    .vo-menu .site-menu_link:hover .vo-menu_text, .vo-menu .site-menu_link:focus-visible .vo-menu_text { color: #fff; }
+    .vo-menu_time { font-family: Borna, sans-serif; font-size: 12px; letter-spacing: 0.1em; opacity: 0.65; }
+    @media (max-width: 599px) { .vo-menu { padding: 3.25rem 1rem 1rem; } .vo-menu .site-menu_link { padding: 0.6rem 0; } .vo-menu_text { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .vo-menu, .vo-menu.is-open { transition: none; } }
+    @media (max-width: 599px) { .vo-hotspot { left: calc(0.6rem + var(--f) * (100% - 1.2rem)); bottom: 3.75rem; font-size: 0.75rem; padding: 0.45rem 0.7rem 0.45rem 0.5rem; } .vo-card_panel, .vo-end_panel { padding: 1.1rem; } .vo-card_title { font-size: 1.15rem; } .vo-card_logo { height: 1.1rem; margin-bottom: 0.5rem; } .vo-card_title { margin: 0 0 0.75rem; }
+      /* Phones: the player is too short for the whole modal, so it keeps the logo, title and buttons; the Chapters pill hides while it is open */
+      .vo-card { padding: 0.75rem; } .vo-card .vo-card_eyebrow, .vo-card .vo-card_text { display: none; } .vo-card .vo-btn { padding: 0.55rem 0.8rem; }
+      media-player:has(.vo-card.is-open) .vo-menu-btn:not(.vo-menu-close) { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper case-look">
+    {% include "global-styles.njk" %}
+    {% include "nav.njk" %}
+    <div class="review-banner">Video lab: a hidden test page for an interactive video overlay. Not linked anywhere and hidden from search engines.</div>
+    <main class="main">
+      <section class="section padding-3">
+        <div class="container">
+          <div class="vo-wrap">
+            <h1 class="h2" style="margin-bottom:1.25rem">Interactive <span class="services-highlight">video</span> test</h1>
+            {%- set ytId = showreel.link | youtubeIdOf %}
+            <media-player id="vo-player" title="{{ showreel.title }}" src="youtube/{{ ytId }}" playsinline crossorigin aspect-ratio="16/9">
+              <media-provider>
+                <media-poster class="vds-poster" src="{{ showreel.thumbnail }}" alt=""></media-poster>
+                {#- Vidstack's own chapters: segments on the progress bar, the chapter name in the controls, a list in settings -#}
+                <track kind="chapters" src="/video-lab-chapters.vtt" srclang="en" label="Chapters" default>
+              </media-provider>
+              {#- Overlay: hotspots, the card a hotspot opens, and the end screen -#}
+              <div class="vo-layer" id="vo-layer">
+                {#- The play modal: open when the page loads (Play), and again whenever the film is paused (Resume). The X closes
+                    it and leaves the regular player controls -#}
+                <div class="vo-card is-open" id="vo-card" role="dialog" aria-modal="false" aria-labelledby="vo-card-title">
+                  <div class="vo-card_panel">
+                    <button class="vo-card_x" type="button" id="vo-card-x" aria-label="Close">
+                      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                    </button>
+                    <img class="vo-card_logo" src="/images/uploads/webflow/6a06e3b6e26788ac3bbb430b_Shockwave-Medical-1.avif" alt="Shockwave Medical">
+                    <span class="vo-card_eyebrow" id="vo-card-eyebrow">Watch the film</span>
+                    <h2 class="vo-card_title" id="vo-card-title">Shockwave MOA</h2>
+                    <p class="vo-card_text" id="vo-card-text">Explore the Shockwave MOA with presentations from Prof. Ziad Ali, Director, DeMatteis Cardiovascular Institute at St Francis Hospital &amp; Heart Center, and Camilo Perez, Director of Research and Development, Ultrasound, Imaging and Modeling at Shockwave Medical.</p>
+                    <div class="vo-actions">
+                      <button class="vo-btn vo-btn--primary" type="button" id="vo-card-play"><span aria-hidden="true">▶</span> <span id="vo-card-play-label">Play</span></button>
+                      <a class="vo-btn" id="vo-card-link" href="/services/animation">Find out more <span aria-hidden="true">▶</span></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="vo-end" id="vo-end">
+                  <div class="vo-end_panel">
+                    <div class="vo-actions">
+                      <a class="vo-btn vo-btn--primary" href="https://www.shockwavemedical.com" target="_blank" rel="noopener">Visit website <span aria-hidden="true">▶</span></a>
+                      <button class="vo-btn" type="button" id="vo-replay">
+                        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Watch again
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {#- Chapters menu, in the site menu's style -#}
+              <button type="button" class="menu-toggle vo-menu-btn" id="vo-menu-btn" aria-expanded="false" aria-controls="vo-menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <span>Chapters</span>
+              </button>
+              <div class="vo-menu" id="vo-menu" role="dialog" aria-label="Chapters">
+                <button type="button" class="menu-toggle vo-menu-btn vo-menu-close" id="vo-menu-close">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                  <span>Close</span>
+                </button>
+                <ul role="list" class="vo-menu_list" id="vo-menu-list"></ul>
+              </div>
+              <media-video-layout></media-video-layout>
+            </media-player>
+          </div>
+          <div class="vo-notes">
+            <p><strong>What this tests</strong></p>
+            <ul>
+              <li>The current chapter's title shows as a yellow lozenge above the controls, stepping from the left edge (chapter one) to the right edge (the last chapter) like a playhead, with a pulsing dot, appearing at the chapter's in point and going at its out point.</li>
+              <li>A play modal (Shockwave logo, title, intro) opens over the film when the page loads, with Play; it opens again whenever the film is paused, with Resume. Find out more is on the right, and the small X closes it so the regular player controls can be used. Clicking a lozenge pauses the film and brings it up. It works in fullscreen too.</li>
+              <li>Vidstack's own chapters: the progress bar is split into the chapters and fills as the film plays, the current chapter's name shows in the controls, and the settings menu lists the chapters.</li>
+              <li>The yellow Chapters button, top left of the picture (the site menu's style), drops a black panel with six placeholder chapters, each with a short placeholder paragraph; choosing one jumps there. Close or Escape shuts it.</li>
+              <li>At the end, a small panel offers Visit website (Shockwave Medical) and Watch again.</li>
+              <li>The times, positions and copy are placeholders in a list in this page's script, easy to change or move into Pages CMS.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+  (() => {
+    // Placeholder chapters: name and in and out points (seconds). One list drives the bottom-right lozenge (shown
+    // between in and out), the Chapters menu; the same list (src/_data/videoLab.js) builds Vidstack's chapters track
+    const chapters = {{ videoLab.chapters | dump | safe }};
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    customElements.whenDefined("media-player").then(() => {
+      const player = document.getElementById("vo-player");
+      const layer = document.getElementById("vo-layer");
+      const card = document.getElementById("vo-card");
+      const end = document.getElementById("vo-end");
+      const spots = chapters.map((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "vo-hotspot";
+        b.style.setProperty("--f", (c.start - chapters[0].start) / (chapters[chapters.length - 1].start - chapters[0].start));
+        b.innerHTML = `<span class="vo-hotspot_dot" aria-hidden="true"></span><span class="vo-hotspot_label">${fmt(c.start)}</span><span></span>`;
+        b.lastChild.textContent = c.name;
+        b.addEventListener("click", () => { if (player.paused) openCard(); else player.pause(); });
+        layer.insertBefore(b, card);
+        return b;
+      });
+      // Play modal. "started" switches its button from Play to Resume; "quiet" stops it opening for a pause we caused
+      // (the Chapters menu, a jump to a chapter)
+      let started = false, quiet = false;
+      const playLabel = document.getElementById("vo-card-play-label");
+      const eyebrow = document.getElementById("vo-card-eyebrow");
+      const chapterAt = (t) => chapters.find((c) => t >= c.start && t < c.end);
+      function openCard() {
+        playLabel.textContent = started ? "Resume" : "Play";
+        const c = started && chapterAt(player.currentTime);
+        eyebrow.textContent = c ? c.name : "Watch the film";
+        card.classList.add("is-open");
+        document.getElementById("vo-card-play").focus({ preventScroll: true });
+      }
+      function closeAll() { card.classList.remove("is-open"); end.classList.remove("is-open"); }
+      function jump(t) { quiet = true; closeAll(); player.currentTime = t; player.play(); setTimeout(() => { quiet = false; }, 400); }
+      document.getElementById("vo-card-play").addEventListener("click", () => { closeAll(); player.play(); });
+      document.getElementById("vo-card-x").addEventListener("click", () => card.classList.remove("is-open"));
+      card.addEventListener("keydown", (e) => { if (e.key === "Escape") card.classList.remove("is-open"); });
+      player.addEventListener("play", () => { started = true; closeAll(); });
+      player.addEventListener("pause", () => {
+        // A short wait so the end of the film (which pauses, then ends) shows the end screen instead
+        setTimeout(() => { if (player.paused && !player.state.ended && !quiet && !menu.classList.contains("is-open")) openCard(); }, 150);
+      });
+      document.getElementById("vo-replay").addEventListener("click", () => jump(0));
+      // Chapters menu: opening it pauses the film (resumed on Close if it was playing); a chapter jumps there and plays
+      const menu = document.getElementById("vo-menu");
+      const menuBtn = document.getElementById("vo-menu-btn");
+      let resume = false;
+      chapters.forEach((c) => {
+        const li = document.createElement("li"); li.className = "site-menu_item";
+        const b = document.createElement("button"); b.type = "button"; b.className = "site-menu_link";
+        b.innerHTML = `<span class="vo-menu_row"><span></span><span class="vo-menu_time">${fmt(c.start)}</span></span><span class="vo-menu_text"></span>`;
+        b.querySelector(".vo-menu_row > span").textContent = c.name; b.querySelector(".vo-menu_text").textContent = c.text;
+        b.addEventListener("click", () => { closeMenu(false); jump(c.start); });
+        li.appendChild(b); document.getElementById("vo-menu-list").appendChild(li);
+      });
+      function openMenu() { resume = !player.paused; quiet = true; player.pause(); card.classList.remove("is-open"); menu.classList.add("is-open"); menuBtn.setAttribute("aria-expanded", "true"); document.getElementById("vo-menu-close").focus(); }
+      function closeMenu(play) { quiet = false; menu.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); if (play && resume) player.play(); }
+      menuBtn.addEventListener("click", openMenu);
+      document.getElementById("vo-menu-close").addEventListener("click", () => closeMenu(true));
+      menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeMenu(true); } });
+      // Show each hotspot while the playhead is inside its window
+      const updateSpots = () => {
+        const t = player.currentTime;
+        spots.forEach((b, i) => b.classList.toggle("is-on", t >= chapters[i].start && t < chapters[i].end && !card.classList.contains("is-open")));
+      };
+      player.subscribe(({ currentTime, ended }) => { updateSpots(); if (ended) end.classList.add("is-open"); });
+      new MutationObserver(updateSpots).observe(card, { attributes: true, attributeFilter: ["class"] });
+    });
+  })();
+  </script>
+</body>
+</html>
