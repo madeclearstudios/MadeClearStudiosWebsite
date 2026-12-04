@@ -1140,15 +1140,8 @@ html.night-mode .work-tile:hover .work-tile_link { text-decoration: underline; }
 /* Lists in article text match the body text */
 .text-rich-text li { font-size: var(--_typography---text--small); letter-spacing: .0875rem; line-height: 1.6; }
 
-/* Type scale: one style per role, used across the site (sizes are the Webflow tokens, so they shrink on phones as before).
-   1 Page title (h1)       20px bold, capitals      the H1 of every page (About, Services, a service, a case study, a project)
-   2 Section heading (h2)  18px bold, capitals      "How it works", "Recent work", "What you leave the congress with", "FAQ"
-   3 Item title (h3)       16px bold                card, step, outcome and FAQ titles, related services
-   4 Small heading (h4)    14px bold                KOL names, video titles, small labels such as "Services"
-   5 Lead                  18px regular             the opening paragraph of a page (service explainer, home intro)
-   6 Body                  14px regular             all other paragraphs
-   7 Small                 12px semibold, grey      dates, step numbers, eyebrows, footer links
-   Buttons and the navigation keep their own styles. */
+/* Type scale: replaced in Dec 2026 by "One type scale for every page" at the end of this file (one set of sizes on
+   every page; the Webflow tokens point at it). */
 .service-intro_title,
 .case-hero_title,
 .micro-intro_title {
@@ -1440,3 +1433,81 @@ html.night-mode .service-faq-heading .services-highlight,
 html.night-mode .bg-brand .service-faq-heading .services-highlight.services-highlight,
 html.night-mode .case-look .services-highlight,
 html.night-mode .case-look .service-name-highlight { color: #000 !important; }
+
+/* ===== One type scale for every page (Dec 2026, site-wide type audit) =====
+   Every page, old Webflow layout or new look, uses the same sizes. The Webflow type tokens point at the scale, so
+   their own rules and breakpoints follow it. Borna for headings, body and labels; Clearface Std Bold for leads,
+   section intros and quotes (Bold Italic). No forced capitals on headings.
+   Title  (h1, h2)  Borna 700, clamp(1.7rem, 2.6vw, 2.34rem)  page titles and section headings (Home's headline is the one display size)
+   h3               Borna 700, 1.1rem      card, step, FAQ and article sub-headings
+   h4               Borna 700, 0.95rem     small headings, names
+   Lead             Clearface 700, 1.25rem the opening line of a page
+   Intro            Clearface 700, 1.1rem  the line under a section heading, the partner banner intro
+   Body             Borna 400, 0.95rem     paragraphs, lists, form labels
+   Small            Borna 600, 0.75rem     dates, eyebrows, labels, footer links
+   Quote            Clearface 700 italic, 1.2rem (testimonials); pull quotes clamp(1.5rem, 2.4vw, 2rem) */
+:root:root {
+  --type-title: clamp(1.7rem, 2.6vw, 2.34rem);
+  --type-h3: 1.1rem;
+  --type-h4: 0.95rem;
+  --type-lead: 1.25rem;
+  --type-intro: 1.1rem;
+  --type-body: 0.95rem;
+  --type-small: 0.75rem;
+  --type-quote: 1.2rem;
+  --type-pull: clamp(1.5rem, 2.4vw, 2rem);
+}
+html body { /* Webflow sets its tokens on body (and again at each breakpoint), so they are pointed at the scale here */
+  --_typography---titles--h1: var(--type-title);
+  --_typography---titles--h2: var(--type-title);
+  --_typography---titles--h3: var(--type-h3);
+  --_typography---titles--h4: var(--type-h4);
+  --_typography---text--small: var(--type-body);
+}
+h1, h2, .h1, .h2 { text-transform: none; letter-spacing: -0.02em; line-height: 1.18; font-weight: 700; }
+h3, .h3 { letter-spacing: -0.01em; line-height: 1.25; font-weight: 700; }
+h4, .h4 { letter-spacing: 0; line-height: 1.35; }
+p, li, blockquote, label { letter-spacing: 0.02em; line-height: 1.65; }
+.text-rich-text li, .mdma-why li, .partner-banner_list li { font-size: var(--type-body); letter-spacing: 0.02em; line-height: 1.65; }
+.service-intro_title, .case-hero_title, .micro-intro_title { letter-spacing: -0.02em; }
+/* Sub-headings inside long copy (insight articles, legal text) are h3 size, as on case studies */
+.text-rich-text h2, .legal-heading, .legal-toc-title, .legal-subheading { font-size: var(--type-h3); letter-spacing: -0.01em; text-transform: none; line-height: 1.25; }
+/* The menu's page links keep their own large size (they used the page-title token) */
+.site-menu_link { font-size: 1.25rem; }
+.menu-toggle { font-size: 0.875rem; }
+/* "Make it clear" (the enquiry form title) is a section heading on every page; the new look's paragraph rule had
+   shrunk it to body size */
+p.h2.relative, .case-look main p.h2.relative { font-family: Borna, "Helvetica Neue", Arial, sans-serif; font-size: var(--type-title); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-transform: none; }
+/* Small labels (dates, "Case study", year labels) stay small inside the new look's paragraph rule */
+.case-look main p.text-size-xsmall { font-size: var(--type-small); }
+.case-look .service-steps .text-size-xsmall { font-size: 1.3rem !important; } /* step badges match every other number badge */
+/* FAQ questions: one weight and size everywhere */
+.faq-title h3, .faq-item h3 { font-size: var(--type-h3); font-weight: 700; }
+/* Partner banner: its title is a section heading, its intro a Clearface intro */
+.partner-banner .partner-banner_title { font-size: var(--type-title); letter-spacing: -0.02em; }
+.partner-banner .partner-banner_intro { font-size: var(--type-intro); line-height: 1.45; }
+/* Clearface leads and intros */
+.case-look.page-hero .services-hero_lead p, .services-page.case-look .services-hero_lead p { font-size: var(--type-lead); }
+.case-look main section > .container > .flex.vertical > p { font-size: var(--type-intro); }
+/* Quotes: the KOL Hub's single quote in the testimonial style; one pull quote size on hubs and case studies */
+#client-single-testimonial-slider blockquote {
+  font-family: "Clearface Std", Georgia, "Times New Roman", serif; font-weight: 700; font-style: italic;
+  font-size: var(--type-quote); line-height: 1.45; letter-spacing: 0; text-align: left;
+  border-left: 4px solid #ff0; padding-left: 1.25rem; margin-left: 0;
+}
+#client-single-testimonial-slider .text-align-center { text-align: left; align-items: flex-start; }
+.case-look.hub-page .hub-pullquote blockquote, .case-look .case-pullquote blockquote { font-size: var(--type-pull); }
+/* Names and roles under quotes: Borna has no italic, so no slanted (faked) italic; small semibold like other labels */
+.text-italicize-italic.font-500 { font-style: normal; font-weight: 600; }
+/* Leftovers from the audit pass */
+.footer-links_title { font-size: var(--type-small) !important; }  /* the same on every page (new-look pages had made it body size) */
+.case-look .services-signpost h3, .services-signpost h3 { font-size: var(--type-h3) !important; } /* as Home's What we do panels */
+.related-panel_name { font-size: var(--type-h3); font-weight: 700; }
+.services-az_tag { font-size: var(--type-small); }
+.cookie-banner_text, .cookie-banner_link { font-size: var(--type-body); }
+/* The line under "Make it clear" is a Clearface intro, as under other section headings */
+p.enquiry-intro, .case-look p.enquiry-intro, .case-look main p.enquiry-intro { font-family: "Clearface Std", Georgia, "Times New Roman", serif; font-weight: 700; font-size: var(--type-intro); line-height: 1.45; letter-spacing: 0; }
+/* About: the bold line opening each section is a Clearface lead */
+.about-page h3.h4 { font-family: "Clearface Std", Georgia, "Times New Roman", serif; font-weight: 700; font-size: var(--type-intro); line-height: 1.45; letter-spacing: 0; }
+/* Body-size text everywhere has the body tracking (0.02em); only small 12px labels keep their wider spacing */
+.legal, .legal p, .legal li, .form_label, .form_input, .form_input::placeholder { letter-spacing: 0.02em; }

@@ -198,14 +198,16 @@ Images are resized at build time by `@11ty/eleventy-img` (set up in `eleventy.co
 - The page scripts rely on class names and IDs in the markup (`#testimonial-slider`, `.c_client-item`, `.case-study-wrapper`, `.lightbox-video`, `#images-slider`, `.video-gallery`, ...). Keep them when editing lists.
 - Empty CMS fields get the `w-dyn-bind-empty` class (hidden), as in Webflow.
 - Run `npm run build` before committing, and make sure it passes.
-- **Type scale:** use the existing heading levels rather than new sizes, so text stays consistent across pages (the full list is in the "Type scale" block at the end of `src/css/site.css`):
-  1. Page title: `h1`, 20px bold capitals. Service, case study and micro case study titles use it too.
-  2. Section heading: `h2`, 18px bold capitals.
-  3. Item title: `h3`, 16px bold. Used for card, step, outcome and FAQ titles.
-  4. Small heading: `h4` / `.h4`, 14px bold.
-  5. Lead: 18px regular, for the opening paragraph only.
-  6. Body: `p`, 14px regular.
-  7. Small: `.text-size-xsmall font-600 text-color-grey-4`, 12px, for dates, numbers and eyebrows.
+- **Type scale** (Dec 2026 site-wide audit: one scale on every page, old Webflow layouts and new look alike; "One type scale for every page" at the end of `src/css/site.css`, which also points Webflow's type tokens at it on `html body`, where Webflow sets them at each breakpoint). Use these roles, never new sizes; headings are sentence case (no forced or typed capitals). Borna for headings, body and labels; Clearface Std Bold only for leads, intros and quotes:
+  1. Title: `h1` and `h2`, Borna 700, `--type-title` (clamp 1.7–2.34rem; 27px on phones, 37px on desktop). Page titles and section headings, including "Make it clear" and the partner banner. Home's typed headline is the one display size.
+  2. Item title: `h3`, Borna 700, `--type-h3` (1.1rem). Card, step, FAQ question, Related services and panel titles, and sub-headings inside long copy (`.text-rich-text h2`, legal headings): write article sub-headings as `<h2>`, not bold paragraphs.
+  3. Small heading: `h4` / `.h4`, Borna 700, `--type-h4` (0.95rem). Names, small headings.
+  4. Lead: Clearface 700, `--type-lead` (1.25rem). The opening line of a page (page header leads, service explainers, micro case study write-ups).
+  5. Intro: Clearface 700, `--type-intro` (1.1rem). The line under a section heading, under "Make it clear" (`.enquiry-intro`), the partner banner intro, About's opening lines.
+  6. Body: Borna 400, `--type-body` (0.95rem), tracking 0.02em. Paragraphs, lists, form labels and fields, legal text, the cookie banner.
+  7. Small: Borna 600, `--type-small` (0.75rem), wider tracking. Dates, eyebrows, labels, footer links and column titles, names' roles under quotes (upright: Borna has no italic, so no faked slant).
+  8. Quotes: Clearface 700 italic, `--type-quote` (1.2rem) for testimonials (the KOL Hub's single quote too); pull quotes on hubs and case studies `--type-pull` (clamp 1.5–2rem).
+  Number badges are 1.3rem everywhere.
   Buttons and the navigation keep their own styles.
 
 ## Team workflow: branches, pull requests and deploy previews
