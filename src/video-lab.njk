@@ -62,6 +62,22 @@ eleventyExcludeFromCollections: true
     .vo-chapters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
     .vo-notes { max-width: 64rem; margin: 2rem auto 0; font-family: Borna, sans-serif; font-size: 0.95rem; line-height: 1.6; }
     .vo-notes li { margin-bottom: 0.35rem; }
+    /* Chapters menu: the site's MENU pill top left of the picture; it drops a black panel over the player with the
+       chapters in the menu's page-title style (white, yellow on hover) and a Close pill in the same place */
+    .vo-menu-btn { position: absolute; top: 0.75rem; left: 0.75rem; z-index: 40; }
+    .vo-menu {
+      position: absolute; inset: 0; z-index: 50; overflow-y: auto; background: #000; color: #fff;
+      padding: 4rem 1.5rem 1.5rem; transform: translateY(-100%); visibility: hidden;
+      transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s linear 0.5s;
+    }
+    .vo-menu.is-open { transform: none; visibility: visible; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s; }
+    .vo-menu .vo-menu-close { top: 0.75rem; left: 0.75rem; }
+    .vo-menu .menu-toggle:hover, .vo-menu .menu-toggle:focus-visible { border-color: #fff !important; }
+    .vo-menu_list { list-style: none; margin: 0 auto; padding: 0; max-width: 40rem; }
+    .vo-menu .site-menu_link { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.8rem 0; background: none; border: 0; text-align: left; cursor: pointer; }
+    .vo-menu_time { font-family: Borna, sans-serif; font-size: 12px; letter-spacing: 0.1em; opacity: 0.65; }
+    @media (max-width: 599px) { .vo-menu { padding: 3.25rem 1rem 1rem; } .vo-menu .site-menu_link { padding: 0.45rem 0; font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .vo-menu, .vo-menu.is-open { transition: none; } }
     @media (max-width: 599px) { .vo-hotspot { font-size: 0.75rem; padding: 0.45rem 0.7rem 0.45rem 0.5rem; } .vo-card_panel, .vo-end_panel { padding: 1.1rem; } .vo-card_title { font-size: 1.15rem; } }
   </style>
 </head>
@@ -105,6 +121,18 @@ eleventyExcludeFromCollections: true
                   </div>
                 </div>
               </div>
+              {#- Chapters menu, in the site menu's style -#}
+              <button type="button" class="menu-toggle vo-menu-btn" id="vo-menu-btn" aria-expanded="false" aria-controls="vo-menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <span>Chapters</span>
+              </button>
+              <div class="vo-menu" id="vo-menu" role="dialog" aria-label="Chapters">
+                <button type="button" class="menu-toggle vo-menu-btn vo-menu-close" id="vo-menu-close">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                  <span>Close</span>
+                </button>
+                <ul role="list" class="vo-menu_list" id="vo-menu-list"></ul>
+              </div>
               <media-video-layout></media-video-layout>
             </media-player>
             {#- Chapter chips outside the player: each jumps the film to a moment -#}
@@ -116,6 +144,7 @@ eleventyExcludeFromCollections: true
               <li>Hotspots appear and disappear at set times while the film plays (yellow pills with a pulsing dot).</li>
               <li>Clicking one pauses the film and opens a card with a link; "Keep watching" resumes. It works in fullscreen too.</li>
               <li>The chips under the player jump to each moment.</li>
+              <li>The yellow Chapters button, top left of the picture (the site menu's style), drops a black panel with six placeholder chapters; choosing one jumps there. Close or Escape shuts it.</li>
               <li>At the end, a choice screen sends people to Production or Campaigns.</li>
               <li>The times, positions and copy are placeholders in a list in this page's script, easy to change or move into Pages CMS.</li>
             </ul>
@@ -131,6 +160,11 @@ eleventyExcludeFromCollections: true
       { start: 2, end: 9, x: 72, y: 30, label: "KOL content", eyebrow: "Production", title: "KOL content", text: "Interviews and presentations with the clinicians who matter, filmed where they already are.", link: "/services/kol-content" },
       { start: 10, end: 17, x: 28, y: 40, label: "Live production", eyebrow: "Production", title: "On-site congress and event production", text: "A filming booth on your stand, capturing content between sessions.", link: "/services/on-site-congress-and-event-production" },
       { start: 18, end: 26, x: 64, y: 62, label: "VR experiences", eyebrow: "Production", title: "VR experiences", text: "Put a clinician inside the procedure.", link: "/services/vr-experiences" },
+    ];
+    // Placeholder chapters for the menu: name and start time (seconds)
+    const chapters = [
+      { name: "Chapter one", start: 0 }, { name: "Chapter two", start: 8 }, { name: "Chapter three", start: 16 },
+      { name: "Chapter four", start: 24 }, { name: "Chapter five", start: 32 }, { name: "Chapter six", start: 40 },
     ];
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
     customElements.whenDefined("media-player").then(() => {
@@ -163,6 +197,22 @@ eleventyExcludeFromCollections: true
       function closeAll() { card.classList.remove("is-open"); end.classList.remove("is-open"); }
       document.getElementById("vo-card-close").addEventListener("click", () => { closeAll(); player.play(); });
       document.getElementById("vo-replay").addEventListener("click", () => { closeAll(); player.currentTime = 0; player.play(); });
+      // Chapters menu: opening it pauses the film (resumed on Close if it was playing); a chapter jumps there and plays
+      const menu = document.getElementById("vo-menu");
+      const menuBtn = document.getElementById("vo-menu-btn");
+      let resume = false;
+      chapters.forEach((c) => {
+        const li = document.createElement("li"); li.className = "site-menu_item";
+        const b = document.createElement("button"); b.type = "button"; b.className = "site-menu_link";
+        b.innerHTML = `<span></span><span class="vo-menu_time">${fmt(c.start)}</span>`; b.firstChild.textContent = c.name;
+        b.addEventListener("click", () => { closeMenu(false); closeAll(); player.currentTime = c.start; player.play(); });
+        li.appendChild(b); document.getElementById("vo-menu-list").appendChild(li);
+      });
+      function openMenu() { resume = !player.paused; player.pause(); menu.classList.add("is-open"); menuBtn.setAttribute("aria-expanded", "true"); document.getElementById("vo-menu-close").focus(); }
+      function closeMenu(play) { menu.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); if (play && resume) player.play(); }
+      menuBtn.addEventListener("click", openMenu);
+      document.getElementById("vo-menu-close").addEventListener("click", () => closeMenu(true));
+      menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeMenu(true); } });
       // Show each hotspot while the playhead is inside its window
       player.subscribe(({ currentTime, ended }) => {
         spots.forEach((b, i) => b.classList.toggle("is-on", currentTime >= cues[i].start && currentTime < cues[i].end && !card.classList.contains("is-open")));
