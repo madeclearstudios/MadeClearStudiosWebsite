@@ -52,6 +52,10 @@ eleventyExcludeFromCollections: true
       max-width: 26rem; background: #fff; color: #000; border-radius: 6px; padding: 1.5rem;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); font-family: Borna, "Helvetica Neue", Arial, sans-serif;
     }
+    .vo-card_panel { position: relative; }
+    .vo-card_x { position: absolute; top: 0.6rem; right: 0.6rem; width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #000; cursor: pointer; }
+    .vo-card_x:hover, .vo-card_x:focus-visible { background: #ff0; }
+    .vo-card_logo { display: block; height: 1.75rem; width: auto; margin: 0 2.5rem 1rem 0; }
     .vo-card_eyebrow { display: inline-block; background: #ff0; padding: 0.3rem 0.45rem; font: 700 11px/1 Borna, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
     .vo-card_title { margin: 0.75rem 0 0.5rem; font: 700 1.4rem/1.2 Borna, sans-serif; letter-spacing: -0.01em; }
     .vo-card_text { margin: 0 0 1.25rem; font: 700 1rem/1.45 "Clearface Std", Georgia, serif; }
@@ -79,7 +83,10 @@ eleventyExcludeFromCollections: true
     .vo-menu_time { font-family: Borna, sans-serif; font-size: 12px; letter-spacing: 0.1em; opacity: 0.65; }
     @media (max-width: 599px) { .vo-menu { padding: 3.25rem 1rem 1rem; } .vo-menu .site-menu_link { padding: 0.45rem 0; font-size: 14px; } }
     @media (prefers-reduced-motion: reduce) { .vo-menu, .vo-menu.is-open { transition: none; } }
-    @media (max-width: 599px) { .vo-hotspot { right: 0.6rem; bottom: 3.75rem; font-size: 0.75rem; padding: 0.45rem 0.7rem 0.45rem 0.5rem; } .vo-card_panel, .vo-end_panel { padding: 1.1rem; } .vo-card_title { font-size: 1.15rem; } }
+    @media (max-width: 599px) { .vo-hotspot { right: 0.6rem; bottom: 3.75rem; font-size: 0.75rem; padding: 0.45rem 0.7rem 0.45rem 0.5rem; } .vo-card_panel, .vo-end_panel { padding: 1.1rem; } .vo-card_title { font-size: 1.15rem; } .vo-card_logo { height: 1.1rem; margin-bottom: 0.5rem; } .vo-card_title { margin: 0 0 0.75rem; }
+      /* Phones: the player is too short for the whole modal, so it keeps the logo, title and buttons; the Chapters pill hides while it is open */
+      .vo-card { padding: 0.75rem; } .vo-card .vo-card_eyebrow, .vo-card .vo-card_text { display: none; } .vo-card .vo-btn { padding: 0.55rem 0.8rem; }
+      media-player:has(.vo-card.is-open) .vo-menu-btn:not(.vo-menu-close) { display: none; } }
   </style>
 </head>
 <body>
@@ -99,14 +106,20 @@ eleventyExcludeFromCollections: true
               </media-provider>
               {#- Overlay: hotspots, the card a hotspot opens, and the end screen -#}
               <div class="vo-layer" id="vo-layer">
-                <div class="vo-card" id="vo-card" role="dialog" aria-modal="false" aria-labelledby="vo-card-title">
+                {#- The play modal: open when the page loads (Play), and again whenever the film is paused (Resume). The X closes
+                    it and leaves the regular player controls -#}
+                <div class="vo-card is-open" id="vo-card" role="dialog" aria-modal="false" aria-labelledby="vo-card-title">
                   <div class="vo-card_panel">
-                    <span class="vo-card_eyebrow" id="vo-card-eyebrow"></span>
-                    <h2 class="vo-card_title" id="vo-card-title"></h2>
-                    <p class="vo-card_text" id="vo-card-text"></p>
+                    <button class="vo-card_x" type="button" id="vo-card-x" aria-label="Close">
+                      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                    </button>
+                    <img class="vo-card_logo" src="/images/uploads/webflow/6a06e3b6e26788ac3bbb430b_Shockwave-Medical-1.avif" alt="Shockwave Medical">
+                    <span class="vo-card_eyebrow" id="vo-card-eyebrow">Watch the film</span>
+                    <h2 class="vo-card_title" id="vo-card-title">Shockwave MOA</h2>
+                    <p class="vo-card_text" id="vo-card-text">Explore the Shockwave MOA with presentations from Prof. Ziad Ali, Director, DeMatteis Cardiovascular Institute at St Francis Hospital &amp; Heart Center, and Camilo Perez, Director of Research and Development, Ultrasound, Imaging and Modeling at Shockwave Medical.</p>
                     <div class="vo-actions">
-                      <a class="vo-btn vo-btn--primary" id="vo-card-link" href="#">Find out more <span aria-hidden="true">▶</span></a>
-                      <button class="vo-btn" type="button" id="vo-card-close">Keep watching</button>
+                      <button class="vo-btn vo-btn--primary" type="button" id="vo-card-play"><span aria-hidden="true">▶</span> <span id="vo-card-play-label">Play</span></button>
+                      <a class="vo-btn" id="vo-card-link" href="/services/animation">Find out more <span aria-hidden="true">▶</span></a>
                     </div>
                   </div>
                 </div>
@@ -143,7 +156,7 @@ eleventyExcludeFromCollections: true
             <p><strong>What this tests</strong></p>
             <ul>
               <li>The current chapter's title shows bottom right as a yellow lozenge with a pulsing dot, appearing at the chapter's in point and going at its out point.</li>
-              <li>Clicking the lozenge pauses the film and opens a card with a link; "Keep watching" resumes. It works in fullscreen too.</li>
+              <li>A play modal (Shockwave logo, title, intro) opens over the film when the page loads, with Play; it opens again whenever the film is paused, with Resume. Find out more is on the right, and the small X closes it so the regular player controls can be used. Clicking a lozenge pauses the film and brings it up. It works in fullscreen too.</li>
               <li>The chips under the player jump to each moment.</li>
               <li>The yellow Chapters button, top left of the picture (the site menu's style), drops a black panel with six placeholder chapters; choosing one jumps there. Close or Escape shuts it.</li>
               <li>At the end, a choice screen sends people to Production or Campaigns.</li>
@@ -156,15 +169,9 @@ eleventyExcludeFromCollections: true
   </div>
   <script>
   (() => {
-    // Placeholder chapters: name, in and out points (seconds), and the card its lozenge opens. One list drives the
-    // bottom-right lozenge (shown between in and out), the modal card, the Chapters menu and the chips under the player
-    // The modal card every lozenge opens (one card for now; a chapter can carry its own title, text and link later)
-    const cardCopy = {
-      title: "Shockwave MOA",
-      text: "Explore the Shockwave MOA with presentations from Prof. Ziad Ali, Director, DeMatteis Cardiovascular Institute at St Francis Hospital & Heart Center, and Camilo Perez, Director of Research and Development, Ultrasound, Imaging and Modeling at Shockwave Medical.",
-      link: "/services/animation",
-    };
-    const chapters = ["one", "two", "three", "four", "five", "six"].map((n, i) => ({ name: "Chapter " + n, start: i * 8, end: (i + 1) * 8, eyebrow: "Chapter " + n, ...cardCopy }));
+    // Placeholder chapters: name and in and out points (seconds). One list drives the bottom-right lozenge (shown
+    // between in and out), the Chapters menu and the chips under the player
+    const chapters = ["one", "two", "three", "four", "five", "six"].map((n, i) => ({ name: "Chapter " + n, start: i * 8, end: (i + 1) * 8 }));
     const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
     customElements.whenDefined("media-player").then(() => {
       const player = document.getElementById("vo-player");
@@ -177,26 +184,38 @@ eleventyExcludeFromCollections: true
         b.type = "button"; b.className = "vo-hotspot";
         b.innerHTML = `<span class="vo-hotspot_dot" aria-hidden="true"></span><span class="vo-hotspot_label">${fmt(c.start)}</span><span></span>`;
         b.lastChild.textContent = c.name;
-        b.addEventListener("click", () => openCard(c));
+        b.addEventListener("click", () => { if (player.paused) openCard(); else player.pause(); });
         layer.insertBefore(b, card);
         const chip = document.createElement("button");
         chip.type = "button"; chip.className = "vo-btn"; chip.textContent = `${fmt(c.start)} ${c.name}`;
-        chip.addEventListener("click", () => { closeAll(); player.currentTime = c.start; player.play(); });
+        chip.addEventListener("click", () => jump(c.start));
         chips.appendChild(chip);
         return b;
       });
-      function openCard(c) {
-        player.pause();
-        document.getElementById("vo-card-eyebrow").textContent = c.eyebrow;
-        document.getElementById("vo-card-title").textContent = c.title;
-        document.getElementById("vo-card-text").textContent = c.text;
-        document.getElementById("vo-card-link").href = c.link;
+      // Play modal. "started" switches its button from Play to Resume; "quiet" stops it opening for a pause we caused
+      // (the Chapters menu, a jump to a chapter)
+      let started = false, quiet = false;
+      const playLabel = document.getElementById("vo-card-play-label");
+      const eyebrow = document.getElementById("vo-card-eyebrow");
+      const chapterAt = (t) => chapters.find((c) => t >= c.start && t < c.end);
+      function openCard() {
+        playLabel.textContent = started ? "Resume" : "Play";
+        const c = started && chapterAt(player.currentTime);
+        eyebrow.textContent = c ? c.name : "Watch the film";
         card.classList.add("is-open");
-        document.getElementById("vo-card-close").focus();
+        document.getElementById("vo-card-play").focus({ preventScroll: true });
       }
       function closeAll() { card.classList.remove("is-open"); end.classList.remove("is-open"); }
-      document.getElementById("vo-card-close").addEventListener("click", () => { closeAll(); player.play(); });
-      document.getElementById("vo-replay").addEventListener("click", () => { closeAll(); player.currentTime = 0; player.play(); });
+      function jump(t) { quiet = true; closeAll(); player.currentTime = t; player.play(); setTimeout(() => { quiet = false; }, 400); }
+      document.getElementById("vo-card-play").addEventListener("click", () => { closeAll(); player.play(); });
+      document.getElementById("vo-card-x").addEventListener("click", () => card.classList.remove("is-open"));
+      card.addEventListener("keydown", (e) => { if (e.key === "Escape") card.classList.remove("is-open"); });
+      player.addEventListener("play", () => { started = true; closeAll(); });
+      player.addEventListener("pause", () => {
+        // A short wait so the end of the film (which pauses, then ends) shows the end screen instead
+        setTimeout(() => { if (player.paused && !player.state.ended && !quiet && !menu.classList.contains("is-open")) openCard(); }, 150);
+      });
+      document.getElementById("vo-replay").addEventListener("click", () => jump(0));
       // Chapters menu: opening it pauses the film (resumed on Close if it was playing); a chapter jumps there and plays
       const menu = document.getElementById("vo-menu");
       const menuBtn = document.getElementById("vo-menu-btn");
@@ -205,20 +224,21 @@ eleventyExcludeFromCollections: true
         const li = document.createElement("li"); li.className = "site-menu_item";
         const b = document.createElement("button"); b.type = "button"; b.className = "site-menu_link";
         b.innerHTML = `<span></span><span class="vo-menu_time">${fmt(c.start)}</span>`; b.firstChild.textContent = c.name;
-        b.addEventListener("click", () => { closeMenu(false); closeAll(); player.currentTime = c.start; player.play(); });
+        b.addEventListener("click", () => { closeMenu(false); jump(c.start); });
         li.appendChild(b); document.getElementById("vo-menu-list").appendChild(li);
       });
-      function openMenu() { resume = !player.paused; player.pause(); menu.classList.add("is-open"); menuBtn.setAttribute("aria-expanded", "true"); document.getElementById("vo-menu-close").focus(); }
-      function closeMenu(play) { menu.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); if (play && resume) player.play(); }
+      function openMenu() { resume = !player.paused; quiet = true; player.pause(); card.classList.remove("is-open"); menu.classList.add("is-open"); menuBtn.setAttribute("aria-expanded", "true"); document.getElementById("vo-menu-close").focus(); }
+      function closeMenu(play) { quiet = false; menu.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); if (play && resume) player.play(); }
       menuBtn.addEventListener("click", openMenu);
       document.getElementById("vo-menu-close").addEventListener("click", () => closeMenu(true));
       menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); closeMenu(true); } });
       // Show each hotspot while the playhead is inside its window
-      player.subscribe(({ currentTime, ended }) => {
-        spots.forEach((b, i) => b.classList.toggle("is-on", currentTime >= chapters[i].start && currentTime < chapters[i].end && !card.classList.contains("is-open")));
-        if (ended) end.classList.add("is-open");
-      });
-      player.addEventListener("play", () => end.classList.remove("is-open"));
+      const updateSpots = () => {
+        const t = player.currentTime;
+        spots.forEach((b, i) => b.classList.toggle("is-on", t >= chapters[i].start && t < chapters[i].end && !card.classList.contains("is-open")));
+      };
+      player.subscribe(({ currentTime, ended }) => { updateSpots(); if (ended) end.classList.add("is-open"); });
+      new MutationObserver(updateSpots).observe(card, { attributes: true, attributeFilter: ["class"] });
     });
   })();
   </script>
