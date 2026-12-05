@@ -111,6 +111,7 @@ content:
             type: select
             options: { values: [January, February, March, April, May, June, July, August, September, October, November, December] }
           - { name: coverPhoto, label: Cover photo, type: image }
+          - { name: heroImage, label: Home hero photo, description: "Optional. Used instead of the cover photo in the Home page hero mosaic, for a photo that frames the subject better in a wide tile.", type: image }
           - name: client
             label: Client
             type: reference

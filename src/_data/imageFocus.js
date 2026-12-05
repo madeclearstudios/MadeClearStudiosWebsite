@@ -15,7 +15,7 @@ const srcOf = (img) => (img && typeof img === "object" ? img.src : img);
 export default async function () {
   const images = new Set();
   const add = (img) => { const s = srcOf(img); if (s && s.startsWith("/images/")) images.add(s); };
-  for (const cs of live(loadCollection("case-studies"))) { add(cs.coverPhoto); (cs.imageSlider || []).forEach(add); }
+  for (const cs of live(loadCollection("case-studies"))) { add(cs.coverPhoto); add(cs.heroImage); (cs.imageSlider || []).forEach(add); }
   for (const m of live(loadCollection("micro-case-studies"))) { add(m.coverPhoto); (m.gallery || []).forEach(add); }
   for (const s of live(loadCollection("services"))) (s.gallery || []).forEach(add);
 
