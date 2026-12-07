@@ -15,7 +15,10 @@ const eleventyExcludeFromCollections = true;
   {%- set csProject = (cs.projectTitle or (cs.title.split(" | ").slice(1).join(" | ") if " | " in cs.title else cs.title)) | replace(r/[.\s]+$/, "") %}
   {%- set csType = cs.services | projectType %}
   {%- set csWho = (csClientName + " ") if csClientName else "" %}
+  {%- set csDescriptor = (cs.descriptor or "") | trim %}
   {%- set csSeoTitle = [
+    (csProject + ": " + (csDescriptor | afterColon) + " | Made Clear") if csDescriptor else "",
+    (csProject + ": " + (csDescriptor | afterColon)) if csDescriptor else "",
     csProject + ": " + csWho + csType + " | Made Clear",
     csProject + ": " + csWho + csType,
     (csProject + " | " + csClientName + " | Made Clear") if csClientName else "",
@@ -23,7 +26,7 @@ const eleventyExcludeFromCollections = true;
     csProject + " | Made Clear",
     csProject
   ] | fitTitle %}
-  {%- set csSeoDesc = cs.overview | seoDescription(csType, csClientName) %}
+  {%- set csSeoDesc = csDescriptor | descriptorDescription(csClientName, cs.overview, cs.overview | seoDescription(csType, csClientName)) %}
   <title>{{ csSeoTitle }}</title>
   <meta content="{{ csSeoDesc }}" name="description">
   <meta content="{{ csSeoTitle }}" property="og:title">
@@ -67,6 +70,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
     "@id": siteUrl + "/case-study/" + cs.slug + "#work",
     "name": csProject,
     "headline": csSeoTitle | replace(" | Made Clear", ""),
+    "alternativeHeadline": csDescriptor or undefined,
     "description": csSeoDesc,
     "url": siteUrl + "/case-study/" + cs.slug,
     "image": siteUrl + ((ogImages[cs.coverPhoto] or cs.coverPhoto) | urlencode | replace("%2F", "/")) if cs.coverPhoto else undefined,
@@ -208,6 +212,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   <h1 class="h2 case-hero_title">
                     {%- if clientLine %}<span class="case-hero_client">{{ clientLine }}</span><span class="visually-hidden">: </span>{% endif -%}
                     <span class="case-hero_project"><span class="services-highlight is-multiline highlight-tight">{{ projectLine }}</span></span>
+                    {%- if cs.descriptor %}<span class="visually-hidden">: </span><span class="case-hero_descriptor">{{ cs.descriptor }}</span>{% endif %}
                   </h1>
                   <p class="{{ ' w-dyn-bind-empty' if not cs.overview }}">{{ cs.overview }}</p>
                 </div>

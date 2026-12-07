@@ -80,6 +80,12 @@
 .case-look .case-hero_logo { display: block; max-height: 2.75rem; max-width: 11rem; width: auto; height: auto; object-fit: contain; object-position: left center; margin-bottom: 0.5rem; }
 .case-look main .micro-intro_title { font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1.18; }
 
+/* Plain descriptor (the "descriptor" field): a smaller line inside the h1, under the creative title, so search
+   engines read "Title: what it is and who it's for" while the title keeps its size. Clearface at lead size,
+   no highlight, held to about two lines in the left column. */
+.case-look main .case-hero_descriptor { display: block; margin-top: 0.6rem; max-width: 34ch; font-family: var(--st-serif, "Clearface Std", Georgia, serif); font-size: var(--type-lead, 1.25rem); font-weight: 700; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+@media screen and (max-width: 767px) { .case-look main .case-hero_descriptor { font-size: var(--type-intro, 1.1rem); } }
+
 /* Client name: hidden on screen (the logo shows it) but kept in the h1 for search engines and screen readers */
 .case-look .case-hero_client { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 

@@ -169,6 +169,20 @@ export default function (eleventyConfig) {
   });
   // Search description for a case study: its overview, plus (if that is short) the longest of a few sentences about
   // the kind of work and the client that still fits in 155 characters
+  // A case study's or micro case study's plain descriptor ("descriptor", e.g. "VR training for a peripheral IVL
+  // catheter") after a colon in a search title: lower-cased first letter unless it starts an acronym (VR, KOL).
+  eleventyConfig.addFilter("afterColon", (text = "") => {
+    const t = String(text || "").trim();
+    return /^[A-Z](?:[a-z]|\s)/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+  });
+  // Meta description led by the descriptor: "<Descriptor>, for <client>. <overview>", trimmed to 155 characters.
+  // Without a descriptor, the fallback (usually seoDescription's result) is used unchanged.
+  eleventyConfig.addFilter("descriptorDescription", function (descriptor = "", client = "", overview = "", fallback = "") {
+    const d = String(descriptor || "").trim().replace(/[.\s]+$/, "");
+    if (!d) return fallback;
+    const lead = d + (client ? ", for " + client : "") + ".";
+    return eleventyConfig.getFilter("metaDescription")(lead + (overview ? " " + overview : ""));
+  });
   eleventyConfig.addFilter("seoDescription", function (overview = "", type = "", client = "") {
     const md = eleventyConfig.getFilter("metaDescription");
     const base = md(overview, 400);
