@@ -597,3 +597,6 @@ html.night-mode media-player .mc-play { color: #000; }
   .lab-mosaic { grid-template-rows: auto; }
   .lab-mosaic .lab-tile:first-child { aspect-ratio: 16 / 9; }
 }
+
+/* Home hero tile clips are desktop only (the script never loads them on phones), so keep the photo there */
+@media (max-width: 767px) { .lab-tile_video { display: none; } }

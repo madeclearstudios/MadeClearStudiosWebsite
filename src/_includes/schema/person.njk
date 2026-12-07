@@ -1,0 +1,14 @@
+{#- Person structured data for a named author (set `author` from src/_data/authors.json). Its @id is the author's
+    anchor on the About page, so every article and the Organization's founder point at the same person. -#}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": siteUrl + "/about#" + author.slug,
+  "name": author.name,
+  "jobTitle": author.jobTitle,
+  "description": author.bio,
+  "image": siteUrl + author.photo,
+  "url": siteUrl + "/about#" + author.slug,
+  "worksFor": { "@id": siteUrl + "/#organization" },
+  "knowsAbout": author.knowsAbout
+} | dump | replace("<", "\\u003c") | safe }}</script>

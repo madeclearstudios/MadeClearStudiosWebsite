@@ -246,7 +246,7 @@ content:
           - { name: order, label: Order, description: "Set the order in Ordering instead.", type: number, hidden: true }
           - { name: overview, label: Overview, description: "The intro under the title, also used in search results.", type: text }
           - { name: coverPhoto, label: Cover photo, type: image }
-          - { name: author, label: Author, type: string }
+          - { name: author, label: Author, description: "The person who wrote it, e.g. Mike Clear. A name listed in src/_data/authors.json gets an author box and Person markup.", type: string }
           - name: insightCategory
             label: Category
             type: reference

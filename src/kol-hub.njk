@@ -27,6 +27,26 @@ permalink: kol-hub.html
   {% include "theme.njk" %}
   {% include "analytics.njk" %}
   {% include "schema/site.njk" %}
+  {#- The KOLs as people: name, specialty, hospital and place, from content/experts -#}
+  {%- set kolPeople = [] %}
+  {%- for e in experts | published | sortBy("lastName") %}
+  {%- set kolPeople = (kolPeople.push({ "@type": "ListItem", "position": loop.index, "item": {
+    "@type": "Person",
+    "name": e.name,
+    "knowsAbout": ([e.roleLine1, e.roleLine2] | select | join(", ")) or undefined,
+    "image": (siteUrl + (e.photo | urlencode | replace("%2F", "/"))) if e.photo else undefined,
+    "worksFor": { "@type": "Hospital", "name": e.district } if e.district else undefined,
+    "workLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": e.city, "addressCountry": e.country } } if (e.city or e.country) else undefined
+  } }), kolPeople) %}
+  {%- endfor %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Clinicians Made Clear has worked with",
+    "url": siteUrl + "/kol-hub",
+    "numberOfItems": kolPeople.length,
+    "itemListElement": kolPeople
+  } | dump | replace("<", "\\u003c") | safe }}</script>
   <link href="
 https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 " rel="stylesheet">
