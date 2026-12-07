@@ -5,7 +5,7 @@
 media:
   input: src/images/uploads
   output: /images/uploads
-  categories: [image]
+  categories: [image, video]
 
 content:
   - name: ordering
@@ -113,6 +113,7 @@ content:
             options: { values: [January, February, March, April, May, June, July, August, September, October, November, December] }
           - { name: coverPhoto, label: Cover photo, type: image }
           - { name: heroImage, label: Home hero photo, description: "Optional. Used instead of the cover photo in the Home page hero mosaic, for a photo that frames the subject better in a wide tile.", type: image }
+          - { name: heroVideo, label: Home hero video, description: "Optional. A short silent clip (4 to 8 seconds, MP4, about 2 MB at most) that plays on a loop in the Home hero tile instead of the photo: autoplay, muted, no controls. The photo still shows while it loads and for visitors who turn motion off.", type: file, options: { extensions: [mp4, webm] } }
           - { name: heroFocus, label: Home hero crop, description: "Optional. Where the Home hero tile crops the photo, as left/right then top/bottom, e.g. \"50% 50%\" for the centre. Leave empty for the automatic crop.", type: string }
           - name: client
             label: Client
