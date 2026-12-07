@@ -36,9 +36,13 @@ const eleventyExcludeFromCollections = true;
     "datePublished": insight.publishedOn or undefined,
     "dateModified": ("content/insights/" + insight.slug + ".json") | lastModified,
     "inLanguage": "en-GB",
-    "author": ({ "@type": "Person", "name": insight.author } if (insight.author and insight.author != "Made Clear") else { "@id": siteUrl + "/#organization" }),
+    "author": ({ "@id": siteUrl + "/about#" + authors[insight.author].slug } if authors[insight.author] else ({ "@type": "Person", "name": insight.author } if (insight.author and insight.author != "Made Clear") else { "@id": siteUrl + "/#organization" })),
     "publisher": { "@id": siteUrl + "/#organization" }
   } | dump | replace("<", "\\u003c") | safe }}</script>
+  {%- set author = authors[insight.author] %}
+  {%- if author %}
+  {% include "schema/person.njk" %}
+  {%- endif %}
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -136,6 +140,17 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
       <section class="section padding-5">
         <div class="container-small">
           <div class="text-rich-text w-richtext">{{ insight.body | tidyHtml | safe }}</div>
+          {%- if author %}
+          <aside class="author-box" aria-label="About the author">
+            <img src="{{ author.photo }}" alt="{{ author.name }}" class="author-box_photo" loading="lazy">
+            <div>
+              <p class="author-box_label">Written by</p>
+              <p class="author-box_name"><a href="/about#{{ author.slug }}">{{ author.name }}</a></p>
+              <p class="author-box_role">{{ author.role }}</p>
+              <p class="author-box_bio">{{ author.bio }}</p>
+            </div>
+          </aside>
+          {%- endif %}
         </div>
       </section>
       {%- if insight.imageSlider.length %}
