@@ -254,6 +254,7 @@ content:
           - { name: body, label: Article, type: rich-text, options: { format: html } }
           - { name: imageSlider, label: Image slider, type: image, options: { multiple: true } }
           - { name: publishedOn, label: Published on, type: date }
+          - { name: updatedOn, label: Updated on, description: "Optional. Set it only when the article is properly revised; search engines see it as the last update. Leave empty to use Published on.", type: date }
           - { name: overlay, label: Overlay, type: string, hidden: true }
 
   - name: people

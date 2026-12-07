@@ -34,7 +34,7 @@ const eleventyExcludeFromCollections = true;
     "mainEntityOfPage": siteUrl + "/insights/" + insight.slug,
     "image": (siteUrl + ((ogImages[insight.coverPhoto] or insight.coverPhoto) | urlencode | replace("%2F", "/"))) if insight.coverPhoto else undefined,
     "datePublished": insight.publishedOn or undefined,
-    "dateModified": ("content/insights/" + insight.slug + ".json") | lastModified,
+    "dateModified": insight.updatedOn or insight.publishedOn or (("content/insights/" + insight.slug + ".json") | lastModified),
     "inLanguage": "en-GB",
     "author": ({ "@id": siteUrl + "/about#" + authors[insight.author].slug } if authors[insight.author] else ({ "@type": "Person", "name": insight.author } if (insight.author and insight.author != "Made Clear") else { "@id": siteUrl + "/#organization" })),
     "publisher": { "@id": siteUrl + "/#organization" }
