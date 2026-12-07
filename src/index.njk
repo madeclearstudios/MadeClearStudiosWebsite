@@ -103,6 +103,9 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
               <a role="listitem" href="/case-study/{{ cs.slug }}" class="lab-tile{{ ' lab-tile--wide' if loop.index in [1, 4, 5] }}" style="--i: {{ loop.index0 }}">
                 {%- set tileImg = cs.heroImage or cs.coverPhoto %}
                 <img src="{{ tileImg }}" alt="" class="lab-tile_img" loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" style="object-position: {{ cs.heroFocus or imageFocus[tileImg] or '50% 50%' }}">
+                {#- Optional looping clip (heroVideo): silent, autoplay, no controls, over the photo, which stays as the
+                    fallback while it loads and for reduced motion (the clip is hidden and paused then) -#}
+                {%- if cs.heroVideo %}<video class="lab-tile_img lab-tile_video" src="{{ cs.heroVideo }}" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1" style="object-position: {{ cs.heroFocus or imageFocus[tileImg] or '50% 50%' }}"></video>{% endif %}
                 <span class="lab-tile_overlay">
                   <span class="lab-tile_client">{{ cs.clientName }}</span>
                   <span class="lab-tile_project">{{ cs.projectTitle }}</span>
@@ -578,6 +581,18 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/j
     p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
     customElements.whenDefined("media-player").then(() => p.play().catch(() => {}));
   });
+  </script>
+  <script>
+    /* Home hero tile clips: show each once it is actually playing (if autoplay is blocked, e.g. in low power mode,
+       the photo stays); for reduced motion, don't play them at all */
+    (function () {
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll(".lab-tile_video").forEach(function (v) {
+        if (still) { v.pause(); v.removeAttribute("autoplay"); v.preload = "none"; return; }
+        v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+        if (!v.paused) v.classList.add("is-playing");
+      });
+    })();
   </script>
 </body>
 </html>
