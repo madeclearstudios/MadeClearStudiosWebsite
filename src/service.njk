@@ -41,6 +41,10 @@ const eleventyExcludeFromCollections = true;
 https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 " rel="stylesheet">
   {%- set svcCat = serviceCategories | findBy("slug", svc.serviceCategory) %}
+  {#- Breadcrumb: Home > the hub the service sits in (Production or Campaigns, the first if both) > the service.
+      Services A-Z stands in when it's in no hub. -#}
+  {%- set svcHub = (svc.slug | hubsFor(hubPages))[0] %}
+  {%- set crumbParent = { name: svcHub.title, url: "/" + svcHub.path } if svcHub else { name: "Services", url: "/services" } %}
   <script type="application/ld+json">{{ {
     "@context": "https://schema.org",
     "@graph": [
@@ -58,8 +62,8 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Services", "item": siteUrl + "/services" },
-          { "@type": "ListItem", "position": 2, "name": svcCat.name if svcCat else "Services", "item": siteUrl + "/services#" + (svcCat.slug if svcCat else "") },
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": siteUrl + "/" },
+          { "@type": "ListItem", "position": 2, "name": crumbParent.name, "item": siteUrl + crumbParent.url },
           { "@type": "ListItem", "position": 3, "name": svc.name, "item": siteUrl + "/services/" + svc.slug }
         ]
       },
@@ -119,7 +123,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
     {%- set svcCat = serviceCategories | findBy("slug", svc.serviceCategory) %}
     {#- The title, intro and outcomes sit in the sticky left column of service/main.njk -#}
     <div class="section service-crumb-wrap"><div class="container">
-      <nav aria-label="Breadcrumb" class="service-breadcrumb"><a href="/services">Services</a><span aria-hidden="true">/</span><a href="/services#{{ svcCat.slug if svcCat }}">{{ svcCat.name if svcCat }}</a></nav>
+      <nav aria-label="Breadcrumb" class="service-breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{{ crumbParent.url }}">{{ crumbParent.name }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ svc.name }}</span></nav>
     </div></div>
     <main class="main">
       {% include "service/main.njk" %}
