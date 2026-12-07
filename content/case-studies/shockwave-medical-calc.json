@@ -9,6 +9,7 @@
   "year": 2026,
   "month": "May",
   "coverPhoto": "/images/uploads/image.webp",
+  "heroFocus": "58% 50%",
   "client": "shockwave-medical",
   "services": [
     "campaign-strategy",
