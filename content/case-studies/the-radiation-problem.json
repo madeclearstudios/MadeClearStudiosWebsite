@@ -1,6 +1,7 @@
 {
   "clientName": "Egg Medical",
   "projectTitle": "The Radiation Problem",
+  "descriptor": "A documentary on scatter radiation risk in the cath lab",
   "slug": "the-radiation-problem",
   "archived": false,
   "draft": false,

@@ -9,13 +9,23 @@ const eleventyExcludeFromCollections = true;
 <html data-wf-page="6a872b44c1a6873ee5b7387f" data-wf-site="69d7a9d5d387ff8d4be61f60" lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{{ [m.title + " | Made Clear", m.title] | fitTitle }}</title>
-  <meta content="{{ m.summary | metaDescription }}" name="description">
+  {#- Search title: the title and the plain descriptor ("descriptor") when they fit, then shorter versions -#}
+  {%- set mDescriptor = (m.descriptor or "") | trim %}
+  {%- set mClientName = m.clientLabel or ((clients | findBy("slug", m.client)) or {}).name %}
+  {%- set mSeoTitle = [
+    (m.title + ": " + (mDescriptor | afterColon) + " | Made Clear") if mDescriptor else "",
+    (m.title + ": " + (mDescriptor | afterColon)) if mDescriptor else "",
+    m.title + " | Made Clear",
+    m.title
+  ] | fitTitle %}
+  {%- set mSeoDesc = mDescriptor | descriptorDescription(mClientName, m.summary, m.summary | metaDescription) %}
+  <title>{{ mSeoTitle }}</title>
+  <meta content="{{ mSeoDesc }}" name="description">
   <meta content="{{ m.title }} | Made Clear" property="og:title">
-  <meta content="{{ m.summary | metaDescription }}" property="og:description">
+  <meta content="{{ mSeoDesc }}" property="og:description">
   <meta content="{{ ogImages[m.coverPhoto] or m.coverPhoto or "/images/uploads/webflow/69de682b2ec267211badcd31_open-graph.png" }}" property="og:image">
   <meta content="{{ m.title }} | Made Clear" name="twitter:title">
-  <meta content="{{ m.summary | metaDescription }}" name="twitter:description">
+  <meta content="{{ mSeoDesc }}" name="twitter:description">
   <meta property="og:type" content="website">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -46,6 +56,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
       {
         "@type": "CreativeWork",
         "name": m.title,
+        "alternativeHeadline": mDescriptor or undefined,
         "description": m.summary,
         "url": siteUrl + "/work/" + m.slug,
         "dateCreated": m.year | string,
