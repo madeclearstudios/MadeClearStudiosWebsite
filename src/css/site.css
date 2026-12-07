@@ -1511,3 +1511,19 @@ p.enquiry-intro, .case-look p.enquiry-intro, .case-look main p.enquiry-intro { f
 .about-page h3.h4 { font-family: "Clearface Std", Georgia, "Times New Roman", serif; font-weight: 700; font-size: var(--type-intro); line-height: 1.45; letter-spacing: 0; }
 /* Body-size text everywhere has the body tracking (0.02em); only small 12px labels keep their wider spacing */
 .legal, .legal p, .legal li, .form_label, .form_input, .form_input::placeholder { letter-spacing: 0.02em; }
+
+/* Author box under an insight (src/insight.njk, authors from src/_data/authors.json): a soft panel with a round photo */
+.author-box { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 3rem; padding: 1.5rem; border: var(--soft-border, 1px solid rgba(0,0,0,.15)); border-radius: var(--soft-radius, 6px); box-shadow: var(--soft-shadow, none); background: var(--light, #fff); }
+.author-box_photo { flex: none; width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
+.author-box p { margin: 0; }
+.author-box_label { font-size: var(--type-small); font-weight: 600; letter-spacing: 0.06em; color: var(--grey-4, #666); }
+.author-box_name { font-size: var(--type-h3); font-weight: 700; margin-top: 0.15rem !important; }
+.author-box_name a { color: inherit; text-decoration: none; }
+.author-box_name a:hover { text-decoration: underline; }
+.author-box_role { font-size: var(--type-small); font-weight: 600; margin-bottom: 0.6rem !important; }
+.author-box_bio { font-size: var(--type-body); }
+@media (max-width: 479px) { .author-box { flex-direction: column; } }
+
+/* Links inside long copy (insights, rich text) look like links: underlined, with the yellow highlighter on hover */
+.text-rich-text a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: background-color 0.2s ease; }
+.text-rich-text a:hover { background-color: #ff0; color: #000; text-decoration-color: transparent; }

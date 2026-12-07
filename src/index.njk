@@ -105,7 +105,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                 <img src="{{ tileImg }}" alt="" class="lab-tile_img" loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" style="object-position: {{ cs.heroFocus or imageFocus[tileImg] or '50% 50%' }}">
                 {#- Optional looping clip (heroVideo): silent, autoplay, no controls, over the photo, which stays as the
                     fallback while it loads and for reduced motion (the clip is hidden and paused then) -#}
-                {%- if cs.heroVideo %}<video class="lab-tile_img lab-tile_video" src="{{ cs.heroVideo }}" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true" tabindex="-1" style="object-position: {{ cs.heroFocus or imageFocus[tileImg] or '50% 50%' }}"></video>{% endif %}
+                {%- if cs.heroVideo %}<video class="lab-tile_img lab-tile_video" data-src="{{ cs.heroVideo }}" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1" style="object-position: {{ cs.heroFocus or imageFocus[tileImg] or '50% 50%' }}"></video>{% endif %}
                 <span class="lab-tile_overlay">
                   <span class="lab-tile_client">{{ cs.clientName }}</span>
                   <span class="lab-tile_project">{{ cs.projectTitle }}</span>
@@ -583,15 +583,22 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/j
   });
   </script>
   <script>
-    /* Home hero tile clips: show each once it is actually playing (if autoplay is blocked, e.g. in low power mode,
-       the photo stays); for reduced motion, don't play them at all */
+    /* Home hero tile clips: desktop only. Phones and reduced motion keep the photos and never download a clip (speed).
+       The clip loads after the page has, and shows once it is actually playing (if autoplay is blocked, the photo stays) */
     (function () {
-      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.querySelectorAll(".lab-tile_video").forEach(function (v) {
-        if (still) { v.pause(); v.removeAttribute("autoplay"); v.preload = "none"; return; }
-        v.addEventListener("playing", function () { v.classList.add("is-playing"); });
-        if (!v.paused) v.classList.add("is-playing");
-      });
+      var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+      if (mq("(prefers-reduced-motion: reduce)") || !mq("(min-width: 768px)")) return;
+      var start = function () {
+        document.querySelectorAll(".lab-tile_video[data-src]").forEach(function (v) {
+          v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+          v.src = v.getAttribute("data-src");
+          v.removeAttribute("data-src");
+          v.muted = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+      };
+      if (document.readyState === "complete") start(); else window.addEventListener("load", start);
     })();
   </script>
 </body>

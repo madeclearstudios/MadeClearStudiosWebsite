@@ -315,6 +315,7 @@ export default function (eleventyConfig) {
         embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
         contentUrl: `https://www.youtube.com/watch?v=${id}`,
         publisher: { "@id": `${siteUrl}/#organization` },
+        creator: { "@id": `${siteUrl}/#organization` },
       };
     })
   );
