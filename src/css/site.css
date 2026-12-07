@@ -658,7 +658,7 @@ html.night-mode .footer-links_more:hover svg, html.night-mode .footer-links_more
 .faq-title { position: relative; align-items: center; padding: 1.15rem 3.25rem 1.15rem 1.5rem !important; }
 /* The open / close icon is the Play reel ▶, pointing down when closed and up when open */
 .faq-title::after {
-  content: "▶"; position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%) rotate(90deg);
+  content: "\25B6\FE0E"; position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%) rotate(90deg);
   font-size: 0.75rem; line-height: 1; color: currentColor; transition: transform 0.25s ease;
 }
 .faq-item.is-open .faq-title::after, .faq-item[aria-expanded="true"] .faq-title::after { transform: translateY(-50%) rotate(-90deg); }

@@ -42,6 +42,14 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addGlobalData("siteUrl", siteUrl);
 
+  // Phones (iOS especially) draw the play arrow ▶ (U+25B6) as a coloured emoji. Adding the text-style variation
+  // selector (U+FE0E) after every one in the HTML keeps it the plain black arrow, as on desktop.
+  eleventyConfig.addTransform("text-arrows", function (content) {
+    const out = this.page.outputPath;
+    if (!out || !out.endsWith(".html")) return content;
+    return content.replace(/\u25B6(?!\uFE0E)/g, "\u25B6\uFE0E");
+  });
+
   // Canonical tag on every page: tells search engines the real address is the clean madeclearstudios.com
   // one (not www, the .netlify.app address, or /page.html). Skipped on the 404 page and noindex pages.
   eleventyConfig.addTransform("canonical", function (content) {
