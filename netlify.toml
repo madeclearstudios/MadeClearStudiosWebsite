@@ -10,3 +10,9 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Persona journeys test page: keep it out of search engines at the server level too (the page also has a noindex meta)
+[[headers]]
+  for = "/home-journeys*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
