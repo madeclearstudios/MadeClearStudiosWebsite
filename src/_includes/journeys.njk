@@ -1,0 +1,170 @@
+{#- Persona journeys (hidden homepage version, /home-journeys; Dec 2026). Two parts, both included from index.njk when
+    homeVersion.journeys is set:
+    - journeyPrompt: the "You are…" dropdown in the hero (set journeyPart = "prompt")
+    - the overlay: one six-slide journey per persona (content/personas, Pages CMS "Persona journeys"):
+      1 intro (their world, what they need, services), 2 and 3 case studies with their first film, 4 a quote,
+      5 About us (the partner banner's numbers, worked out the same way), 6 Book a 30-minute call.
+    Behaviour js/journeys.js, styles css/journeys.css. Films use Vidstack with load="custom" (they load when their
+    slide opens) and the uploaded thumbnail as the poster as it is (posterSrc is async and can't run in these loops). -#}
+{%- if journeyPart == "prompt" %}
+<form class="journey-prompt" data-journey-prompt action="#" aria-label="See how we help people like you">
+  <label for="journey-you" class="journey-prompt_label">You are</label>
+  <span class="journey-prompt_select">
+    <select id="journey-you" name="you" required>
+      <option value="" disabled selected>choose one…</option>
+      {%- for p in personas %}
+      <option value="{{ p.slug }}">{{ 'an' if (p.name | lower)[0] in 'aeiou' else 'a' }} {{ p.name | lower }}</option>
+      {%- endfor %}
+    </select>
+  </span>
+  <button type="submit" class="lab-btn lab-btn--reel journey-prompt_go">Show me<span class="arrow-play" aria-hidden="true">▶</span></button>
+</form>
+{%- else %}
+{%- set kolCount = ((experts | published | length) / 10) | round(0, "floor") * 10 %}
+{%- set clientCount = ((clients | published | length) / 5) | round(0, "floor") * 5 %}
+<dialog class="journey" data-journey aria-label="Your journey">
+  {%- for p in personas %}
+  <div class="journey_persona" data-persona="{{ p.slug }}" hidden>
+    {%- set slideCount = 6 %}
+
+    {#- 1. Intro -#}
+    <section class="journey_slide" data-step="1" aria-label="1 of 6: how we help">
+      <div class="journey_inner">
+        <p class="journey_eyebrow">{{ p.eyebrow or ("For " + (p.name | lower) + "s") }}</p>
+        <h2 class="journey_title">{{ p.heading | hlText | safe }}</h2>
+        {%- if p.intro %}<p class="journey_lead">{{ p.intro }}</p>{% endif %}
+        {%- if p.needs and p.needs.length %}
+        <ul role="list" class="journey_needs">
+          {%- for n in p.needs %}<li>{{ n }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- if p.services and p.services.length %}
+        <p class="journey_small">How we help:</p>
+        <ul role="list" class="journey_tags">
+          {%- for slug in p.services %}{% set svc = services | findBy("slug", slug) %}{% if svc %}
+          <li>{% if svc.hasPage and not svc.hidden %}<a href="/services/{{ svc.slug }}">{{ svc.name }}</a>{% else %}{{ svc.name }}{% endif %}</li>
+          {%- endif %}{% endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </section>
+
+    {#- 2 and 3. Case studies -#}
+    {%- for item in (p.caseStudies or []).slice(0, 2) %}
+    {%- set cs = caseStudies | findBy("slug", item.caseStudy) %}
+    {%- if cs %}
+    {%- set csClient = clients | findBy("slug", cs.client) %}
+    {%- set csVideo = (cs.videos | playableVideos)[0] %}
+    {%- set csStats = (cs.stats or []) | selectattr("number") %}
+    <section class="journey_slide" data-step="{{ loop.index + 1 }}" aria-label="{{ loop.index + 1 }} of 6: {{ cs.projectTitle }}">
+      <div class="journey_inner journey_case">
+        <div class="journey_case-copy">
+          <p class="journey_eyebrow">Case study {{ loop.index }}</p>
+          {%- if csClient and csClient.logo %}<img class="journey_logo" src="{{ csClient.logo }}" alt="{{ cs.clientName or csClient.name }}" loading="lazy" eleventy:ignore>{% endif %}
+          <h2 class="journey_title"><span class="services-highlight">{{ cs.projectTitle or cs.title }}</span></h2>
+          {%- if cs.descriptor %}<p class="journey_lead">{{ cs.descriptor }}</p>{% endif %}
+          {%- if item.why %}<p>{{ item.why }}</p>{% endif %}
+          {%- if csStats.length %}
+          <ul role="list" class="journey_stats">
+            {%- for stat in csStats.slice(0, 3) %}<li><strong>{{ stat.number }}</strong> {{ stat.text }}</li>{% endfor %}
+          </ul>
+          {%- endif %}
+          <a href="/case-study/{{ cs.slug }}" class="journey_link"><span class="service-name-highlight">Read the case study</span> <span class="arrow-play" aria-hidden="true">▶</span></a>
+        </div>
+        <div class="journey_case-media">
+          {%- if csVideo %}
+          <media-player class="video-player journey_player{{ ' is-short' if csVideo.link | isShort }}" title="{{ csVideo.title or cs.projectTitle }}" src="{{ csVideo.link | playerSrc }}" playsinline aspect-ratio="{{ '9/16' if csVideo.link | isShort else '16/9' }}" load="custom">
+            <media-provider><media-poster class="vds-poster"{% if csVideo.thumbnail %} src="{{ csVideo.thumbnail }}"{% endif %} alt="{{ csVideo.title or cs.projectTitle }}"></media-poster></media-provider>
+            <media-video-layout></media-video-layout>
+            <media-play-button class="mc-play" aria-label="Play">Play<span class="arrow-play" aria-hidden="true">▶</span></media-play-button>
+          </media-player>
+          {%- elif cs.coverPhoto %}
+          <img class="journey_photo" src="{{ cs.coverPhoto }}" alt="{{ cs.projectTitle }} for {{ cs.clientName }}" loading="lazy">
+          {%- endif %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+    {%- endfor %}
+
+    {#- 4. Quote: the client's testimonial, or a quote written in -#}
+    {%- set qClient = clients | findBy("slug", p.quoteClient) if p.quoteClient else none %}
+    <section class="journey_slide" data-step="4" aria-label="4 of 6: what clients say">
+      <div class="journey_inner journey_quote-wrap">
+        <p class="journey_eyebrow">In their words</p>
+        <figure class="journey_quote">
+          {%- if qClient and qClient.testimonial and not p.quoteText %}
+          <blockquote>{{ qClient.testimonial }}</blockquote>
+          <figcaption>
+            {%- if qClient.logo %}<img src="{{ qClient.logo }}" alt="{{ qClient.name }}" loading="lazy" eleventy:ignore>{% endif %}
+            <strong>{{ qClient.authorRoleLine1 }}</strong><span>{{ qClient.authorRoleLine2 }}</span>
+          </figcaption>
+          {%- else %}
+          <blockquote>{{ p.quoteText }}</blockquote>
+          {%- if p.quoteAttribution %}<figcaption><span>{{ p.quoteAttribution }}</span></figcaption>{% endif %}
+          {%- endif %}
+        </figure>
+      </div>
+    </section>
+
+    {#- 5. About us -#}
+    <section class="journey_slide journey_slide--dark" data-step="5" aria-label="5 of 6: about Made Clear">
+      <div class="journey_inner journey_about">
+        <div>
+          <p class="journey_eyebrow">About Made Clear</p>
+          <h2 class="journey_title">A studio dedicated to <span class="journey_accent">medtech</span></h2>
+          <p class="journey_lead">We're an award-winning content agency built around medtech and interventional medicine, with strategy, creative, production and distribution under one roof.</p>
+          <div class="journey_award"><img src="/images/awards/rx-club-logo.png" alt="The Rx Club" width="600" height="370" loading="lazy"><span>Award-winning work, recognised by The Rx Club</span></div>
+        </div>
+        <ul role="list" class="journey_numbers">
+          <li><span>{{ kolCount }}+</span>KOLs filmed and worked with</li>
+          <li><span>6</span>Global congresses covered: TCT, EuroPCR, ESC, ACC, SCAI and CIRSE</li>
+          <li><span>{{ clientCount }}+</span>Clients, including Abbott, Philips, Medtronic and Johnson &amp; Johnson</li>
+        </ul>
+      </div>
+    </section>
+
+    {#- 6. Book a call: a booking page if one is set (src/_data/booking.json), else a short form (Netlify form book-a-call) -#}
+    <section class="journey_slide" data-step="6" aria-label="6 of 6: book a call">
+      <div class="journey_inner journey_cta">
+        <p class="journey_eyebrow">Next step</p>
+        <h2 class="journey_title">Book a 30-minute <span class="services-highlight">call</span></h2>
+        <p class="journey_lead">{{ p.ctaText or "Tell us about your project and we'll set up a 30-minute call to talk it through and see how we could help." }}</p>
+        {%- if booking.url %}
+        <a href="{{ booking.url }}" class="button primary journey_book" target="_blank" rel="noopener" data-journey-book>Book a 30-minute call <span class="arrow-play" aria-hidden="true">▶</span></a>
+        {%- else %}
+        <div class="netlify-form journey_form">
+          <form name="book-a-call" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="book-a-call">
+            <input type="hidden" name="Persona" value="{{ p.name }}">
+            <p class="hidden-field"><label>Leave this empty: <input name="bot-field"></label></p>
+            <div class="journey_fields">
+              <div><label for="bc-name-{{ p.slug }}">Name*</label><input id="bc-name-{{ p.slug }}" name="Name" type="text" maxlength="256" required autocomplete="name"></div>
+              <div><label for="bc-email-{{ p.slug }}">Work email*</label><input id="bc-email-{{ p.slug }}" name="Email" type="email" maxlength="256" required autocomplete="email"></div>
+              <div><label for="bc-company-{{ p.slug }}">Company*</label><input id="bc-company-{{ p.slug }}" name="Company" type="text" maxlength="256" required autocomplete="organization"></div>
+              <div class="journey_field-wide"><label for="bc-project-{{ p.slug }}">Your project, in a line or two</label><textarea id="bc-project-{{ p.slug }}" name="Project" maxlength="2000" rows="3"></textarea></div>
+            </div>
+            <input type="submit" class="button primary w-button" value="Book my call" data-wait="Sending...">
+          </form>
+          <div class="w-form-done" style="display:none"><p><strong>Thank you.</strong> We'll be in touch within one working day to find a time.</p></div>
+          <div class="w-form-fail" style="display:none"><p>Sorry, that didn't send. Please try again, or email <a href="mailto:hello@madeclearstudios.com">hello@madeclearstudios.com</a>.</p></div>
+        </div>
+        {%- endif %}
+      </div>
+    </section>
+  </div>
+  {%- endfor %}
+
+  {#- Top bar: who it's for, progress, close. Bottom: back / next -#}
+  <div class="journey_top">
+    <p class="journey_who"><span>You are</span> <strong data-journey-who></strong></p>
+    <ol class="journey_dots" aria-hidden="true">{% for i in range(1, 7) %}<li></li>{% endfor %}</ol>
+    <button type="button" class="journey_close" data-journey-close aria-label="Close">Close</button>
+  </div>
+  <div class="journey_nav">
+    <button type="button" class="button-secondary journey_back" data-journey-back><span class="arrow-play arrow-flip" aria-hidden="true">▶</span> Back</button>
+    <span class="journey_count" aria-live="polite"><span data-journey-step>1</span> of 6</span>
+    <button type="button" class="button primary journey_next" data-journey-next>Next <span class="arrow-play" aria-hidden="true">▶</span></button>
+  </div>
+</dialog>
+{%- endif %}

@@ -1,0 +1,33 @@
+{
+  "name": "Hospital marketer",
+  "slug": "hospital-marketer",
+  "draft": false,
+  "order": 3,
+  "eyebrow": "For hospital marketers",
+  "heading": "Films that show patients what [[care]] feels like",
+  "intro": "Patients choose a hospital on trust. We film the people and places behind your care, with the clinical teams who deliver it, so patients can see it for themselves before they book.",
+  "needs": [
+    "Patient-facing films that feel real, not corporate",
+    "Shoots planned around clinical teams and working wards",
+    "Content cut for your website, social channels and patient communications"
+  ],
+  "services": [
+    "medical-film-and-documentary",
+    "content-and-channel-strategy",
+    "campaign-creative-and-concepts"
+  ],
+  "caseStudies": [
+    {
+      "caseStudy": "why-hca-uk",
+      "why": "A film series for HCA Healthcare UK, shot across ten of its hospitals."
+    },
+    {
+      "caseStudy": "orsif-is-not-here",
+      "why": "A documentary about the healthcare workers behind the care, and the risks they carry."
+    }
+  ],
+  "quoteClient": "hca-healthcare-uk",
+  "quoteText": "",
+  "quoteAttribution": "",
+  "ctaText": "Tell us about your hospital and the patients you want to reach. We'll set up a 30-minute call to talk it through and see how we could help."
+}

@@ -1,0 +1,120 @@
+/* Persona journeys (hidden homepage version /home-journeys, _includes/journeys.njk, js/journeys.js; Dec 2026).
+   The "You are…" prompt sits in the hero under the lead; choosing a persona opens a full-screen overlay of six slides
+   in the site's look: white slides with yellow highlights (one black About slide like the partner banner), Borna
+   headings and body, Clearface leads and quotes, flat buttons with 6px corners, the type scale's sizes. */
+
+/* The prompt */
+.journey-prompt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.75rem; margin: 1.5rem 0 1.25rem; padding: 0.9rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 6px; background: #fff; max-width: 34rem; }
+.journey-prompt_label { font: 700 var(--type-h3, 1.1rem)/1.2 Borna, sans-serif; }
+.journey-prompt_select { position: relative; flex: 1 1 14rem; }
+.journey-prompt_select select { width: 100%; appearance: none; -webkit-appearance: none; padding: 0.65rem 2.4rem 0.65rem 0.8rem; border: 1px solid #000; border-radius: 6px;
+  background: #fff; color: #000; font: 600 var(--type-body, 0.95rem)/1.2 Borna, sans-serif; cursor: pointer; }
+.journey-prompt_select::after { content: "\25B6\FE0E"; position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 0.7rem; pointer-events: none; }
+.journey-prompt_select select:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.journey-prompt_go { gap: 0.45rem; }
+html.night-mode .journey-prompt { background: transparent; border-color: rgba(255, 255, 255, 0.25); }
+html.night-mode .journey-prompt_select select { background: #111; color: #fff; border-color: #fff; }
+
+/* The overlay */
+.journey { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #000;
+  font: 400 var(--type-body, 0.95rem)/1.55 Borna, sans-serif; letter-spacing: 0.02em; overflow: hidden; }
+.journey::backdrop { background: rgba(0, 0, 0, 0.6); }
+.journey[open] { display: flex; flex-direction: column; }
+.journey_persona { position: absolute; inset: 4rem 0 4.75rem; }
+.journey_persona[hidden] { display: none; }
+.journey_slide { position: absolute; inset: 0; overflow-y: auto; display: flex; padding: 1.5rem clamp(1.25rem, 6vw, 6rem); opacity: 0; visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+.journey_slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.4s ease; }
+.journey_slide--dark { background: #000; color: #fff; }
+.journey_inner { width: 100%; max-width: 72rem; margin: auto; }
+@media (prefers-reduced-motion: reduce) { .journey_slide, .journey_slide.is-active { transition: none; } }
+
+.journey_eyebrow { margin: 0 0 1rem; font: 600 var(--type-small, 0.75rem)/1.2 Borna, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #6b6b6b; }
+.journey_slide--dark .journey_eyebrow { color: #ff0; }
+.journey_title { margin: 0 0 1.25rem; font: 700 clamp(1.7rem, 3.2vw, 2.8rem)/1.12 Borna, sans-serif; letter-spacing: -0.005em; max-width: 22ch; }
+.journey .services-highlight { background: #ff0; color: #000; padding: 0 0.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.journey_accent { color: #ff0; }
+.journey_lead { margin: 0 0 1.25rem; font: 700 var(--type-lead, 1.25rem)/1.4 "Clearface Std", Georgia, serif; letter-spacing: 0; max-width: 40ch; }
+.journey p { margin-top: 0; }
+.journey p.journey_small { margin-top: 1.5rem; }
+.journey_small { margin: 1.5rem 0 0.5rem; font: 600 var(--type-small, 0.75rem)/1.2 Borna, sans-serif; letter-spacing: 0.06em; color: #6b6b6b; }
+.journey ul { list-style: none; padding: 0; margin: 0; }
+.journey_needs { display: grid; gap: 0.6rem; max-width: 40rem; }
+.journey_needs li { position: relative; padding-left: 2rem; font-weight: 600; }
+.journey_needs li::before { content: ""; position: absolute; left: 0; top: 0.1em; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1px solid #000;
+  background: #ff0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.journey_tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.journey_tags li { border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 6px; padding: 0.3rem 0.65rem; font-size: var(--type-small, 0.75rem); font-weight: 600; }
+.journey_tags a { color: inherit; text-decoration: none; }
+.journey_tags li:has(a):hover { background: #ff0; border-color: #000; }
+
+/* Case study slides: copy beside the film */
+.journey_case { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.journey_logo { height: 2.25rem; width: auto; max-width: 11rem; object-fit: contain; object-position: left; margin-bottom: 1rem; display: block; }
+.journey_case .journey_title { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+.journey_stats { display: grid; gap: 0.35rem; margin: 0 0 1.25rem; }
+.journey_stats strong { display: inline-block; min-width: 3.5rem; padding: 0.05rem 0.4rem; margin-right: 0.4rem; background: #ff0; border: 1px solid #000; border-radius: 6px; text-align: center; }
+.journey_link { color: #000; text-decoration: none; font-weight: 600; }
+.journey_link:hover .service-name-highlight { background: #ff0; }
+.journey_player, .journey_photo { width: 100%; border: 1px solid #000; border-radius: 6px; overflow: hidden; background: #000; display: block; }
+.journey_photo { aspect-ratio: 16 / 9; object-fit: cover; }
+.journey_player.is-short { max-width: 20rem; margin: 0 auto; }
+.journey media-player .mc-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.4rem; cursor: pointer; background: #ff0; color: #000; border: 1px solid #ff0; border-radius: 6px; font: 600 1rem/1 Borna, sans-serif; }
+
+/* Quote slide */
+.journey_quote-wrap { max-width: 52rem; }
+.journey_quote { margin: 0; border-left: 3px solid #ff0; padding-left: clamp(1rem, 3vw, 2rem); }
+.journey_quote blockquote { margin: 0 0 1.5rem; padding: 0; border: 0; font: italic 700 clamp(1.3rem, 2.4vw, 2rem)/1.35 "Clearface Std", Georgia, serif; letter-spacing: 0; }
+.journey_quote figcaption { text-align: left; align-items: flex-start; display: flex; flex-direction: column; gap: 0.15rem; font-size: var(--type-small, 0.75rem); font-weight: 600; color: #6b6b6b; letter-spacing: 0.04em; }
+.journey_quote figcaption img { height: 1.75rem; width: auto; max-width: 9rem; object-fit: contain; object-position: left; margin-bottom: 0.6rem; }
+.journey_quote figcaption strong { color: #000; font-size: var(--type-h4, 0.95rem); }
+
+/* About slide */
+.journey_about { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.journey_about .journey_lead { color: #ddd; }
+.journey_award { display: flex; align-items: center; gap: 0.9rem; font-size: var(--type-small, 0.75rem); font-weight: 600; }
+.journey_award img { width: 5.5rem; height: auto; background: #fff; border-radius: 6px; padding: 0.35rem; }
+.journey_numbers { display: grid; gap: 0.9rem; }
+.journey_numbers li { border: 1px solid #333; border-left: 3px solid #ff0; border-radius: 6px; padding: 1rem 1.25rem; color: #ccc; }
+.journey_numbers span { display: block; color: #ff0; font: 700 clamp(1.8rem, 3vw, 2.6rem)/1 Borna, sans-serif; margin-bottom: 0.35rem; }
+
+/* Book a call slide */
+.journey_cta { max-width: 46rem; }
+.journey_fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; margin-bottom: 1.25rem; }
+.journey_field-wide { grid-column: 1 / -1; }
+.journey_fields label { display: block; margin-bottom: 0.3rem; font-weight: 600; font-size: var(--type-small, 0.75rem); letter-spacing: 0.04em; }
+.journey_fields input, .journey_fields textarea { width: 100%; padding: 0.7rem 0.8rem; border: 1px solid rgba(0, 0, 0, 0.35); border-radius: 6px; font: 400 var(--type-body, 0.95rem)/1.4 Borna, sans-serif; background: #fff; color: #000; }
+.journey_fields input:focus-visible, .journey_fields textarea:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
+.journey .hidden-field { position: absolute; left: -9999px; }
+.journey_book { display: inline-flex; gap: 0.5rem; align-items: center; }
+
+/* Top bar and navigation */
+.journey_top { position: absolute; left: 0; right: 0; top: 0; height: 4rem; display: flex; align-items: center; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2rem); border-bottom: 1px solid rgba(0, 0, 0, 0.12); background: #fff; z-index: 2; }
+.journey_who { margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.journey_who span { color: #6b6b6b; }
+.journey_dots { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; }
+.journey_dots li { width: 1.75rem; height: 4px; border-radius: 2px; background: rgba(0, 0, 0, 0.15); transition: background-color 0.3s ease; }
+.journey_dots li.is-done { background: #000; }
+.journey_dots li.is-current { background: #ff0; outline: 1px solid #000; }
+.journey_close { border: 1px solid #000; border-radius: 6px; background: #ff0; color: #000; padding: 0.55rem 0.9rem; font: 600 0.85rem/1 Borna, sans-serif; cursor: pointer; }
+.journey_close:hover, .journey_close:focus-visible { background: #fff; }
+.journey_nav { position: absolute; left: 0; right: 0; bottom: 0; height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 clamp(1rem, 3vw, 2rem); border-top: 1px solid rgba(0, 0, 0, 0.12); background: #fff; z-index: 2; }
+.journey_nav .button-secondary, .journey_nav .button.primary { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.journey_back[disabled] { visibility: hidden; }
+.journey_nav .journey_next[hidden] { display: none; }
+.journey_nav .journey_next { background-color: #ff0; color: #000; border-color: #000; }
+.journey_nav .journey_next:hover { background-color: #fff; }
+.journey_count { font-weight: 600; font-size: var(--type-small, 0.75rem); letter-spacing: 0.06em; color: #6b6b6b; }
+.arrow-flip { display: inline-block; transform: scaleX(-1); }
+
+@media (max-width: 860px) {
+  .journey_case, .journey_about { grid-template-columns: 1fr; }
+  .journey_case-media { order: -1; }
+  .journey_fields { grid-template-columns: 1fr; }
+  .journey_dots li { width: 1rem; }
+  .journey_slide { align-items: flex-start; }
+}
+@media (max-width: 479px) { .journey_who span, .journey_count { display: none; } }

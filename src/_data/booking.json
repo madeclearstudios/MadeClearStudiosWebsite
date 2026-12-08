@@ -1,0 +1,4 @@
+{
+  "_note": "The final slide of the persona journeys. Put a booking page address (e.g. a Calendly or Microsoft Bookings link) in url and the slide shows a Book a call button to it; leave it empty and the slide shows a short form instead (Netlify form book-a-call).",
+  "url": ""
+}
