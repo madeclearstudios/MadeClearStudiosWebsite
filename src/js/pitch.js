@@ -29,6 +29,13 @@ document.querySelectorAll("media-player").forEach((p) => p.setAttribute("load", 
     slide.querySelectorAll("media-player").forEach((p) => { try { p.pause(); } catch (e) {} });
   }
 
+  // Start loading the players on slide i and the next one. Before Vidstack has defined <media-player> this does
+  // nothing, so it runs again once it has (see the end of this file)
+  function loadAround(i) {
+    const vis = visible();
+    [vis[i], vis[i + 1]].forEach((s) => s && s.querySelectorAll("media-player").forEach((p) => { try { p.startLoading(); } catch (e) {} }));
+  }
+
   function show(i, push) {
     const vis = visible();
     if (!vis.length) return;
@@ -36,7 +43,7 @@ document.querySelectorAll("media-player").forEach((p) => p.setAttribute("load", 
     const next = vis[i];
     slides.forEach((s) => { if (s !== next && s.classList.contains("is-active")) { s.classList.remove("is-active"); pauseMedia(s); } });
     next.classList.add("is-active");
-    [next, vis[i + 1]].forEach((s) => s && s.querySelectorAll("media-player").forEach((p) => { try { p.startLoading(); } catch (e) {} }));
+    loadAround(i);
     next.scrollTop = 0;
     index = i;
     cur.textContent = i + 1;
@@ -176,4 +183,5 @@ document.querySelectorAll("media-player").forEach((p) => p.setAttribute("load", 
   buildContents();
   show((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
   wake();
+  if (window.customElements) customElements.whenDefined("media-player").then(() => loadAround(index));
 })();

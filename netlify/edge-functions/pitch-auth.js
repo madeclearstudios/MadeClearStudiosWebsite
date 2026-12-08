@@ -57,7 +57,9 @@ function readCookie(req, name) {
   return "";
 }
 
-const PRIVATE = { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store", "Referrer-Policy": "same-origin" };
+// Referrer-Policy sends other sites only our origin (never the deck or proposal address). It must not be
+// "same-origin" or "no-referrer": YouTube refuses to play embeds that arrive with no referrer, so no film played.
+const PRIVATE = { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store", "Referrer-Policy": "strict-origin-when-cross-origin" };
 const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 function page(body, status = 200, extra = {}) {
