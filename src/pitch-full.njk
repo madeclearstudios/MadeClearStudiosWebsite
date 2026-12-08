@@ -1,5 +1,5 @@
 ---
-permalink: pitch/index.html
+permalink: pitch/full/index.html
 noindex: true
 eleventyExcludeFromCollections: true
 ---
@@ -44,17 +44,7 @@ eleventyExcludeFromCollections: true
 
   {#- 6. Selected work: an index of the case studies (clicking one jumps to it) -#}
   {%- set work = caseStudies | published %}
-  <section class="slide slide--dark" data-title="Selected work">
-    <div class="slide_inner">
-      <p class="eyebrow">Selected work</p>
-      <h2 class="title">Case <span class="accent">studies</span></h2>
-      <ol class="work-index">
-        {%- for cs in work %}{% set csClient = clients | findBy("slug", cs.client) %}
-        <li data-cs="{{ cs.slug }}"><a href="#cs-{{ cs.slug }}" data-goto="cs-{{ cs.slug }}"><span class="work-index_client">{{ cs.clientName or (csClient.name if csClient) }}</span> <span class="work-index_title">{{ cs.projectTitle or cs.title }}</span></a></li>
-        {%- endfor %}
-      </ol>
-    </div>
-  </section>
+  {% include "pitch/work-index.njk" %}
 
   {#- 7. Each case study: the story, then its film (or photos) with the quote -#}
   {%- set csSkippable = true %}

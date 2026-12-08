@@ -62,6 +62,10 @@ ul[role="list"], ol { list-style: none; padding: 0; }
 .cover_award { display: flex; align-items: center; gap: 1rem; margin-top: calc(var(--u) * 4); font-size: var(--fs-small); font-weight: 600; }
 .cover_award img { width: calc(var(--u) * 8); min-width: 80px; }
 
+/* Persona cover: the Home hero clips stacked on the right, playing on a loop (no overlay) */
+.cover_clips { display: grid; gap: calc(var(--u) * 1.2); }
+.cover_clips video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border: 1px solid #000; border-radius: 6px; }
+
 /* Partner slide: copy beside the stat cards */
 .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: calc(var(--u) * 5); align-items: center; }
 .split .lead { color: #ddd; }
@@ -70,6 +74,13 @@ ul[role="list"], ol { list-style: none; padding: 0; }
 .stats_value { display: block; color: var(--yellow); font: 700 calc(var(--u) * 4)/1 var(--sans); margin-bottom: 0.6rem; }
 .stats_icon svg { width: 1em; height: 1em; }
 .stats p { color: #ccc; } .stats strong { color: var(--paper); }
+/* Persona decks: a wide bottom row of client logos on a white panel (several logos are JPEGs with white backgrounds) */
+.stats .stats_wide { grid-column: 1 / -1; background: var(--paper); border-color: var(--paper); border-left-color: var(--yellow); }
+.stats .stats_wide strong { color: var(--ink); }
+.stats_label { margin-bottom: calc(var(--u) * 1.4); }
+.stats_logos { display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--u) * 1.2) calc(var(--u) * 2); align-items: center; }
+.stats .stats_logos li { border: 0; padding: 0; display: flex; align-items: center; justify-content: center; height: calc(var(--u) * 2.8); min-height: 22px; }
+.stats_logos img { max-height: 100%; max-width: 100%; width: auto; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; }
 
 /* What we do */
 .hubs { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 5); }
@@ -110,7 +121,9 @@ media-player[data-paused] .vds-video-layout .vds-load-container .vds-play-button
 .case_logo { height: calc(var(--u) * 3.6); min-height: 28px; width: auto; max-width: 60%; object-fit: contain; object-position: left; margin-bottom: calc(var(--u) * 2); }
 .case_descriptor { margin-bottom: 1rem; }
 .case_overview { margin-bottom: 1.25rem; }
-.case_photo img { width: 100%; aspect-ratio: 4 / 3; max-height: calc(100vh - var(--bar) - var(--u) * 10); object-fit: cover; border: 1px solid #000; border-radius: 6px; }
+/* The cover photo at its own shape, never cropped (wide 16:9 covers such as Ice in the Heart and HTN:RDN lost their edges at 4:3) */
+.case_photo { display: flex; justify-content: center; }
+.case_photo img { width: auto; height: auto; max-width: 100%; max-height: calc(100vh - var(--bar) - var(--u) * 10); border: 1px solid #000; border-radius: 6px; }
 .case_stats { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
 .case_stats li { display: flex; align-items: center; gap: 1rem; font: 700 var(--fs-body)/1.3 var(--serif); }
 .case_stat-number { --size: calc(var(--u) * 4.4); flex: none; display: grid; place-items: center; width: var(--size); height: var(--size); min-width: 56px; min-height: 56px; border-radius: 50%;
@@ -246,6 +259,24 @@ body.plist-page { overflow: auto; background: var(--paper); }
 .plist_table .muted { margin: 0; }
 .plist_expired { display: inline-block; background: var(--ink); color: var(--yellow); border-radius: 6px; padding: 0 0.4rem; font-size: var(--fs-small); font-weight: 600; }
 
+/* Pitch start page (/pitch/): who are you presenting to? */
+body.pstart-page { overflow: auto; background: var(--ink); color: var(--paper); }
+.pstart { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.pstart .plist_nav a { color: var(--paper); }
+.pstart_logo { width: 11rem; margin: 3rem 0 2rem; filter: invert(1); }
+.pstart .title { font-size: max(2rem, calc(var(--u) * 4)); }
+.pstart .lead { color: #ddd; margin-bottom: 2.5rem; }
+.pstart_form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.pstart_label { flex-basis: 100%; font-weight: 600; font-size: var(--fs-small); letter-spacing: 0.2em; text-transform: uppercase; color: var(--yellow); }
+.pstart_select { flex: 1; min-width: 16rem; }
+.pstart_select select { width: 100%; padding: 0.85rem 1rem; border: 1px solid #555; border-radius: 6px; background: #111; color: var(--paper); font: 600 1.05rem var(--sans); }
+.pstart_select select:focus { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.pstart_go { height: auto; padding: 0.95rem 1.2rem; font-size: 1rem; gap: 0.5rem; }
+.pstart_links { margin-top: 3rem; border-top: 1px solid #333; }
+.pstart_links li { border-bottom: 1px solid #333; }
+.pstart_links a { display: block; padding: 0.8rem 0; color: var(--paper); font-weight: 700; text-decoration: none; }
+.pstart_links a:hover, .pstart_links a:focus-visible { color: var(--yellow); }
+
 /* Narrow windows (a phone or a split screen): slides stack their columns and scroll */
 @media (max-width: 860px) {
   .slide { align-items: flex-start; padding: 2rem 1.25rem; }
@@ -254,6 +285,7 @@ body.plist-page { overflow: auto; background: var(--paper); }
   .plist_table tr { display: block; border-top: 1px solid var(--line); padding: 0.75rem 0; }
   .plist_table td { display: block; border: 0; padding: 0.15rem 0; }
   .stats { grid-template-columns: 1fr; }
+  .stats_logos { grid-template-columns: repeat(3, 1fr); }
   .logos { grid-template-columns: repeat(3, 1fr); }
   .work-index { columns: 1; }
   .cover { grid-template-columns: 1fr; }

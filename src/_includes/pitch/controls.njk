@@ -9,6 +9,7 @@
   <button type="button" class="deck-btn deck-btn--text" data-contents aria-haspopup="dialog">Contents</button>
   <button type="button" class="deck-btn deck-btn--text" data-fullscreen>Full screen</button>
   {%- if deckTeamOnly %}
+  <a class="deck-btn deck-btn--text" href="/pitch/">Decks</a>
   <a class="deck-btn deck-btn--text" href="/pitch/proposals/">Proposals</a>
   {%- endif %}
   <a class="deck-btn deck-btn--text" href="{{ deckSignOut or '/pitch/logout' }}">Sign out</a>

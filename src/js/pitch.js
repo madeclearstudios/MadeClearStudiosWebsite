@@ -12,7 +12,7 @@ document.querySelectorAll("media-player").forEach((p) => p.setAttribute("load", 
   const $ = (s) => document.querySelector(s);
   const cur = $("[data-current]"), total = $("[data-total]"), titleEl = $("[data-slide-title]"), bar = $("[data-progress]");
   const contents = $(".contents"), list = $("[data-contents-list]");
-  const KEY = "mc-pitch-skip"; // only slides with data-cs (the pitch deck's case studies) can be left out
+  const KEY = document.body.dataset.skipKey || "mc-pitch-skip"; // per deck (persona decks set data-skip-key); only slides with data-cs (the pitch deck's case studies) can be left out
   let skip = new Set();
   try { skip = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
   let index = 0;

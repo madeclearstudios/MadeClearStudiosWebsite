@@ -1,0 +1,50 @@
+---
+permalink: pitch/index.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Pitch start page (/pitch/), behind the team password: "Who are you presenting to?" picks a persona deck
+    (src/pitch-persona.njk, decks in src/_data/pitchDecks.js). The list is the persona journeys' personas plus the
+    pitch-only audiences; one without a deck yet shows as "deck to come". The full deck is at /pitch/full/. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pitch | Made Clear</title>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  <link href="/css/pitch.css" rel="stylesheet" type="text/css">
+</head>
+<body class="pstart-page">
+<main class="pstart">
+  <p class="plist_nav"><a href="/pitch/full/">Full deck</a> <a href="/pitch/proposals/">Proposals</a> <a href="/pitch/logout">Sign out</a></p>
+  <img class="pstart_logo" src="/images/madeclear-logo.webp" alt="Made Clear" width="1000" height="186" eleventy:ignore>
+  <h1 class="title">Who are you <span class="accent">presenting</span> to?</h1>
+  <p class="lead">Pick your audience and we'll open the slides agreed for them. You can leave case studies out from Contents once it's open.</p>
+  <form class="pstart_form" action="/pitch/full/" method="get" data-pstart>
+    <label class="pstart_label" for="pstart-you">You're presenting to</label>
+    <span class="pstart_select">
+      <select id="pstart-you" required>
+        <option value="" disabled selected>choose one…</option>
+        {%- for a in pitchAudiences %}
+        <option value="{{ '/pitch/for/' + a.slug + '/' if a.deck else '' }}"{% if not a.deck %} disabled{% endif %}>{{ 'an' if (a.name | lower)[0] in 'aeiou' else 'a' }} {{ a.name | lower }}{% if not a.deck %} (deck to come){% endif %}</option>
+        {%- endfor %}
+      </select>
+    </span>
+    <button type="submit" class="deck-btn pstart_go">Open the deck <span aria-hidden="true">▶</span></button>
+  </form>
+  <ul role="list" class="pstart_links">
+    {%- for d in pitchDecks %}<li><a href="/pitch/for/{{ d.slug }}/">{{ d.name }}</a></li>{% endfor %}
+    <li><a href="/pitch/full/">Everything: the full deck</a></li>
+  </ul>
+</main>
+<script>
+  document.querySelector("[data-pstart]").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = document.getElementById("pstart-you").value;
+    if (v) location.href = v;
+  });
+</script>
+</body>
+</html>

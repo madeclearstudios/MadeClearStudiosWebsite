@@ -1,0 +1,12 @@
+{#- Selected work: an index of the case studies in `work` (clicking one jumps to it; Contents can leave them out) -#}
+  <section class="slide slide--dark" data-title="Selected work">
+    <div class="slide_inner">
+      <p class="eyebrow">Selected work</p>
+      <h2 class="title">Case <span class="accent">studies</span></h2>
+      <ol class="work-index">
+        {%- for cs in work %}{% set csClient = clients | findBy("slug", cs.client) %}
+        <li data-cs="{{ cs.slug }}"><a href="#cs-{{ cs.slug }}" data-goto="cs-{{ cs.slug }}"><span class="work-index_client">{{ cs.clientName or (csClient.name if csClient) }}</span> <span class="work-index_title">{{ cs.projectTitle or cs.title }}</span></a></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
