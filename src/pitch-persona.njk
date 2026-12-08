@@ -1,0 +1,63 @@
+---
+pagination:
+  data: pitchDecks
+  size: 1
+  alias: deck
+permalink: "pitch/for/{{ deck.slug }}/index.html"
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- A persona pitch deck (/pitch/for/<slug>/), opened from the pitch start page (/pitch/). Same password, look and
+    controls as the full deck (src/pitch-full.njk); six parts with the audience's copy from src/_data/pitchDecks.js:
+    cover, why us, what we do, selected work, the case studies (pick which in Contents; remembered in this browser per
+    deck, as mc-pitch-skip-<slug>) and the close. -#}
+{%- set coverWord = deck.coverWord %}
+{%- set coverVideos = deck.coverVideos %}
+{%- set coverLead = deck.coverLead or "We are a content agency for medtech and healthcare, with deep roots in cardiology. We bring together the art of emotional storytelling and the science of medicine, getting the most important advances into the minds of the people that matter." %}
+{%- set partnerTitle = deck.partnerTitle %}
+{%- set partnerLead = deck.partnerLead %}
+{%- set partnerLogos = true %}
+{%- set closeText = deck.closeText %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pitch: {{ deck.name }} | Made Clear</title>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  <link rel="preload" href="/fonts/ClearfaceStd-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/pitch.css" rel="stylesheet" type="text/css">
+  <script src="/js/pitch.js" defer></script>
+  {% include "vidstack-assets.njk" %}
+</head>
+<body data-skip-key="mc-pitch-skip-{{ deck.slug }}">
+<main class="deck" id="deck">
+
+  {#- 1. Cover -#}
+  {% include "pitch/cover.njk" %}
+
+  {#- 2. Why us -#}
+  {% include "pitch/partner.njk" %}
+
+  {#- 3. What we do -#}
+  {% include "pitch/what-we-do.njk" %}
+
+  {#- 4. Selected work -#}
+  {%- set work = caseStudies | published %}
+  {% include "pitch/work-index.njk" %}
+
+  {#- 5. The case studies -#}
+  {%- set csSkippable = true %}
+  {%- asyncEach cs in work %}
+  {% include "pitch/case-study.njk" %}
+  {%- endeach %}
+
+  {#- 6. Close -#}
+  {% include "pitch/close.njk" %}
+</main>
+
+{%- set deckTeamOnly = true %}{% set deckSkippable = true %}
+{% include "pitch/controls.njk" %}
+</body>
+</html>

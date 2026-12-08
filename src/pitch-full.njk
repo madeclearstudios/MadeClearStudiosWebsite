@@ -1,0 +1,65 @@
+---
+permalink: pitch/full/index.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Sales pitch deck (/pitch), for the team to present to prospects. Password protected by the Netlify edge function
+    netlify/edge-functions/pitch-auth.js (password: the PITCH_PASSWORD environment variable). Built from the same CMS
+    data as the site, so it stays up to date: the hero line, the partner banner's numbers, Production and Campaigns,
+    the showreel, client logos, every published case study in Ordering order (two slides each: the story, then the
+    film or photos with the quote) and client testimonials. Arrow keys or the bar at the bottom move through it;
+    Contents (C) jumps to a slide and picks which case studies to show (remembered in this browser); F goes full
+    screen; printing gives one slide per landscape page. Styles css/pitch.css, behaviour js/pitch.js. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pitch | Made Clear</title>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  <link rel="preload" href="/fonts/ClearfaceStd-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/pitch.css" rel="stylesheet" type="text/css">
+  <script src="/js/pitch.js" defer></script>
+  {#- After pitch.js, which switches every player to load="custom" before Vidstack starts, so a film only loads when its slide comes up -#}
+  {% include "vidstack-assets.njk" %}
+</head>
+<body>
+<main class="deck" id="deck">
+
+  {#- 1. Cover: the home page headline -#}
+  {% include "pitch/cover.njk" %}
+
+  {#- 2. Why us: the partner banner's numbers (every one checkable on the site) -#}
+  {% include "pitch/partner.njk" %}
+
+  {#- 3. What we do: the two hubs -#}
+  {% include "pitch/what-we-do.njk" %}
+
+  {#- 4. Showreel -#}
+  {% include "pitch/showreel.njk" %}
+
+  {#- 5. Clients -#}
+  {% include "pitch/clients.njk" %}
+
+  {#- 6. Selected work: an index of the case studies (clicking one jumps to it) -#}
+  {%- set work = caseStudies | published %}
+  {% include "pitch/work-index.njk" %}
+
+  {#- 7. Each case study: the story, then its film (or photos) with the quote -#}
+  {%- set csSkippable = true %}
+  {%- asyncEach cs in work %}
+  {% include "pitch/case-study.njk" %}
+  {%- endeach %}
+
+  {#- 8. What clients say -#}
+  {% include "pitch/testimonials.njk" %}
+
+  {#- 9. Close -#}
+  {% include "pitch/close.njk" %}
+</main>
+
+{%- set deckTeamOnly = true %}{% set deckSkippable = true %}
+{% include "pitch/controls.njk" %}
+</body>
+</html>

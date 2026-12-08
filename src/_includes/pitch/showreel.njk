@@ -1,0 +1,10 @@
+{#- The showreel -#}
+  <section class="slide slide--media" data-title="Showreel">
+    <div class="slide_inner">
+      <h2 class="title center">Our <span class="services-highlight">showreel</span></h2>
+      <div class="media-frame">
+        {%- set video = { link: showreel.link, thumbnail: showreel.thumbnail, title: showreel.title } %}
+        {% include "video-lightbox.njk" %}
+      </div>
+    </div>
+  </section>

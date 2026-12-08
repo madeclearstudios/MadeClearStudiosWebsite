@@ -1,0 +1,68 @@
+{#- A case study as two slides: the story, then its film (or photos) with the quote. Expects cs; csSkippable adds
+    data-cs, which lets the pitch deck's contents leave it out. Include it from an asyncEach loop (async filters inside) -#}
+  {%- set csClient = clients | findBy("slug", cs.client) %}
+  {%- set csClientName = cs.clientName or (csClient.name if csClient else "") %}
+  {%- set csProject = cs.projectTitle or cs.title %}
+  {%- set csStats = (cs.stats or []) | selectattr("number") %}
+  {%- set csVideos = cs.videos | playableVideos %}
+  {%- set csQuote = cs.pullQuote or cs.testimonial %}
+  <section class="slide slide--case" id="cs-{{ cs.slug }}"{% if csSkippable %} data-cs="{{ cs.slug }}"{% endif %} data-title="{{ csClientName }}: {{ csProject }}">
+    <div class="slide_inner case">
+      <div class="case_copy">
+        {%- if csClient and csClient.logo %}<img class="case_logo" src="{{ csClient.logo }}" alt="{{ csClientName }}" loading="lazy">{% else %}<p class="eyebrow eyebrow--ink">{{ csClientName }}</p>{% endif %}
+        <h2 class="title"><span class="services-highlight">{{ csProject }}</span></h2>
+        {%- if cs.descriptor %}<p class="lead case_descriptor">{{ cs.descriptor }}</p>{% endif %}
+        {%- if cs.overview %}<p class="case_overview">{{ cs.overview | truncate(420) }}</p>{% endif %}
+        {%- if csStats.length %}
+        <ul role="list" class="case_stats">
+          {%- for stat in csStats.slice(0, 3) %}{% set statNo = stat.number | string %}
+          <li><span class="case_stat-number" style="--stat-chars: {{ statNo.length }}">{{ statNo }}</span><span>{{ stat.text }}</span></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        <ul role="list" class="tags">
+          {%- for service in cs.services | toMainServices(services) %}<li>{{ service.name }}</li>{% endfor %}
+        </ul>
+      </div>
+      {%- if cs.coverPhoto %}
+      <div class="case_photo"><img src="{{ cs.coverPhoto }}" alt="{{ csProject }} for {{ csClientName }}" loading="lazy"></div>
+      {%- endif %}
+    </div>
+  </section>
+  {#- ifAsync, not if: the film's poster goes through posterSrc, an async filter, and Nunjucks drops a plain if's output
+      when one runs inside it (the same reason the loop is asyncEach) -#}
+  {%- ifAsync csVideos.length or (cs.imageSlider and cs.imageSlider.length) or csQuote %}
+  <section class="slide slide--media"{% if csSkippable %} data-cs="{{ cs.slug }}"{% endif %} data-title="{{ csProject }}: {{ 'the film' if csVideos.length else 'the work' }}">
+    <div class="slide_inner case-media{{ ' has-quote' if csQuote }}">
+      <div class="case-media_main">
+        {%- ifAsync csVideos.length %}
+        {%- set video = csVideos[0] %}
+        <div class="media-frame">{% include "video-lightbox.njk" %}</div>
+        {%- if csVideos.length > 1 %}
+        {#- More than one film: pick which one plays (js/pitch.js swaps the player's source) -#}
+        <ul role="list" class="film-list" aria-label="Films in this project">
+          {%- for v in csVideos %}
+          <li><button type="button" class="film-btn{{ ' is-current' if loop.first }}" data-film-src="{{ v.link | playerSrc }}" data-film-title="{{ v.title or ('Film ' + loop.index) }}"{% if loop.first %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ v.title or ('Film ' + loop.index) }}</button></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+        {%- elif cs.imageSlider and cs.imageSlider.length %}
+        <div class="gallery">
+          {%- for img in cs.imageSlider.slice(0, 3) %}{% set imgSrc = img.src or img %}
+          <img src="{{ imgSrc }}" alt="{{ csProject }} for {{ csClientName }}, photo {{ loop.index }}" loading="lazy" style="object-position: {{ img.focus or imageFocus[imgSrc] or '50% 50%' }}">
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+      {%- if csQuote %}
+      <figure class="quote{{ ' quote--long' if csQuote | length > 280 }}">
+        <blockquote>{{ csQuote }}</blockquote>
+        <figcaption>
+          {%- if cs.pullQuote %}{{ cs.pullQuoteAttribution }}
+          {%- else %}<strong>{{ cs.authorName }}</strong>{% if cs.authorRoleLine1 %}<br>{{ cs.authorRoleLine1 }}{% endif %}{% if cs.authorRoleLine2 %}<br>{{ cs.authorRoleLine2 }}{% endif %}{% endif %}
+        </figcaption>
+      </figure>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}

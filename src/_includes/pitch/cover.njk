@@ -1,0 +1,28 @@
+{#- Cover: the home page headline (the pitch deck's first slide). A persona deck sets coverWord (the yellow word,
+    default "medtech"), coverLead (default the deck's own line) and coverVideos (case study slugs whose Home hero clips
+    play stacked on the right, on a loop, in place of the photo grid) -#}
+  <section class="slide slide--cover" data-title="Made Clear">
+    <div class="slide_inner cover{{ ' cover--videos' if coverVideos }}">
+      <div>
+      <h1 class="cover_title"><img class="cover_logo" src="/images/madeclear-logo.webp" alt="Made Clear" width="1000" height="186" eleventy:ignore> is an award-winning <span class="services-highlight">{{ coverWord or "medtech" }}</span> content agency.</h1>
+      <p class="lead cover_lead">{{ coverLead or "Strategy, creative, production and distribution under one roof, for the clinicians, buyers and patients you need to reach." }}</p>
+      <div class="cover_award">
+        <img src="/images/awards/rx-club-logo.png" width="600" height="370" alt="The Rx Club">
+        <span>Award-winning work,<br>recognised by The Rx Club</span>
+      </div>
+      </div>
+      {%- if coverVideos %}
+      <div class="cover_clips" aria-hidden="true">
+        {%- for slug in coverVideos %}{% set clipCs = caseStudies | findBy("slug", slug) %}{% if clipCs and clipCs.heroVideo %}
+        <video src="{{ clipCs.heroVideo }}" poster="{{ clipCs.heroImage or clipCs.coverPhoto }}" autoplay muted loop playsinline preload="auto"></video>
+        {%- endif %}{% endfor %}
+      </div>
+      {%- else %}
+      <div class="cover_grid" aria-hidden="true">
+        {%- for cs in (caseStudies | published).slice(0, 4) %}{% if cs.heroImage or cs.coverPhoto %}
+        <img src="{{ cs.heroImage or cs.coverPhoto }}" alt="" loading="eager" style="object-position: {{ cs.heroFocus or '50% 50%' }}">
+        {%- endif %}{% endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </section>

@@ -1,0 +1,35 @@
+{#- The deck's control bar and contents panel, shared by the pitch deck and proposals. deckTeamOnly adds the
+    Proposals link, deckSignOut sets where Sign out goes, deckTeamInfo is HTML at the top of the contents panel -#}
+{#- Controls: previous / next, where we are, contents, full screen -#}
+<nav class="deck-bar" aria-label="Pitch controls">
+  <button type="button" class="deck-btn" data-prev aria-label="Previous slide"><span class="flip">▶</span></button>
+  <span class="deck-count" aria-live="polite"><span data-current>1</span> / <span data-total>1</span></span>
+  <button type="button" class="deck-btn" data-next aria-label="Next slide">▶</button>
+  <span class="deck-title" data-slide-title></span>
+  <button type="button" class="deck-btn deck-btn--text" data-contents aria-haspopup="dialog">Contents</button>
+  <button type="button" class="deck-btn deck-btn--text" data-fullscreen>Full screen</button>
+  {%- if deckTeamOnly %}
+  <a class="deck-btn deck-btn--text" href="/pitch/">Decks</a>
+  <a class="deck-btn deck-btn--text" href="/pitch/proposals/">Proposals</a>
+  {%- endif %}
+  <a class="deck-btn deck-btn--text" href="{{ deckSignOut or '/pitch/logout' }}">Sign out</a>
+</nav>
+<div class="deck-progress" aria-hidden="true"><span data-progress></span></div>
+
+{#- Contents: jump to a slide; on the pitch deck (deckSkippable), untick a case study to leave it out (remembered in this browser) -#}
+<div class="contents" role="dialog" aria-modal="true" aria-labelledby="contents-title" hidden>
+  <div class="contents_panel">
+    <div class="contents_head">
+      <h2 id="contents-title">Contents</h2>
+      <button type="button" class="deck-btn deck-btn--text" data-close>Close</button>
+    </div>
+    {{ deckTeamInfo | safe }}
+    <p class="small muted">Click a slide to go to it.{% if deckSkippable %} Untick a case study to leave it out of this pitch.{% endif %}</p>
+    <ol class="contents_list" data-contents-list></ol>
+    {%- if deckSkippable %}
+    <div class="contents_actions">
+      <button type="button" class="deck-btn deck-btn--text" data-all>Show every case study</button>
+    </div>
+    {%- endif %}
+  </div>
+</div>
