@@ -1,16 +1,16 @@
-{#- One hub (Production or Campaigns): its heading, the first line of its intro, and its sub-pages or service line groups. Expects hub; hubNumber shows a number badge -#}
+{#- One hub (Production or Campaigns): its heading, the first paragraph of its intro and its sub-pages or service line groups, all in full (never truncated). Expects hub; hubNumber shows a number badge -#}
         <div class="hub">
           {%- if hubNumber %}<p class="badge">{{ hubNumber }}</p>{% endif %}
           <h3 class="hub_title">{{ hub.heading | hlText | safe }}</h3>
-          <div class="hub_intro">{{ (hub.intro | striptags | trim).split("\n")[0] | truncate(200) }}</div>
+          <div class="hub_intro">{{ (hub.intro | striptags | trim).split("\n")[0] }}</div>
           <ul role="list" class="hub_list">
             {%- if hub.subPages and hub.subPages.length %}
             {%- for subSlug in hub.subPages %}{% set sub = hubPages | findBy("slug", subSlug) %}{% if sub %}
-            <li><strong>{{ sub.title }}</strong>{% if sub.cardText %}: {{ sub.cardText | striptags | truncate(90) }}{% endif %}</li>
+            <li><strong>{{ sub.title }}</strong>{% if sub.cardText %}: {{ sub.cardText | striptags }}{% endif %}</li>
             {%- endif %}{% endfor %}
             {%- else %}
             {%- for g in hub.groups %}
-            <li><strong>{{ g.title | replace("[[", "") | replace("]]", "") }}</strong>{% if g.intro %}: {{ g.intro | striptags | truncate(90) }}{% endif %}</li>
+            <li><strong>{{ g.title | replace("[[", "") | replace("]]", "") }}</strong>{% if g.intro %}: {{ g.intro | striptags }}{% endif %}</li>
             {%- endfor %}
             {%- endif %}
           </ul>
