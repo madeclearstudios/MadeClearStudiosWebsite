@@ -1,0 +1,14 @@
+{#- What we do: the Production and Campaigns hubs side by side -#}
+{%- set production = hubPages | findBy("slug", "production") %}
+{%- set campaigns = hubPages | findBy("slug", "campaigns") %}
+  <section class="slide" data-title="What we do">
+    <div class="slide_inner">
+      <h2 class="title center">What we <span class="services-highlight">do</span></h2>
+      <div class="hubs">
+        {%- for hub in [production, campaigns] %}{% if hub %}
+        {%- set hubNumber = loop.index %}
+        {% include "pitch/hub-detail.njk" %}
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+  </section>

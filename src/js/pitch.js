@@ -1,4 +1,5 @@
-// Sales pitch deck (/pitch, src/pitch.njk): one slide on screen at a time.
+// Sales pitch deck (/pitch, src/pitch.njk) and client proposals (/pitch/p/<slug>/, src/proposal.njk): one slide on
+// screen at a time.
 // Keys: right / down / space / Page Down = next; left / up / Page Up = previous; Home / End; C = contents; F = full screen;
 // Escape closes the contents. The address keeps the slide (#3), so a reload stays put. Case studies can be left out
 // of a pitch from the contents (remembered in this browser under mc-pitch-skip). Leaving a slide pauses its video.
@@ -11,7 +12,7 @@ document.querySelectorAll("media-player").forEach((p) => p.setAttribute("load", 
   const $ = (s) => document.querySelector(s);
   const cur = $("[data-current]"), total = $("[data-total]"), titleEl = $("[data-slide-title]"), bar = $("[data-progress]");
   const contents = $(".contents"), list = $("[data-contents-list]");
-  const KEY = "mc-pitch-skip";
+  const KEY = "mc-pitch-skip"; // only slides with data-cs (the pitch deck's case studies) can be left out
   let skip = new Set();
   try { skip = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) {}
   let index = 0;
@@ -118,7 +119,8 @@ document.querySelectorAll("media-player").forEach((p) => p.setAttribute("load", 
   $("[data-contents]").addEventListener("click", openContents);
   $("[data-fullscreen]").addEventListener("click", toggleFullscreen);
   contents.querySelector("[data-close]").addEventListener("click", closeContents);
-  contents.querySelector("[data-all]").addEventListener("click", () => { skip.clear(); refresh(); });
+  const showAll = contents.querySelector("[data-all]");
+  if (showAll) showAll.addEventListener("click", () => { skip.clear(); refresh(); });
   contents.addEventListener("click", (e) => { if (e.target === contents) closeContents(); });
   document.querySelectorAll("[data-goto]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();

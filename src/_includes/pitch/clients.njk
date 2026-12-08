@@ -1,0 +1,11 @@
+{#- Every client logo -#}
+  <section class="slide" data-title="Who we work with">
+    <div class="slide_inner">
+      <h2 class="title center">Who we work <span class="services-highlight">with</span></h2>
+      <ul role="list" class="logos">
+        {%- for logo in clientLogos | published %}
+        <li><img src="{{ logo.logotype }}" alt="{{ logo.name }}" loading="lazy"></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>

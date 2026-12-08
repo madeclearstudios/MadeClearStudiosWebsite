@@ -680,3 +680,101 @@ content:
             pattern: { regex: "^[a-z0-9-]+$", message: "Use lowercase letters, numbers and hyphens only." }
           - { name: draft, label: Draft, type: boolean, default: false }
           - { name: archived, label: Archived, type: boolean, default: false }
+
+  - name: pitch
+    label: Pitch
+    type: group
+    items:
+      - name: proposals
+        label: Proposals
+        description: "Client proposals: password-protected slide decks at /pitch/p/<slug>/, never linked from the site or shown to search engines. Each client gets their own password, shown to the team at /pitch/proposals/ (sign in with the team pitch password). WARNING: the website's GitHub repository is currently public, so anything saved here can be read there. Don't enter real prices, fees or confidential client details until the repository is made private."
+        type: collection
+        path: content/proposals
+        format: json
+        filename: "{fields.slug}.json"
+        view:
+          fields: [title, clientName, draft, expires]
+          primary: title
+        fields:
+          - { name: title, label: Title, description: "The proposal's name, e.g. EuroPCR 2027 content programme. Shown on the cover (unless the cover slide has its own heading) and in the browser tab.", type: string, required: true }
+          - name: slug
+            label: Address
+            description: "The last part of the link, /pitch/p/<address>/. Lowercase letters, numbers and hyphens. Make it hard to guess (e.g. add a few random letters): the client's password is worked out from it, so changing it changes the password."
+            type: string
+            required: true
+            pattern: { regex: "^[a-z0-9-]+$", message: "Use lowercase letters, numbers and hyphens only." }
+          - { name: draft, label: Draft, description: "Drafts are kept here but not published.", type: boolean, default: true }
+          - name: client
+            label: Client
+            description: "Pick the client if they're in Clients (their logo goes on the cover). For a new prospect, leave empty and fill in Client name and Client logo."
+            type: reference
+            options: { collection: clients, search: name, value: "{fields.slug}", label: "{fields.name}" }
+          - { name: clientName, label: Client name, description: "Only if the client isn't in Clients, or to name them differently, e.g. Philips Image Guided Therapy.", type: string }
+          - { name: clientLogo, label: Client logo, description: "Only if the client isn't in Clients.", type: image }
+          - { name: preparedOn, label: Prepared on, description: "Shown on the cover.", type: date }
+          - { name: expires, label: Expires, description: "Optional. After this date the client sees an \"expired\" page instead (the team can still open it).", type: date }
+          - name: slides
+            label: Slides
+            description: "In order. Pick a type for each slide, then fill in only the fields that type uses (each field says which). Site slides (About us, What we do, a hub, a service, a case study, testimonials, the showreel, client logos) take their content from the website, so they stay up to date."
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.type}: {fields.heading}" } }
+            fields:
+              - name: type
+                label: Type
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: cover, label: "Cover: the proposal's title, client and date" }
+                    - { value: text, label: "Text: a heading and copy, with an optional photo or film" }
+                    - { value: project, label: "The project: what we're proposing and what's included" }
+                    - { value: timeline, label: "Timeline: the stages, in order" }
+                    - { value: pricing, label: "Pricing: line items and a total" }
+                    - { value: contact, label: "Contact: the closing slide" }
+                    - { value: home, label: "Site: our home page headline" }
+                    - { value: about, label: "Site: about us (the partner banner numbers)" }
+                    - { value: whatWeDo, label: "Site: what we do (Production and Campaigns)" }
+                    - { value: hub, label: "Site: one hub page (pick it in Hub page)" }
+                    - { value: service, label: "Site: one service (pick it in Service)" }
+                    - { value: caseStudy, label: "Site: a case study, two slides (pick it in Case study)" }
+                    - { value: microCaseStudy, label: "Site: a micro case study (pick it in Micro case study)" }
+                    - { value: testimonials, label: "Site: client testimonials (optionally pick which clients)" }
+                    - { value: showreel, label: "Site: the showreel" }
+                    - { value: clientLogos, label: "Site: every client logo" }
+              - { name: heading, label: Heading, description: "Cover, Text, The project, Timeline, Pricing, Contact. Put [[double brackets]] round the word to highlight in yellow. On a Service slide, the small label above the name (default: What we'll do).", type: string }
+              - { name: body, label: Copy, description: "Cover (the line under the title), Text, The project, Timeline (intro), Pricing (intro), Service (a note for this client), Contact (the line under the heading).", type: rich-text, options: { format: html } }
+              - { name: image, label: Photo, description: "Cover, Text, The project (shown when it has no items).", type: image }
+              - { name: video, label: YouTube link, description: "Text: a film beside the copy (YouTube links only).", type: string }
+              - { name: dark, label: Black slide, description: "Text: a black slide instead of white.", type: boolean, default: false }
+              - name: items
+                label: Items
+                description: "The project: what's included (Label, Detail). Timeline: each stage (Label = the stage, Value = when, Detail = what happens). Pricing: each line (Label, Detail, Value = the price)."
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{fields.label}" } }
+                fields:
+                  - { name: label, label: Label, type: string }
+                  - { name: detail, label: Detail, type: text }
+                  - { name: value, label: Value, type: string }
+              - { name: total, label: Total, description: "Pricing: the total, e.g. £00,000 + VAT.", type: string }
+              - { name: note, label: Small print, description: "Pricing: a line under the table, e.g. what's excluded, how long the price holds.", type: text }
+              - name: hub
+                label: Hub page
+                type: reference
+                options: { collection: hub-pages, search: title, value: "{fields.slug}", label: "{fields.title}" }
+              - name: service
+                label: Service
+                type: reference
+                options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}" }
+              - name: caseStudy
+                label: Case study
+                type: reference
+                options: { collection: case-studies, search: projectTitle, value: "{fields.slug}", label: "{fields.projectTitle}" }
+              - name: microCaseStudy
+                label: Micro case study
+                type: reference
+                options: { collection: micro-case-studies, search: title, value: "{fields.slug}", label: "{fields.title}" }
+              - name: clients
+                label: Testimonial clients
+                description: "Testimonials: only these clients' quotes. Leave empty for every approved quote."
+                type: reference
+                options: { collection: clients, search: name, value: "{fields.slug}", label: "{fields.name}", multiple: true }

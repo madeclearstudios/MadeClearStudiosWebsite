@@ -1,0 +1,22 @@
+{#- What clients say, three to a slide. Approved quotes only (testimonialHubsOnly ones are left out); tOnly, a list of
+    client slugs, limits it to those clients -#}
+  {%- set tClients = [] %}
+  {%- for client in clients | published %}{% if client.testimonial and not client.testimonialHubsOnly and (not tOnly or not tOnly.length or client.slug in tOnly) %}{% set tClients = (tClients.push(client), tClients) %}{% endif %}{% endfor %}
+  {%- for row in tClients | batch(3) %}
+  <section class="slide" data-title="What our clients say{{ (' (' + loop.index + ')') if loop.length > 1 }}">
+    <div class="slide_inner">
+      <h2 class="title center">What our clients <span class="services-highlight">say</span></h2>
+      <div class="testimonials">
+        {%- for client in row %}
+        <figure class="quote quote--small">
+          <blockquote>{{ client.testimonial }}</blockquote>
+          <figcaption>
+            {%- if client.logo %}<img src="{{ client.logo }}" alt="{{ client.name }}" loading="lazy">{% endif %}
+            <strong>{{ client.authorRoleLine1 }}</strong><br>{{ client.authorRoleLine2 }}
+          </figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endfor %}

@@ -1,0 +1,12 @@
+{#- Closing contact slide; closeHeading ([[brackets]] mark the yellow word) and closeText override the defaults -#}
+  <section class="slide slide--dark slide--close" data-title="Let's talk">
+    <div class="slide_inner">
+      <h2 class="title close_title">{{ (closeHeading or "Let's make it [[clear]]") | hlText | replace("services-highlight", "accent") | safe }}</h2>
+      <p class="lead">{{ closeText or "Tell us what you need to explain, who needs to understand it and when you need it." }}</p>
+      <ul role="list" class="close_contact">
+        <li>hello@madeclearstudios.com</li>
+        <li>+44 (0) 1865 965389</li>
+        <li>madeclearstudios.com</li>
+      </ul>
+    </div>
+  </section>

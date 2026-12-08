@@ -1,0 +1,51 @@
+---
+permalink: pitch/proposals/index.html
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- The team's list of client proposals (/pitch/proposals/), behind the team password (netlify/edge-functions/pitch-auth.js).
+    Each proposal's client password is filled in by the edge function (data-proposal-pw), so it never sits in the repo
+    or reaches a client. Proposals are edited in Pages CMS: Pitch > Proposals. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Proposals | Made Clear</title>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  <link href="/css/pitch.css" rel="stylesheet" type="text/css">
+</head>
+<body class="plist-page">
+<main class="plist">
+  <p class="plist_nav"><a href="/pitch/">Pitch deck</a> <a href="/pitch/logout">Sign out</a></p>
+  <h1 class="title">Client <span class="services-highlight">proposals</span></h1>
+  <p class="lead">Send a client their link and password. Each password opens only that proposal. Add or edit proposals in Pages CMS, under Pitch &gt; Proposals; drafts aren't listed or published.</p>
+  {%- if proposals.length %}
+  <table class="plist_table">
+    <thead><tr><th scope="col">Proposal</th><th scope="col">Link</th><th scope="col">Password</th><th scope="col">Expires</th></tr></thead>
+    <tbody>
+      {%- for p in proposals %}
+      {%- set pc = clients | findBy("slug", p.client) if p.client %}
+      {%- set exp = (p.expires | string | truncate(10, true, '')) if p.expires else "" %}
+      <tr>
+        <td><a href="/pitch/p/{{ p.slug }}/"><strong>{{ p.title }}</strong></a>{% if p.clientName or pc %}<br><span class="muted">{{ p.clientName or pc.name }}</span>{% endif %}</td>
+        <td><code>/pitch/p/{{ p.slug }}/</code></td>
+        <td><code data-proposal-pw="{{ p.slug }}"></code></td>
+        <td data-expires="{{ exp }}">{{ (exp | readableDate) if exp else "Never" }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- else %}
+  <p>No proposals yet.</p>
+  {%- endif %}
+</main>
+<script>
+  // Mark proposals whose expiry date has passed (clients then see an "expired" page; the team can still open them)
+  document.querySelectorAll("[data-expires]").forEach((td) => {
+    if (td.dataset.expires && new Date(td.dataset.expires + "T23:59:59Z") < new Date()) td.insertAdjacentHTML("beforeend", ' <span class="plist_expired">Expired</span>');
+  });
+</script>
+</body>
+</html>

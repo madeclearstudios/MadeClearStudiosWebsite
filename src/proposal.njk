@@ -1,0 +1,255 @@
+---
+pagination:
+  data: proposals
+  size: 1
+  alias: proposal
+permalink: "pitch/p/{{ proposal.slug }}/index.html"
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- A client proposal (/pitch/p/<slug>/), built from content/proposals/<slug>.json (Pages CMS: Pitch > Proposals).
+    Password protected by netlify/edge-functions/pitch-auth.js: the client's own password opens only this proposal, the
+    team password opens everything; the team sees the client password and link at the top of Contents. A proposal is
+    a list of slides, each picking a type: site content kept up to date from the CMS (about us, what we do, a hub, a
+    service, a case study, a micro case study, testimonials, the showreel, client logos) or our own on-brand slides
+    for this client (cover, text, the project, timeline, pricing, contact). Same look and controls as the pitch deck
+    (css/pitch.css, js/pitch.js, the slide parts in _includes/pitch/).
+    The slide loop is asyncEach and its type switch ifAsync, not for / if: films and case studies go through posterSrc,
+    an async filter, and Nunjucks silently drops the output of a plain for or if that runs one. -#}
+{%- set pClient = clients | findBy("slug", proposal.client) if proposal.client %}
+{%- set pClientName = proposal.clientName or (pClient.name if pClient else "") %}
+{%- set pClientLogo = proposal.clientLogo or (pClient.logo if pClient else "") %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="proposal-slug" content="{{ proposal.slug }}">
+  {%- if proposal.expires %}
+  <meta name="proposal-expires" content="{{ proposal.expires | string | truncate(10, true, '') }}">
+  {%- endif %}
+  <title>{{ proposal.title }} | Made Clear</title>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32">
+  <link rel="preload" href="/fonts/ClearfaceStd-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/pitch.css" rel="stylesheet" type="text/css">
+  <script src="/js/pitch.js" defer></script>
+  {#- After pitch.js, which switches every player to load="custom" before Vidstack starts -#}
+  {% include "vidstack-assets.njk" %}
+</head>
+<body>
+<main class="deck" id="deck">
+  {%- asyncEach slide in proposal.slides or [] %}
+  {%- set sHeading = slide.heading or "" %}
+  {%- set sPlain = sHeading | replace("[[", "") | replace("]]", "") %}
+  {%- set video = { link: slide.video, title: slide.heading or proposal.title } if slide.video else null %}
+  {%- set sMediaVideo = (video and ([video] | playableVideos).length) %}
+  {%- set sItems = (slide.items or []) | selectattr("label") %}
+
+  {%- ifAsync slide.type == "cover" %}
+  {#- Cover: the proposal's title, who it's for and when -#}
+  <section class="slide slide--cover" data-title="{{ sPlain or proposal.title }}">
+    <div class="slide_inner cover">
+      <div>
+        <img class="pcover_logo" src="/images/madeclear-logo.webp" alt="Made Clear" width="1000" height="186" eleventy:ignore>
+        <h1 class="cover_title pcover_title">{{ (sHeading or proposal.title) | hlText | safe }}</h1>
+        {%- if slide.body %}<div class="lead cover_lead rich">{{ slide.body | safe }}</div>{% endif %}
+        <div class="pcover_for">
+          {%- if pClientLogo %}<img src="{{ pClientLogo }}" alt="{{ pClientName }}" eleventy:ignore>{% endif %}
+          <span>{% if pClientName %}Prepared for <strong>{{ pClientName }}</strong>{% endif %}{% if proposal.preparedOn %}<br>{{ proposal.preparedOn | string | truncate(10, true, '') | readableDate }}{% endif %}</span>
+        </div>
+      </div>
+      {%- if slide.image %}
+      <div class="pcover_photo"><img src="{{ slide.image }}" alt="" loading="eager"></div>
+      {%- else %}
+      <div class="cover_grid" aria-hidden="true">
+        {%- for cs in (caseStudies | published).slice(0, 4) %}{% if cs.heroImage or cs.coverPhoto %}
+        <img src="{{ cs.heroImage or cs.coverPhoto }}" alt="" loading="eager" style="object-position: {{ cs.heroFocus or '50% 50%' }}">
+        {%- endif %}{% endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+
+  {%- elif slide.type == "home" %}
+  {% include "pitch/cover.njk" %}
+
+  {%- elif slide.type == "about" %}
+  {% include "pitch/partner.njk" %}
+
+  {%- elif slide.type == "whatWeDo" %}
+  {% include "pitch/what-we-do.njk" %}
+
+  {%- elif slide.type == "hub" %}
+  {%- set hub = hubPages | findBy("slug", slide.hub) %}
+  {%- if hub %}
+  <section class="slide" data-title="{{ hub.title }}">
+    <div class="slide_inner phub">
+      {%- set hubNumber = false %}
+      {% include "pitch/hub-detail.njk" %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- elif slide.type == "service" %}
+  {%- set service = services | findBy("slug", slide.service) %}
+  {%- if service %}
+  {%- set steps = (service.process or []) | selectattr("title") %}
+  <section class="slide" data-title="{{ service.name }}">
+    <div class="slide_inner pservice">
+      <div>
+        <p class="eyebrow eyebrow--ink">{{ sHeading or "What we'll do" }}</p>
+        <h2 class="title">{{ service.name | hlText | safe }}</h2>
+        {%- if service.shortDescription %}<p class="lead">{{ service.shortDescription | truncate(220) }}</p>{% endif %}
+        {%- if slide.body %}<div class="rich pservice_note">{{ slide.body | safe }}</div>{% endif %}
+      </div>
+      <div>
+        {%- if steps.length %}
+        <ol class="psteps">
+          {%- for step in steps.slice(0, 4) %}
+          <li><span class="badge">{{ loop.index }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text | striptags | truncate(160) }}</p></div></li>
+          {%- endfor %}
+        </ol>
+        {%- endif %}
+        {%- set outcomes = [service.outcomesFirstTitle, service.outcomesSecondTitle, service.outcomesThirdTitle] | select %}
+        {%- if outcomes | length %}
+        <p class="small pservice_leave">You leave with:</p>
+        <ul role="list" class="pticks">{% for o in outcomes %}<li>{{ o }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- elif slide.type == "caseStudy" %}
+  {%- set cs = caseStudies | published | findBy("slug", slide.caseStudy) %}
+  {%- set csSkippable = false %}
+  {%- ifAsync cs %}
+  {% include "pitch/case-study.njk" %}
+  {%- endif %}
+
+  {%- elif slide.type == "microCaseStudy" %}
+  {%- set mcs = microCaseStudies | findBy("slug", slide.microCaseStudy) %}
+  {%- ifAsync mcs and not mcs.draft and not mcs.archived %}
+  {%- set mClient = clients | findBy("slug", mcs.client) %}
+  {%- set mVideos = mcs.videos | playableVideos %}
+  <section class="slide slide--case" data-title="{{ mcs.clientLabel or (mClient.name if mClient) }}: {{ mcs.title }}">
+    <div class="slide_inner case">
+      <div class="case_copy">
+        {%- if mClient and mClient.logo %}<img class="case_logo" src="{{ mClient.logo }}" alt="{{ mClient.name }}" loading="lazy">{% elif mcs.clientLabel %}<p class="eyebrow eyebrow--ink">{{ mcs.clientLabel }}</p>{% endif %}
+        <h2 class="title"><span class="services-highlight">{{ mcs.title }}</span></h2>
+        {%- if mcs.descriptor %}<p class="lead case_descriptor">{{ mcs.descriptor }}</p>{% endif %}
+        {%- if mcs.summary %}<p class="case_overview">{{ mcs.summary | striptags | truncate(420) }}</p>{% endif %}
+        <ul role="list" class="tags">
+          {%- for s in mcs.services | toMainServices(services) %}<li>{{ s.name }}</li>{% endfor %}
+        </ul>
+      </div>
+      {%- ifAsync mVideos.length %}
+      {%- set video = mVideos[0] %}
+      <div class="media-frame">{% include "video-lightbox.njk" %}</div>
+      {%- elif mcs.coverPhoto %}
+      <div class="case_photo"><img src="{{ mcs.coverPhoto }}" alt="{{ mcs.title }}" loading="lazy"></div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- elif slide.type == "testimonials" %}
+  {%- set tOnly = slide.clients or [] %}
+  {% include "pitch/testimonials.njk" %}
+
+  {%- elif slide.type == "showreel" %}
+  {% include "pitch/showreel.njk" %}
+
+  {%- elif slide.type == "clientLogos" %}
+  {% include "pitch/clients.njk" %}
+
+  {%- elif slide.type == "project" %}
+  {#- The project we're proposing: what it is, and what's included -#}
+  <section class="slide" data-title="{{ sPlain or 'The project' }}">
+    <div class="slide_inner pproject{{ ' has-list' if sItems.length }}">
+      <div>
+        <p class="eyebrow eyebrow--ink">The project</p>
+        <h2 class="title">{{ (sHeading or "What we'll [[make]]") | hlText | safe }}</h2>
+        {%- if slide.body %}<div class="rich">{{ slide.body | safe }}</div>{% endif %}
+      </div>
+      {%- if sItems.length %}
+      <ul role="list" class="pdeliverables">
+        {%- for item in sItems %}
+        <li><h3>{{ item.label }}</h3>{% if item.detail %}<p>{{ item.detail }}</p>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- elif slide.image %}
+      <div class="case_photo"><img src="{{ slide.image }}" alt="" loading="lazy"></div>
+      {%- endif %}
+    </div>
+  </section>
+
+  {%- elif slide.type == "timeline" %}
+  <section class="slide" data-title="{{ sPlain or 'Timeline' }}">
+    <div class="slide_inner">
+      <h2 class="title center">{{ (sHeading or "How it [[runs]]") | hlText | safe }}</h2>
+      {%- if slide.body %}<div class="rich center ptext_intro">{{ slide.body | safe }}</div>{% endif %}
+      <ol class="ptimeline" style="--steps: {{ sItems.length or 1 }}">
+        {%- for item in sItems %}
+        <li><span class="badge">{{ loop.index }}</span><p class="ptimeline_when">{{ item.label }}</p>{% if item.value %}<p class="small ptimeline_date">{{ item.value }}</p>{% endif %}{% if item.detail %}<p>{{ item.detail }}</p>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  {%- elif slide.type == "pricing" %}
+  <section class="slide" data-title="{{ sPlain or 'Investment' }}">
+    <div class="slide_inner ppricing">
+      <div>
+        <p class="eyebrow eyebrow--ink">Investment</p>
+        <h2 class="title">{{ (sHeading or "Your [[investment]]") | hlText | safe }}</h2>
+        {%- if slide.body %}<div class="rich">{{ slide.body | safe }}</div>{% endif %}
+      </div>
+      <div>
+        <table class="pprice">
+          <tbody>
+            {%- for item in sItems %}
+            <tr><th scope="row">{{ item.label }}{% if item.detail %}<span>{{ item.detail }}</span>{% endif %}</th><td>{{ item.value }}</td></tr>
+            {%- endfor %}
+          </tbody>
+          {%- if slide.total %}
+          <tfoot><tr><th scope="row">Total</th><td><span class="services-highlight">{{ slide.total }}</span></td></tr></tfoot>
+          {%- endif %}
+        </table>
+        {%- if slide.note %}<p class="small muted">{{ slide.note }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  {%- elif slide.type == "contact" %}
+  {%- set closeHeading = slide.heading %}
+  {%- set closeText = slide.body | striptags if slide.body else "" %}
+  {% include "pitch/close.njk" %}
+
+  {%- else %}
+  {#- Text (the default): a heading and copy, with a photo or a film beside it if set -#}
+  {%- set sMedia = sMediaVideo or slide.image %}
+  <section class="slide{{ ' slide--dark' if slide.dark }}" data-title="{{ sPlain or proposal.title }}">
+    <div class="slide_inner ptext{{ ' has-media' if sMedia }}">
+      <div>
+        {%- if sHeading %}<h2 class="title">{{ sHeading | hlText | safe }}</h2>{% endif %}
+        {%- if slide.body %}<div class="rich">{{ slide.body | safe }}</div>{% endif %}
+      </div>
+      {%- ifAsync sMediaVideo %}
+      <div class="media-frame">{% include "video-lightbox.njk" %}</div>
+      {%- elif slide.image %}
+      <div class="case_photo"><img src="{{ slide.image }}" alt="" loading="lazy"></div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endeach %}
+</main>
+
+{%- set deckTeamOnly = false %}{% set deckSkippable = false %}
+{%- set deckSignOut = "/pitch/p/" + proposal.slug + "/logout" %}
+{%- set deckTeamInfo = "<!--team-info-->" %}
+{% include "pitch/controls.njk" %}
+</body>
+</html>

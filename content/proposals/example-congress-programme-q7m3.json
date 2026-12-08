@@ -1,0 +1,60 @@
+{
+  "title": "Example: congress content programme",
+  "slug": "example-congress-programme-q7m3",
+  "draft": false,
+  "client": "",
+  "clientName": "Example Medical",
+  "clientLogo": "",
+  "preparedOn": "2026-12-08",
+  "expires": "",
+  "slides": [
+    {
+      "type": "cover",
+      "heading": "Your congress [[content]] programme",
+      "body": "<p>A sample proposal, to show the team what each slide type looks like. Duplicate it in Pages CMS to start a real one.</p>"
+    },
+    {
+      "type": "text",
+      "heading": "What we [[heard]]",
+      "body": "<p>You need a launch story that interventional cardiologists believe, ready for the congress season.</p><ul><li>One clear narrative across the stand, the sales team and social</li><li>Physician voices, not just product claims</li><li>Content that keeps working after the congress</li></ul>"
+    },
+    { "type": "about" },
+    {
+      "type": "project",
+      "heading": "What we'll [[make]]",
+      "body": "<p>A congress content programme, from planning to post-show cut-downs.</p><p>Every piece is planned around one story and reviewed with your medical affairs team.</p>",
+      "items": [
+        { "label": "Mechanism of action film", "detail": "A 90-second animation for the stand and sales team." },
+        { "label": "KOL interviews", "detail": "Three physicians filmed on site, cut for social and email." },
+        { "label": "Daily congress highlights", "detail": "Same-day edits, ready to post." }
+      ]
+    },
+    { "type": "service", "service": "kol-content", "body": "<p>For you: three KOLs, filmed on the congress floor.</p>" },
+    { "type": "caseStudy", "caseStudy": "the-curious-case-of-coronary-calcium" },
+    { "type": "microCaseStudy", "microCaseStudy": "shockwave-medical-tct-2026" },
+    {
+      "type": "timeline",
+      "heading": "How it [[runs]]",
+      "items": [
+        { "label": "Discovery", "value": "Weeks 1 to 2", "detail": "Workshop, story and script." },
+        { "label": "Production", "value": "Weeks 3 to 8", "detail": "Animation, filming plans, KOL briefing." },
+        { "label": "Congress", "value": "Week 9", "detail": "Filming on site, daily edits." },
+        { "label": "Distribution", "value": "Weeks 10 to 12", "detail": "Cut-downs, social and email." }
+      ]
+    },
+    {
+      "type": "pricing",
+      "heading": "Your [[investment]]",
+      "body": "<p>Sample figures only: never enter real prices while the website's repository is public.</p>",
+      "items": [
+        { "label": "Mechanism of action film", "detail": "Script, storyboard, animation, two rounds of changes", "value": "£0,000" },
+        { "label": "KOL interviews", "detail": "Crew of two, one day on site", "value": "£0,000" },
+        { "label": "Congress highlights", "detail": "Three days", "value": "£0,000" }
+      ],
+      "total": "£00,000 + VAT",
+      "note": "Sample small print: travel at cost; prices hold for 30 days."
+    },
+    { "type": "testimonials", "clients": ["shockwave-medical", "philips", "medtronic"] },
+    { "type": "contact", "heading": "Let's make it [[clear]]", "body": "<p>Questions about this proposal? Reply to the email it came with, or call us.</p>" }
+  ]
+}
