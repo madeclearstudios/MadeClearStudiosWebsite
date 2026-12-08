@@ -98,6 +98,8 @@ media-player .mc-play { position: absolute; top: 50%; left: 50%; transform: tran
   padding: 0.85rem 1.4rem; cursor: pointer; background: #ff0; color: #000; border: 1px solid #ff0; border-radius: 6px; font: 600 1rem/1 var(--sans); }
 media-player .mc-play:hover, media-player .mc-play:focus-visible { background: #fff; border-color: #000; }
 media-player[data-playing] .mc-play, media-player[data-started]:not([data-paused]) .mc-play { opacity: 0; pointer-events: none; }
+/* No loading ring: it sat behind the Play button, slightly off centre */
+media-player .vds-buffering-indicator { display: none !important; }
 media-player[data-paused] .vds-video-layout[data-sm] .vds-controls .vds-play-button,
 media-player[data-paused] .vds-video-layout .vds-load-container .vds-play-button { display: none; }
 
