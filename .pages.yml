@@ -60,6 +60,11 @@ content:
         type: reference
         list: true
         options: { collection: sectors, search: name, value: "{fields.slug}", label: "{fields.name}" }
+      - name: personas
+        label: Persona journeys (order in the "You are…" list)
+        type: reference
+        list: true
+        options: { collection: personas, search: name, value: "{fields.slug}", label: "{fields.name}" }
 
   - name: work
     label: Work
@@ -642,6 +647,55 @@ content:
           - { name: draft, label: Draft, type: boolean, default: false }
           - { name: archived, label: Archived, type: boolean, default: false }
           - { name: publishedOn, label: Published on, type: date, hidden: true }
+
+  - name: personas-group
+    label: Persona journeys
+    type: group
+    items:
+      - name: personas
+        label: Persona journeys
+        description: "Six-slide journeys opened from the \"You are…\" prompt on the hidden homepage version (/home-journeys): an intro, two case studies with their films, a quote, About us and a Book a call slide. Every claim must be checkable on the site."
+        type: collection
+        path: content/personas
+        format: json
+        filename: "{fields.slug}.json"
+        view:
+          fields: [name, draft]
+          primary: name
+        fields:
+          - { name: name, label: Persona, description: "As it reads in the \"You are…\" list, e.g. Medtech marketer.", type: string, required: true }
+          - { name: slug, label: Slug, description: "Lower case with hyphens, e.g. medtech-marketer. Used in the link to the journey (#you=medtech-marketer).", type: string, required: true }
+          - { name: draft, label: Draft (hide from the list), type: boolean, default: false }
+          - { name: eyebrow, label: "Slide 1: label", description: "Small yellow line above the heading, e.g. For medtech marketers.", type: string }
+          - { name: heading, label: "Slide 1: heading", description: "Put [[double brackets]] round the highlighted word.", type: string, required: true }
+          - { name: intro, label: "Slide 1: intro", description: "Two or three sentences about their world and how we help.", type: text }
+          - { name: needs, label: "Slide 1: what they need", description: "Three short lines, shown as a ticked list.", type: string, list: true }
+          - name: services
+            label: "Slide 1: services"
+            description: "Shown as links under the list."
+            type: reference
+            list: true
+            options: { collection: services, search: name, value: "{fields.slug}", label: "{fields.name}" }
+          - name: caseStudies
+            label: "Slides 2 and 3: case studies"
+            description: "Two case studies. Each slide shows its logo, title, plain description, key numbers and first film."
+            type: object
+            list: true
+            fields:
+              - name: caseStudy
+                label: Case study
+                type: reference
+                options: { collection: case-studies, search: projectTitle, value: "{fields.slug}", label: "{fields.clientName} | {fields.projectTitle}" }
+              - { name: why, label: Why it matters to them, description: "One sentence, shown under the title.", type: string }
+          - name: quoteClient
+            label: "Slide 4: client quote"
+            description: "The client's testimonial (from Clients). Leave empty to write a quote below instead."
+            type: reference
+            options: { collection: clients, search: name, value: "{fields.slug}", label: "{fields.name}" }
+          - { name: quoteText, label: "Slide 4: quote (instead of a client's)", description: "Only quotes already on the site, with quote marks.", type: text }
+          - { name: quoteAttribution, label: "Slide 4: who said it", type: string }
+          - { name: ctaText, label: "Slide 6: line above the form", description: "Under the Book a 30-minute call heading.", type: text }
+          - { name: order, label: Order (fallback), type: number, hidden: true }
 
   - name: categories
     label: Filter categories

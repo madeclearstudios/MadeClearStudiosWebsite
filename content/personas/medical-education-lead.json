@@ -1,0 +1,34 @@
+{
+  "name": "Medical education lead",
+  "slug": "medical-education-lead",
+  "draft": false,
+  "order": 4,
+  "eyebrow": "For medical education and medical affairs",
+  "heading": "Education clinicians [[remember]]",
+  "intro": "You need physicians to understand a technique, not just hear about it. We make education with the KOLs your audience already trusts: masterclass series, VR training and live cases from the cath lab.",
+  "needs": [
+    "KOL-led education series",
+    "VR and interactive training for complex procedures",
+    "Live cases and webinars, filmed and broadcast"
+  ],
+  "services": [
+    "kol-content",
+    "vr-experiences",
+    "live-cases",
+    "live-webinars"
+  ],
+  "caseStudies": [
+    {
+      "caseStudy": "the-calcium-masterclass",
+      "why": "A 10-part education series for interventional cardiologists, for Shockwave."
+    },
+    {
+      "caseStudy": "the-curious-case-of-coronary-calcium",
+      "why": "VR medical education that puts cardiologists inside the vessel."
+    }
+  ],
+  "quoteClient": "",
+  "quoteText": "“I knew the data. But watching this, I believed it.”",
+  "quoteAttribution": "A cardiologist after The Curious Case of Coronary Calcium, our VR experience for Shockwave",
+  "ctaText": "Tell us what your clinicians need to learn and how you reach them now. We'll set up a 30-minute call to talk it through and see how we could help."
+}
