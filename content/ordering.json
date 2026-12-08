@@ -111,5 +111,11 @@
     "cardiology",
     "medtech",
     "healthcare"
+  ],
+  "personas": [
+    "medtech-marketer",
+    "medtech-product-manager",
+    "hospital-marketer",
+    "medical-education-lead"
   ]
 }
