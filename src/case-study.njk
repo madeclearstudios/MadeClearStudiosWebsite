@@ -367,11 +367,12 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
         <div class="container">
           <div class="video-gallery">
             <div class="grid _12-col gap-5 row-gap-3 t_flex t_vertical">
-              {%- for video in vids %}
+              {#- asyncEach, not for: the poster goes through posterSrc, an async filter, and Nunjucks drops a plain for loop's output when one runs inside it -#}
+              {%- asyncEach video in vids %}
               <div class="{{ '_12-col' if vids.length == 1 else '_6-col' }}">
                 {% include "video-lightbox.njk" %}
               </div>
-              {%- endfor %}
+              {%- endeach %}
             </div>
           </div>
         </div>

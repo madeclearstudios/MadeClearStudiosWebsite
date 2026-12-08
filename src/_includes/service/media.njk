@@ -30,12 +30,12 @@
           <h2 class="relative">Video</h2>
           <div class="height-2"></div>
           <div class="grid _12-col gap-1-25 t_flex t_vertical">
-            {%- for v in videos %}
+            {#- asyncEach: posterSrc is async (see case-study.njk) -#}
+            {%- asyncEach video in videos %}
             <div class="_6-col">
-              {%- set video = v %}
               {% include "video-lightbox.njk" %}
             </div>
-            {%- endfor %}
+            {%- endeach %}
             {%- if not videos.length %}
             {%- for i in range(0, 2) %}<div class="_6-col"><div class="_16x9 width-100-pct radius-0-25 media-placeholder">Video</div></div>{% endfor %}
             {%- endif %}
