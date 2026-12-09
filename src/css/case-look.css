@@ -621,3 +621,9 @@ html.night-mode media-player .mc-play { color: #000; }
 
 /* Home hero tile clips are desktop only (the script never loads them on phones), so keep the photo there */
 @media (max-width: 767px) { .lab-tile_video { display: none; } }
+
+/* Case study cover clip: the case study's Home hero clip (heroVideo) loops silently over the cover photo in the left
+   column, filling the same 16:9 frame with the same 1px black line and 6px corners; it fades in once playing, and the photo stays for reduced motion */
+.case-look .case-body_clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; box-sizing: border-box; border: 1px solid #000; border-radius: 6px; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+.case-look .case-body_clip.is-playing { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .case-look .case-body_clip { display: none; } }
