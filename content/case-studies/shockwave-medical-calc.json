@@ -45,5 +45,19 @@
   "productionAreas": [
     "live",
     "immersive-interactive"
+  ],
+  "pullQuotes": [
+    {
+      "quote": "What a journey! Congratulations to everyone involved, and especially to Mike on this fantastic achievement! Proud to have been part of it.",
+      "attribution": "Erik Rafflenbeul - Featured Physician"
+    },
+    {
+      "quote": "Incredible! So proud to have been part of this project.",
+      "attribution": "Alfonso Jurado - Featured Physician"
+    },
+    {
+      "quote": "Congratulations Made Clear⁩ on the way you have brought this project to life! I had the chance to experience it at a meeting in Italy, and it is truly incredible and a powerful way to deliver the message!",
+      "attribution": "Paolo Canova - Featured Physician"
+    }
   ]
 }
