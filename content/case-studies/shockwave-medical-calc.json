@@ -42,10 +42,10 @@
       "link": "https://youtu.be/dPBkCOSmy1s"
     }
   ],
-  "areaMedtechVideo": false,
+  "areaMedtechVideo": true,
   "areaHospitalVideo": false,
   "areaLive": false,
-  "areaImmersive": false,
+  "areaImmersive": true,
   "pullQuotes": [
     {
       "quote": "What a journey! Congratulations to everyone involved, and especially to Mike on this fantastic achievement! Proud to have been part of it.",
@@ -79,5 +79,8 @@
     }
   ],
   "title2": "The primary challenges were",
-  "statsIntro": "CALC Agency launched at EuroPCR 2026 in Paris. A short anonymous survey of the physicians and healthcare professionals who tried it found:"
+  "statsIntro": "CALC Agency launched at EuroPCR 2026 in Paris. A short anonymous survey of the physicians and healthcare professionals who tried it found:",
+  "title3": "The creative idea",
+  "title1": "What the client wanted",
+  "title4": "what came next"
 }
