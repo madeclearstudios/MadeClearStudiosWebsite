@@ -314,21 +314,21 @@ html.night-mode .case-look.hub-page .hub-pullquote figcaption { color: var(--lig
 .case-look.hub-page .hub-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1199px) { .case-look.hub-page .hub-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .case-look.hub-page .hub-steps { grid-template-columns: 1fr; } }
-/* Case study key numbers (the optional `stats` field): a list under the overview in the left column. Each number
-   sits in a yellow circle with a black stroke, bold Borna, sized down by its character count so it never breaks the
-   circle; the explainer beside it is Clearface at body size. */
-.case-look .case-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
-.case-look .case-stat { display: flex; align-items: center; gap: 1rem; }
-.case-look .case-stat_number {
-  --stat-size: 4.5rem;
-  flex: 0 0 var(--stat-size); width: var(--stat-size); height: var(--stat-size); border-radius: 50%;
-  background: var(--st-yellow); border: 2px solid var(--st-ink); color: #000;
-  display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 0.4rem;
-  font-family: var(--st-head); font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
-  font-size: min(1.75rem, calc(var(--stat-size) * 1.2 / max(var(--stat-chars), 2)));
+/* Case study key numbers (the optional `stats` field): a list under the overview in the left column, with an
+   optional line of copy above (statsIntro). Each number is a large panel in the primary button style (brand yellow,
+   1px black line, 6px corners): the number big in bold Borna on the left, the explainer in Clearface on the right.
+   The panels share one grid (subgrid), so the explainers all start on the same line. */
+.case-look .case-stats_intro { margin: 0; font-family: var(--st-serif); font-weight: 700; font-size: var(--type-intro, 1.1rem); line-height: 1.4; letter-spacing: 0; }
+.case-look .case-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; }
+.case-look .case-stat {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; column-gap: 1.25rem;
+  background: var(--st-yellow); color: #000; border: 1px solid #000; border-radius: 6px; padding: 1rem 1.25rem;
 }
-.case-look .case-stat_text { font-family: var(--st-serif); font-weight: 700; font-size: 0.95rem; line-height: 1.4; letter-spacing: 0; }
-html.night-mode .case-look .case-stat_number { border-color: var(--light); }
+.case-look .case-stat_number {
+  font-family: var(--st-head); font-weight: 700; font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
+}
+.case-look .case-stat_text { font-family: var(--st-serif); font-weight: 700; font-size: 0.95rem; line-height: 1.35; letter-spacing: 0; }
+@media (max-width: 767px) { .case-look .case-stat_number { font-size: 2.1rem; } }
 /* Case study pull quote (pullQuote): an inline quote in the story, large Clearface Bold Italic with a yellow rule,
    the same style as the hub pages' pull quote */
 .case-look .case-pullquote { margin: 1.75rem 0 0; }
