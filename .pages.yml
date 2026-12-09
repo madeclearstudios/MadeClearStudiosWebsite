@@ -108,9 +108,10 @@ content:
             label: Pull quotes go after
             type: select
             options: { values: [ { value: "1", label: Section 1 }, { value: "2", label: Section 2 }, { value: "3", label: Section 3 }, { value: "4", label: Section 4 (default) } ] }
+          - { name: statsIntro, label: Key numbers intro, description: "Optional: a line of copy shown above the key numbers.", type: text }
           - name: stats
             label: Key numbers
-            description: "Optional, up to three: a number (e.g. 18, 60, 1.2m, 9.1/10) and a short explainer, shown under the overview. Keep numbers short so they fit the circle."
+            description: "Optional, up to three: a number (e.g. 18, 60, 1.2m, 9.1/10) and a short explainer, shown under the overview as large yellow panels. Keep numbers short."
             type: object
             list: { max: 3 }
             fields:
