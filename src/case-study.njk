@@ -290,26 +290,27 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
               {%- endif %}
               {#- The story's four sections. Optional pull quotes (pullQuotes) sit after the section named in
                   pullQuoteAfter (default 4, The outcome), large in Clearface with a yellow rule; two or more become a slider -#}
+              {%- set pqAfter = ((cs.pullQuoteAfter or "4") | string) | replace("Section ", "") | trim %}
               <div class="flex vertical gap-5 t_gap-4 m_gap-3">
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title1 }}">{{ cs.title1 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body1 }}">{{ cs.body1 | tidyHtml | safe }}</div>
-                  {%- if cs.pullQuotes.length and (cs.pullQuoteAfter or "4") == "1" %}{% include "case-pullquotes.njk" %}{% endif %}
+                  {%- if cs.pullQuotes.length and pqAfter == "1" %}{% include "case-pullquotes.njk" %}{% endif %}
                 </div>
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title2 }}">{{ cs.title2 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body2 }}">{{ cs.body2 | tidyHtml | safe }}</div>
-                  {%- if cs.pullQuotes.length and (cs.pullQuoteAfter or "4") == "2" %}{% include "case-pullquotes.njk" %}{% endif %}
+                  {%- if cs.pullQuotes.length and pqAfter == "2" %}{% include "case-pullquotes.njk" %}{% endif %}
                 </div>
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title3 }}">{{ cs.title3 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body3 }}">{{ cs.body3 | tidyHtml | safe }}</div>
-                  {%- if cs.pullQuotes.length and (cs.pullQuoteAfter or "4") == "3" %}{% include "case-pullquotes.njk" %}{% endif %}
+                  {%- if cs.pullQuotes.length and pqAfter == "3" %}{% include "case-pullquotes.njk" %}{% endif %}
                 </div>
                 <div class="flex vertical gap-1">
                   <h2 class="relative{{ ' w-dyn-bind-empty' if not cs.title4 }}">{{ cs.title4 }}</h2>
                   <div class="text-rich-text w-richtext{{ ' w-dyn-bind-empty' if not cs.body4 }}">{{ cs.body4 | tidyHtml | safe }}</div>
-                  {%- if cs.pullQuotes.length and (cs.pullQuoteAfter or "4") == "4" %}{% include "case-pullquotes.njk" %}{% endif %}
+                  {%- if cs.pullQuotes.length and pqAfter == "4" %}{% include "case-pullquotes.njk" %}{% endif %}
                 </div>
               </div>
             </div>
