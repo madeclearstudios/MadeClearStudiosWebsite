@@ -76,7 +76,7 @@ The content that used to live in the Webflow CMS is in `content/`, one folder pe
 | Services, service categories | `content/services/`, `content/service-categories/` | Services page, nav dropdown, service pages, case study "Services" list; each category's `teaser` ("Home page panel text") fills its panel under Our services on Home (square bordered boxes, text centred top to bottom, that turn yellow on hover, like How it works on service pages; four in a row on desktop, two on tablets, stacked on phones; no button, the whole box links to `/services#<slug>`). The section has no top padding and the showreel gap is one section gap plus 2rem (`.home-showreel-gap`), so the block sits centred between the logo rows and the showreel |
 | FAQs | `content/faqs/` | About |
 | Sectors | `content/sectors/` | Sectors (hidden from search) |
-| Case study / insight categories | `content/case-study-categories/`, `content/insight-categories/` | Filters (currently hidden) |
+| Case study / insight categories | `content/case-study-categories/`, `content/insight-categories/` | Filters (currently hidden). A case study's Case study category field is hidden in Pages CMS and the Brain (`hidden: true`, Dec 2026): the collection is empty and nothing on the site uses it; values already in files are kept |
 
 - `src/_data/<name>.js` reads each folder (via `lib/content.js`), so templates still see `caseStudies`, `experts` and so on as lists, sorted by `order`.
 - References to other items use the other item's `slug`, e.g. a case study's `"client": "ivascular"`. Pages CMS shows these as dropdowns.

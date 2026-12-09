@@ -132,6 +132,7 @@ content:
           - name: caseStudyCategory
             label: Case study category
             type: reference
+            hidden: true
             options: { collection: case-study-categories, search: name, value: "{fields.slug}", label: "{fields.name}" }
           - { name: featuredOnKolPage, label: Featured on the KOL page, type: boolean, default: false }
           - { name: publishedOn, label: Published on, description: "The KOL page shows each client's most recent case study.", type: date }
