@@ -80,6 +80,13 @@
         </div>
       </section>
 
+      {#- Videos, above the FAQ; the heading is the Videos title field (default "Video") -#}
+      {%- set gallery = svc.gallery or [] %}
+      {%- set skipGallery = true %}
+      {%- set videos = svc.videos | playableVideos %}
+      {%- set videosTitle = svc.videosTitle %}
+      {%- include "service/media.njk" %}
+
       {#- FAQs: the questions people (and answer engines) ask; also published as FAQPage structured data -#}
       {%- if svc.faqs and svc.faqs.length %}
       <div class="section padding-3 bg-brand height-transition">
@@ -121,10 +128,6 @@
       </section>
       {%- endif %}
 
-      {%- set gallery = svc.gallery or [] %}
-      {%- set skipGallery = true %}
-      {%- set videos = svc.videos | playableVideos %}
-      {%- include "service/media.njk" %}
 
       {#- Related services, in the FAQ layout -#}
       {%- set relatedList = related %}
