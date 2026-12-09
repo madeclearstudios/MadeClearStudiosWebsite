@@ -318,6 +318,11 @@ html.night-mode .case-look.hub-page .hub-pullquote figcaption { color: var(--lig
    optional line of copy above (statsIntro). Each number is a large panel in the primary button style (brand yellow,
    1px black line, 6px corners): the number big in bold Borna on the left, the explainer in Borna on the right (the intro is Borna body text).
    The panels share one grid (subgrid), so the explainers all start on the same line. */
+/* Key numbers box (Dec 2026): the intro and the number panels together in one soft panel, like the case study cards */
+.case-look .case-stats-box {
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem;
+  border: var(--soft-border); border-radius: var(--soft-radius); box-shadow: var(--soft-shadow); background: var(--st-paper);
+}
 .case-look .case-stats_intro { margin: 0; font-family: var(--st-head); font-weight: 400; font-size: var(--type-body, 0.95rem); line-height: 1.5; letter-spacing: 0.02em; }
 .case-look .case-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; }
 .case-look .case-stat {
