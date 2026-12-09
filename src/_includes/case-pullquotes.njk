@@ -1,0 +1,27 @@
+{#- A case study's pull quotes (cs.pullQuotes): one sits as it is; two or more sit on a slider (js/pullquote-slider.js),
+    all stacked in one grid cell so the box keeps the tallest quote's height, with previous / next buttons and dots -#}
+{%- set pqs = cs.pullQuotes %}
+{%- if pqs.length > 1 %}
+<div class="pq-slider" data-pq-slider role="region" aria-roledescription="carousel" aria-label="Quotes">
+  <div class="pq-slider_track">
+    {%- for q in pqs %}
+    <figure class="case-pullquote pq-slide{{ ' is-active' if loop.first }}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ pqs.length }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+      <blockquote>{{ q.quote }}</blockquote>
+      {%- if q.attribution %}<figcaption class="text-size-xsmall font-600">{{ q.attribution }}</figcaption>{% endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+  <div class="pq-slider_controls">
+    <button type="button" class="pq-slider_arrow pq-slider_prev" data-pq-prev aria-label="Previous quote"><span class="arrow-play" aria-hidden="true">▶</span></button>
+    <div class="pq-slider_dots">
+      {%- for q in pqs %}<button type="button" class="pq-slider_dot{{ ' is-active' if loop.first }}" data-pq-dot="{{ loop.index0 }}" aria-label="Quote {{ loop.index }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+    </div>
+    <button type="button" class="pq-slider_arrow pq-slider_next" data-pq-next aria-label="Next quote"><span class="arrow-play" aria-hidden="true">▶</span></button>
+  </div>
+</div>
+{%- else %}
+<figure class="case-pullquote">
+  <blockquote>{{ pqs[0].quote }}</blockquote>
+  {%- if pqs[0].attribution %}<figcaption class="text-size-xsmall font-600">{{ pqs[0].attribution }}</figcaption>{% endif %}
+</figure>
+{%- endif %}

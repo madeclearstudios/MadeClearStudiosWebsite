@@ -96,10 +96,16 @@ content:
           - { name: archived, label: Archived, type: boolean, default: false }
           - { name: order, label: Order, description: "Set the order in Ordering instead.", type: number, hidden: true }
           - { name: overview, label: Overview, description: "The intro under the title, also used on cards and in search results.", type: text }
-          - { name: pullQuote, label: Pull quote, description: "Optional: a short quote set large in the story, e.g. a client line. Include the quote marks.", type: text }
-          - { name: pullQuoteAttribution, label: Pull quote attribution, description: "e.g. Sam Hart, Sales, RadCare Medical Services", type: string }
+          - name: pullQuotes
+            label: Pull quotes
+            description: "Optional: short quotes set large in the story, e.g. client lines. Include the quote marks. Add two or more and they sit on a slider."
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{fields.attribution}" } }
+            fields:
+              - { name: quote, label: Quote, type: text, required: true }
+              - { name: attribution, label: Attribution, description: "e.g. Sam Hart, Sales, RadCare Medical Services", type: string }
           - name: pullQuoteAfter
-            label: Pull quote goes after
+            label: Pull quotes go after
             type: select
             options: { values: [ { value: "1", label: Section 1 }, { value: "2", label: Section 2 }, { value: "3", label: Section 3 }, { value: "4", label: Section 4 (default) } ] }
           - name: stats

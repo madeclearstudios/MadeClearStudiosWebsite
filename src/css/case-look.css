@@ -338,6 +338,24 @@ html.night-mode .case-look .case-stat_number { border-color: var(--light); }
 }
 .case-look .case-pullquote figcaption { margin-top: 1rem; padding-left: calc(1.5rem + 6px); text-align: left; }
 @media (max-width: 767px) { .case-look .case-pullquote blockquote { font-size: 1.4rem; } }
+/* Two or more pull quotes sit on a slider: every quote in one grid cell (the box keeps the tallest one's height, so
+   nothing below jumps), fading between, with flat previous / next buttons (the ▶, the left one mirrored) and dots */
+.case-look .pq-slider { margin-top: 1.75rem; }
+.case-look .pq-slider_track { display: grid; }
+.case-look .pq-slide { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s linear .4s; }
+.case-look .pq-slide.is-active { opacity: 1; visibility: visible; transition: opacity .4s ease; }
+.case-look .pq-slider_controls { display: flex; align-items: center; gap: .75rem; margin-top: 1.25rem; padding-left: calc(1.5rem + 6px); }
+.case-look .pq-slider_arrow {
+  width: 2.5rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--st-yellow); color: #000; border: 1px solid #000; border-radius: 6px; cursor: pointer; font-size: .8rem;
+}
+.case-look .pq-slider_arrow:hover { background: #fff; }
+.case-look .pq-slider_prev .arrow-play { display: inline-block; transform: scaleX(-1); }
+.case-look .pq-slider_dots { display: flex; gap: .4rem; }
+.case-look .pq-slider_dot { width: .6rem; height: .6rem; padding: 0; border-radius: 50%; border: 1px solid currentColor; background: transparent; cursor: pointer; }
+.case-look .pq-slider_dot.is-active { background: var(--st-yellow); border-color: #000; }
+html.night-mode .case-look .pq-slider_dot.is-active { border-color: var(--st-yellow); }
+@media (prefers-reduced-motion: reduce) { .case-look .pq-slide, .case-look .pq-slide.is-active { transition: none; } }
 /* Services page header: the h1 in the hub heading style, the two lines spaced, the link underlined */
 .case-look.services-page .services-hero_lead p + p { margin-top: 0.75rem; }
 .case-look.services-page .services-hero_lead a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
