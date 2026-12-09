@@ -220,6 +220,9 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                     is a large yellow button-style panel (1px black line, 6px corners): the number big on the left, its
                     explainer on the right; the number column lines up across the panels (subgrid) -#}
                 {%- set csStats = (cs.stats or []) | selectattr("number") %}
+                {#- Intro and numbers sit together in one soft panel, like the case study cards -#}
+                {%- if cs.statsIntro or csStats.length %}
+                <div class="case-stats-box">
                 {%- if cs.statsIntro %}
                 <p class="case-stats_intro">{{ cs.statsIntro }}</p>
                 {%- endif %}
@@ -233,27 +236,14 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   {%- endfor %}
                 </ul>
                 {%- endif %}
+                </div>
+                {%- endif %}
                 {%- if cs.coverPhoto %}
                 <div class="relative radius-0-25 overflow-hidden"><img src="{{ cs.coverPhoto }}" loading="eager" alt="{{ csProject }}: {{ csType }} for {{ csClientName }}" class="width-100-pct _16x9 radius-0-25 case-body_cover">
                   {#- The Home hero clip (heroVideo), when there is one, loops silently over the cover photo, as on Home.
                       The photo stays underneath while it loads, if autoplay is blocked and for reduced motion -#}
                   {%- if cs.heroVideo %}<video class="case-body_clip" data-src="{{ cs.heroVideo }}" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video>{% endif %}
                   <div class="overlay-wrapper"></div>
-                </div>
-                {%- endif %}
-                {#- Hub tags (Production / Campaigns, ticked in Pages CMS), stacked on yellow, above the services. They link to
-                    the hub once it is published (always on previews and locally) -#}
-                {%- set csHubs = [] %}
-                {%- if cs.inProduction %}{% set csHubs = (csHubs.push({ slug: "production", name: "Production" }), csHubs) %}{% endif %}
-                {%- if cs.inCampaigns %}{% set csHubs = (csHubs.push({ slug: "campaigns", name: "Campaigns" }), csHubs) %}{% endif %}
-                {%- if csHubs.length %}
-                <div role="list" class="flex vertical gap-0-5 align-start case-hub-tags">
-                  {%- for tag in csHubs %}{% set tagHub = hubPages | findBy("slug", tag.slug) %}
-                  <p role="listitem" class="text-size-xsmall font-600 case-hub-tag">
-                    {%- if tagHub and not tagHub.draft and (not tagHub.hidden or buildContext != "production") %}<a href="/{{ tagHub.path }}" class="case-service-link"><span class="services-highlight">{{ tag.name }}</span></a>
-                    {%- else %}<span class="case-service-link"><span class="services-highlight">{{ tag.name }}</span></span>{% endif %}
-                  </p>
-                  {%- endfor %}
                 </div>
                 {%- endif %}
                 <div class="flex vertical gap-1 align-start">
