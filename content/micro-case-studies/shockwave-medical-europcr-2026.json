@@ -26,7 +26,8 @@
     "Congress sizzle reel"
   ],
   "coverPhoto": "/images/uploads/EuroPCR 2026 Made Clear Studios.webp",
-  "productionAreas": [
-    "live"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": true,
+  "areaImmersive": false
 }

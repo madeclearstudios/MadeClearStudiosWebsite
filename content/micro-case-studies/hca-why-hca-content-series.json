@@ -26,7 +26,8 @@
   "coverPhoto": "",
   "gallery": [],
   "videos": [],
-  "productionAreas": [
-    "hospital-video"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": true,
+  "areaLive": false,
+  "areaImmersive": false
 }

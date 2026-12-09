@@ -33,7 +33,8 @@
   "title4": "",
   "body4": "",
   "videos": [],
-  "productionAreas": [
-    "medtech-video"
-  ]
+  "areaMedtechVideo": true,
+  "areaHospitalVideo": false,
+  "areaLive": false,
+  "areaImmersive": false
 }

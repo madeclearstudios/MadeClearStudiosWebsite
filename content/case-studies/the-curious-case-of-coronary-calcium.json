@@ -56,7 +56,8 @@
       "thumbnail": ""
     }
   ],
-  "productionAreas": [
-    "immersive-interactive"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": false,
+  "areaImmersive": true
 }

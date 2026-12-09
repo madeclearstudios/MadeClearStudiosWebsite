@@ -20,9 +20,8 @@
   "coverPhoto": "",
   "gallery": [],
   "videos": [],
-  "productionAreas": [
-    "medtech-video",
-    "live",
-    "immersive-interactive"
-  ]
+  "areaMedtechVideo": true,
+  "areaHospitalVideo": false,
+  "areaLive": true,
+  "areaImmersive": true
 }

@@ -32,7 +32,8 @@
     "/images/uploads/CIRSE 2026 VR Deployment-1.webp",
     "/images/uploads/Shockwave KOLs Cirse.webp"
   ],
-  "productionAreas": [
-    "live"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": true,
+  "areaImmersive": false
 }
