@@ -36,7 +36,8 @@
       "link": "https://youtube.com/shorts/ATaVvhjC4Tg?feature=share"
     }
   ],
-  "productionAreas": [
-    "live"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": true,
+  "areaImmersive": false
 }

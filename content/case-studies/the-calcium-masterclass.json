@@ -44,8 +44,8 @@
       "thumbnail": "/images/uploads/webflow/6ab51413ffd83f8ffbf4b970_J3-fZvUYvDg-HD.jpg"
     }
   ],
-  "productionAreas": [
-    "medtech-video",
-    "live"
-  ]
+  "areaMedtechVideo": true,
+  "areaHospitalVideo": false,
+  "areaLive": true,
+  "areaImmersive": false
 }

@@ -45,7 +45,8 @@
       "thumbnail": "/images/uploads/DOTTER Storycircle.webp"
     }
   ],
-  "productionAreas": [
-    "immersive-interactive"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": false,
+  "areaImmersive": true
 }

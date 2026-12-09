@@ -61,7 +61,8 @@
       "link": "https://youtu.be/6yAnzhfPYGk?si=JMkVEn9gySZmZTMo"
     }
   ],
-  "productionAreas": [
-    "hospital-video"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": true,
+  "areaLive": false,
+  "areaImmersive": false
 }

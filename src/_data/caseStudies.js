@@ -4,9 +4,10 @@
 // Pull quotes: the "pullQuotes" list (quote + attribution); an older single pullQuote still works. pullQuote and
 // pullQuoteAttribution are set from the first, for the pitch deck.
 import { loadCollection } from "../../lib/content.js";
+import { withProductionAreas } from "../../lib/production-areas.js";
 
 export default () =>
-  loadCollection("case-studies").map((cs) => {
+  loadCollection("case-studies").map(withProductionAreas).map((cs) => {
     let pullQuotes = (cs.pullQuotes || []).filter((q) => q && q.quote && q.quote.trim());
     if (!pullQuotes.length && cs.pullQuote) pullQuotes = [{ quote: cs.pullQuote, attribution: cs.pullQuoteAttribution }];
     return {

@@ -42,7 +42,10 @@
       "link": "https://youtu.be/dPBkCOSmy1s"
     }
   ],
-  "productionAreas": [],
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": false,
+  "areaImmersive": false,
   "pullQuotes": [
     {
       "quote": "What a journey! Congratulations to everyone involved, and especially to Mike on this fantastic achievement! Proud to have been part of it.",

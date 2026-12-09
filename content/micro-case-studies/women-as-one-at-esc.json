@@ -34,7 +34,8 @@
     "/images/uploads/Women as One RISE at ESC 3.webp",
     "/images/uploads/Women as One RISE at ESC 2.webp"
   ],
-  "productionAreas": [
-    "live"
-  ]
+  "areaMedtechVideo": false,
+  "areaHospitalVideo": false,
+  "areaLive": true,
+  "areaImmersive": false
 }
