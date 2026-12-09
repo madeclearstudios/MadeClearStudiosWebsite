@@ -111,9 +111,9 @@ content:
           - { name: statsIntro, label: Key numbers intro, description: "Optional: a line of copy shown above the key numbers.", type: text }
           - name: stats
             label: Key numbers
-            description: "Optional, up to three: a number (e.g. 18, 60, 1.2m, 9.1/10) and a short explainer, shown under the overview as large yellow panels. Keep numbers short."
+            description: "Optional, as many as you like: a number (e.g. 18, 60, 1.2m, 9.1/10) and a short explainer, shown under the overview as large yellow panels. Keep numbers short."
             type: object
-            list: { max: 3 }
+            list: true
             fields:
               - { name: number, label: Number, type: string }
               - { name: text, label: Explainer, description: "e.g. hospital sites filmed", type: string }
