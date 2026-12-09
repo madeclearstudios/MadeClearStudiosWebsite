@@ -216,7 +216,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   </h1>
                   <p class="{{ ' w-dyn-bind-empty' if not cs.overview }}">{{ cs.overview }}</p>
                 </div>
-                {#- Key numbers (optional, up to three), with an optional line of copy above them (statsIntro). Each number
+                {#- Key numbers (optional, as many as you like), with an optional line of copy above them (statsIntro). Each number
                     is a large yellow button-style panel (1px black line, 6px corners): the number big on the left, its
                     explainer on the right; the number column lines up across the panels (subgrid) -#}
                 {%- set csStats = (cs.stats or []) | selectattr("number") %}
@@ -225,7 +225,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                 {%- endif %}
                 {%- if csStats.length %}
                 <ul role="list" class="case-stats">
-                  {%- for stat in csStats.slice(0, 3) %}
+                  {%- for stat in csStats %}
                   <li class="case-stat">
                     <span class="case-stat_number">{{ stat.number }}</span>
                     <span class="case-stat_text">{{ stat.text }}</span>
