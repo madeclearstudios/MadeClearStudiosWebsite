@@ -235,6 +235,9 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                 {%- endif %}
                 {%- if cs.coverPhoto %}
                 <div class="relative radius-0-25 overflow-hidden"><img src="{{ cs.coverPhoto }}" loading="eager" alt="{{ csProject }}: {{ csType }} for {{ csClientName }}" class="width-100-pct _16x9 radius-0-25 case-body_cover">
+                  {#- The Home hero clip (heroVideo), when there is one, loops silently over the cover photo, as on Home.
+                      The photo stays underneath while it loads, if autoplay is blocked and for reduced motion -#}
+                  {%- if cs.heroVideo %}<video class="case-body_clip" data-src="{{ cs.heroVideo }}" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" tabindex="-1"></video>{% endif %}
                   <div class="overlay-wrapper"></div>
                 </div>
                 {%- endif %}
@@ -406,6 +409,24 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
   <script src="/js/webflow.js" type="text/javascript"></script>
   <script src="/js/contact-form.js" type="text/javascript"></script>
   <script src="/js/case-study-nav.js" type="text/javascript"></script>
+  {%- if cs.heroVideo %}
+  <script>
+    /* Start the cover clip once the page has loaded, so it never holds up the first paint; skipped for reduced motion */
+    (function () {
+      var v = document.querySelector(".case-body_clip[data-src]");
+      if (!v || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+      var start = function () {
+        v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+        v.src = v.getAttribute("data-src");
+        v.removeAttribute("data-src");
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      };
+      if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+    })();
+  </script>
+  {%- endif %}
   {%- if cs.pullQuotes.length > 1 %}<script src="/js/pullquote-slider.js" defer></script>{% endif %}
   <script>
   document.addEventListener('DOMContentLoaded', () => {
