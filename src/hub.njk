@@ -73,8 +73,8 @@ const eleventyExcludeFromCollections = true;
       { "@type": "BreadcrumbList", "itemListElement": hubCrumbs }
     ]
   } | dump | replace("<", "\\u003c") | safe }}</script>
-  {%- if hub.faqs and hub.faqs.length %}
-  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": hub.faqs | faqSchema } | dump | replace("<", "\\u003c") | safe }}</script>
+  {%- if hub.allFaqs and hub.allFaqs.length %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": hub.allFaqs | faqSchema } | dump | replace("<", "\\u003c") | safe }}</script>
   {%- endif %}
 </head>
 <body>
@@ -160,6 +160,10 @@ const eleventyExcludeFromCollections = true;
         </div>
       </section>
       {%- endif %}
+
+      {#- Buyers' questions as visible sections, each a heading and a full answer (questions; also in the FAQPage data) -#}
+      {%- set qSections = hub.questions %}
+      {% include "question-sections.njk" %}
 
       {#- How a campaign runs: Strategy → Creative → Distribution -#}
       {%- if hub.journey and hub.journey.length %}

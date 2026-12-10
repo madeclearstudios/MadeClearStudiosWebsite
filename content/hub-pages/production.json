@@ -38,14 +38,20 @@
   "testimonialClient": "",
   "faqTitle": "Frequently Asked [[Questions]]",
   "formIntro": "Tell us what you need to explain, who needs to understand it and when you need it. We'll come back with questions and a plan.",
+  "questions": [
+    {
+      "title": "Agency or in-house [[video team]]?",
+      "body": "<p>An in-house team knows your product and your brand, and it is the right choice for quick, regular content. A specialist agency earns its place when the film has to work in a cath lab or theatre, put a KOL in front of the camera, or be ready for a congress date that can't move.</p><p>We bring our own crew, and we've filmed live cases, procedures and congresses for medtech companies and hospitals. We book KOLs from our network (see the <a href=\"/kol-hub\">KOL Hub</a>), meet the consultant before the day and work to your medical, legal and regulatory review. Many teams use both: their in-house team for everyday content, and us for launches, procedure films, animation and VR.</p>"
+    },
+    {
+      "title": "Can you film [[procedures]] and live cases?",
+      "body": "<p>Yes, in cath labs and theatres. Before the day we meet the consultant and check the imaging feed, ideally on a recce. On the day we set up well before the first patient, brief the team in five minutes and keep one crew member in theatre.</p><p>Patients are consented on the hospital's filming forms, and no patient faces, names or data appear in the final film. For live broadcasts and recorded cases, see <a href=\"/production/live\">Live</a>.</p>"
+    }
+  ],
   "faqs": [
     {
       "question": "What kinds of video do you produce?",
       "answer": "<p>Device and procedure films, KOL interviews, mechanism of action animation, patient education, documentary series, live cases, webinars and VR. Most of our work is for medtech companies in cardiology, and we also make films for hospital groups such as HCA Healthcare UK.</p>"
-    },
-    {
-      "question": "Do you film procedures and live cases?",
-      "answer": "<p>Yes, in cath labs and theatres. Before the day we meet the consultant and check the imaging feed, ideally on a recce. On the day we set up well before the first patient, brief the team in five minutes and keep one crew member in theatre. Patients are consented on the hospital's filming forms, and no patient faces, names or data appear in the final film.</p>"
     },
     {
       "question": "Will filming slow down the list?",

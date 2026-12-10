@@ -64,15 +64,21 @@
   "caseStudiesIntro": "Device films, animation and documentary for medtech companies.",
   "faqTitle": "Frequently Asked [[Questions]]",
   "formIntro": "Tell us about your device, who needs to understand it and when you launch. We'll come back with questions and a plan.",
+  "questions": [
+    {
+      "title": "Agency or in-house [[video team]]?",
+      "body": "<p>An in-house video team is the right choice for quick, regular content about products it already knows. A specialist medtech agency earns its place when a film has to show a device in a real procedure, explain a mechanism the camera can't see, or put a KOL on camera in time for a launch or congress.</p><p>We plan, film and animate end to end with our own crew, book KOLs from our network (see the <a href=\"/kol-hub\">KOL Hub</a>), and build every script and storyboard for your medical affairs review. Most of our work is in interventional cardiology, so we start a brief already knowing the procedure and the audience.</p>"
+    },
+    {
+      "title": "Device film or mechanism of action [[animation]]?",
+      "body": "<p>A device film shows the device in a real procedure, with the operator and the team. Mechanism of action animation shows what the camera can't: how the device works inside the vessel or the heart. Many launches use both.</p><p>For iVascular, <a href=\"/case-study/big-discrepancies-big-solutions\">Big discrepancies. Big solutions.</a> combined a KOL case interview, transparent artery models and stop-motion animation. For Philips, <a href=\"/case-study/philips-ice-in-the-heart\">Ice in the Heart</a> paired live procedure films and KOL interviews with a medical device animation.</p>"
+    },
+    {
+      "title": "Can you film our device in a real [[procedure]]?",
+      "body": "<p>Yes. We meet the operator beforehand, keep one crew member in the cath lab or theatre, and film as the case happens, with no retakes. Patients are consented on the hospital's forms, and nothing that identifies them appears in the film.</p>"
+    }
+  ],
   "faqs": [
-    {
-      "question": "What's the difference between a device film and mechanism of action animation?",
-      "answer": "<p>A device film shows the device in a real procedure, with the operator and the team. Mechanism of action animation shows what the camera can't: how the device works inside the vessel or the heart. Many launches use both.</p>"
-    },
-    {
-      "question": "Can you film our device in a real procedure?",
-      "answer": "<p>Yes. We meet the operator beforehand, keep one crew member in the cath lab or theatre, and film as the case happens, with no retakes. Patients are consented on the hospital's forms, and nothing that identifies them appears in the film.</p>"
-    },
     {
       "question": "Can you get our KOLs on camera?",
       "answer": "<p>Yes. We film them at congresses or in their own hospitals, and we brief them so they talk the way they would to a colleague.</p>"

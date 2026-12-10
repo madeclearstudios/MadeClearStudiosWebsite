@@ -54,15 +54,17 @@
   "caseStudiesIntro": "Films for HCA Healthcare UK, made with their clinical teams.",
   "faqTitle": "Frequently Asked [[Questions]]",
   "formIntro": "Tell us about your hospital or service, who you want to reach and when. We'll come back with questions and a plan.",
+  "questions": [
+    {
+      "title": "Can you film without disrupting [[patients]]?",
+      "body": "<p>Yes. We keep the crew small, set up before the first patient arrives and fit around clinics and theatre lists. Patient care always comes first, and we step out whenever we're asked.</p><p>For HCA Healthcare UK, <a href=\"/case-study/why-hca-uk\">Why HCA?</a> was filmed across ten hospitals and a research institute.</p>"
+    },
+    {
+      "title": "How do you handle consent and [[privacy]]?",
+      "body": "<p>Every patient who appears has given consent on your hospital's forms, and staff sign release forms, which we can supply. In procedure footage, nothing that identifies a patient appears in the final film. Your clinical and communications teams approve the edit before it's used.</p>"
+    }
+  ],
   "faqs": [
-    {
-      "question": "Can you film in a working hospital without disrupting patients?",
-      "answer": "<p>Yes. We keep the crew small, set up before the first patient arrives and fit around clinics and theatre lists. Patient care always comes first, and we step out whenever we're asked.</p>"
-    },
-    {
-      "question": "How do you handle patient consent and privacy?",
-      "answer": "<p>Every patient who appears has given consent on your hospital's forms, and staff sign release forms, which we can supply. In procedure footage, nothing that identifies a patient appears in the final film. Your clinical and communications teams approve the edit before it's used.</p>"
-    },
     {
       "question": "Do you make patient education films?",
       "answer": "<p>Yes. For HCA Healthcare UK we made a film in 13 short, standalone chapters for people about to start systemic anti-cancer therapy. It was researched with patients and made with HCA UK's clinical team.</p>"

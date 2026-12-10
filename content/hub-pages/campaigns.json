@@ -60,18 +60,20 @@
   "testimonialClient": "radcare-medical-services",
   "faqTitle": "Frequently Asked [[Questions]]",
   "formIntro": "Tell us about the problem: what needs to change, for whom and by when. We'll come back with how we'd approach it.",
-  "faqs": [
+  "questions": [
     {
-      "question": "What's the difference between a campaign and a production?",
-      "answer": "<p>A production starts with something you need to explain, like a device or a procedure. A campaign starts with a business problem, such as a market that isn't moving or a buyer who isn't listening. We take it from strategy through creative, production and distribution.</p>"
+      "title": "Campaign or [[production]]?",
+      "body": "<p>A production starts with something you need to explain, like a device or a procedure. A campaign starts with a business problem, such as a market that isn't moving or a buyer who isn't listening.</p><p>With a campaign we don't start by deciding what to make. We work out what has to change in the market and who has to change it, then take it from strategy through creative, production and distribution. If you already know what you need made, start with <a href=\"/production\">Production</a>.</p>"
     },
+    {
+      "title": "How do you measure a [[campaign]]?",
+      "body": "<p>We agree what success looks like with you at the start, then report against it. That means picking measures your business already cares about, not just views.</p><p>For <a href=\"/case-study/clean-those-leads\">Clean Those Leads</a> that meant qualified service leads, search growth and badge scans at the AORN launch stand. The campaign reached 5.5 million views, and qualified service leads rose 217% a month, comparing January to June 2026 with 2025.</p>"
+    }
+  ],
+  "faqs": [
     {
       "question": "Do you only work on campaigns end to end?",
       "answer": "<p>No. Some clients bring us in for the strategy, the idea or the distribution on its own. The work is strongest when one team carries it from the first workshop to the results.</p>"
-    },
-    {
-      "question": "How do you measure a campaign?",
-      "answer": "<p>We agree what success looks like with you at the start, then report against it. For <a href=\"/case-study/clean-those-leads\">Clean Those Leads</a> that meant qualified service leads, search growth and badge scans at the AORN launch stand.</p>"
     },
     {
       "question": "Do you run paid media and influencers?",

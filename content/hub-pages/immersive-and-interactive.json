@@ -60,11 +60,17 @@
   "hideTestimonials": true,
   "faqTitle": "Frequently Asked [[Questions]]",
   "formIntro": "Tell us who needs to experience it, where and when. We'll come back with questions and a plan.",
-  "faqs": [
+  "questions": [
     {
-      "question": "What is a VR medical experience?",
-      "answer": "<p>An immersive film or simulation, viewed in a headset, that takes a physician inside the anatomy and the procedure. Ours are built around a real clinical case and presented by KOLs.</p>"
+      "title": "What is a VR medical [[experience]]?",
+      "body": "<p>An immersive film or simulation, viewed in a headset, that takes a physician inside the anatomy and the procedure. Ours are built around a real clinical case and presented by KOLs.</p><p>In <a href=\"/case-study/the-curious-case-of-coronary-calcium\">The Curious Case of Coronary Calcium</a>, physicians go inside a calcified artery. <a href=\"/case-study/calc-agency\">The CALC Agency</a> launched at EuroPCR 2026 and won the Rx Club's VR prize.</p>"
     },
+    {
+      "title": "How long should a VR experience [[be]]?",
+      "body": "<p>It depends on where it's used. <a href=\"/case-study/shockwave-medical-dottering-vr\">Dottering to Shocking</a>, a training experience for the Shockwave E8 catheter, runs for 10 minutes. <a href=\"/case-study/the-curious-case-of-coronary-calcium\">The Curious Case of Coronary Calcium</a> runs for 25.</p>"
+    }
+  ],
+  "faqs": [
     {
       "question": "Can you run VR on a congress stand?",
       "answer": "<p>Yes. We supply the headsets and run the sessions. At EuroPCR 2026 we pushed the final build of <a href=\"/case-study/calc-agency\">The CALC Agency</a> to six headsets remotely and kept three in use while three charged. At CIRSE 2026 we ran ten VR sessions for Shockwave Medical.</p>"
@@ -72,10 +78,6 @@
     {
       "question": "Can reps use it in hospitals?",
       "answer": "<p>Yes. We build versions that field reps can take on hospital visits, as well as the congress version.</p>"
-    },
-    {
-      "question": "How long should a VR experience be?",
-      "answer": "<p>It depends on where it's used. <a href=\"/case-study/shockwave-medical-dottering-vr\">Dottering to Shocking</a>, a training experience for the Shockwave E8 catheter, runs for ten minutes. <a href=\"/case-study/the-curious-case-of-coronary-calcium\">The Curious Case of Coronary Calcium</a> runs for 25.</p>"
     },
     {
       "question": "How do you keep it clinically accurate?",
