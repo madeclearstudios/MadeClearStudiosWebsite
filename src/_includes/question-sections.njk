@@ -1,0 +1,14 @@
+{#- Question sections: a buyer's question as a visible h2 with a full answer under it, one section each, so search
+    engines and AI assistants find the question and its answer in the page body, not only in the collapsed FAQ.
+    Set `qSections` to a list of { title, body } (title: [[brackets]] for the highlight; body: HTML). Used on the
+    agency pages and hub pages; the questions also go into the page's FAQPage structured data. -#}
+{%- from "macros/hl.njk" import hl %}
+{%- for q in qSections or [] %}
+<section class="section padding-3 question-section">
+  <div class="container-medium">
+    <h2 class="relative text-align-center">{{ hl(q.title) }}</h2>
+    <div class="height-1"></div>
+    <div class="text-rich-text w-richtext hub-why_body">{{ q.body | safe }}</div>
+  </div>
+</section>
+{%- endfor %}

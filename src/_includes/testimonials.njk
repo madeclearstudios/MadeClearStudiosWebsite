@@ -1,10 +1,12 @@
 {#- Client testimonials slider (Clients collection: testimonial, logo, person, role, company). Set `testimonialFirst`
     (a client slug) to start the slider with that client (hub pages do). A client marked testimonialHubsOnly (an unapproved
     placeholder quote) only shows where testimonialIncludeHubOnly is set (the hidden hub pages); testimonialLink adds a
-    "See the project" link under the name. -#}
+    "See the project" link under the name. `testimonialOnly` (a list of client slugs) shows just those clients, in that order
+    (the agency pages do). -#}
 <div class="w-dyn-list">
               <div role="list" class="flex gap-6 t_vertical t_gap-3 w-dyn-items">
                 {%- set tClients = clients | published %}
+                {%- if testimonialOnly %}{% set tOnly = [] %}{% for slug in testimonialOnly %}{% set tc = tClients | findBy("slug", slug) %}{% if tc %}{% set tOnly = (tOnly.push(tc), tOnly) %}{% endif %}{% endfor %}{% set tClients = tOnly %}{% endif %}
                 {%- if testimonialFirst %}{% set tClients = (tClients | whereIn("slug", [testimonialFirst])).concat(tClients | whereNotIn("slug", [testimonialFirst])) %}{% endif %}
                 {%- for client in tClients %}{% if client.testimonial and (not client.testimonialHubsOnly or testimonialIncludeHubOnly) %}
                 <div role="listitem" class="testimonial-item w-dyn-item">
