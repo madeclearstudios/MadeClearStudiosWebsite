@@ -1,8 +1,9 @@
 {#- Site footer: email, phone, LinkedIn and YouTube, link columns (case studies, services with published pages,
     the latest 4 insights, core pages), and company details. The YouTube and LinkedIn icons and the award sit
-    in the left column under the email and phone. Styles: "Footer links" in css/site.css. -#}
+    in the left column under the email and phone. Styles: "Footer links" in css/site.css. A plain div: every page wraps
+    the form, the banner and this in its one <footer> landmark (two footers made a broken accessibility tree, Dec 2026). -#}
 {% include "partner-banner.njk" %}
-<footer class="section">
+<div class="section">
         <div class="container">
           <div class="grid _12-col t_flex t_vertical">
             <div class="_3-col flex relative padding-vertical t_padding-1-5 m_padding-1-25">
@@ -103,4 +104,4 @@
             </div>
           </div>
         </div>
-      </footer>
+      </div>

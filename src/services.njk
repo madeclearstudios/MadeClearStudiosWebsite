@@ -90,6 +90,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 </style>
     </div>
     {% include "nav.njk" %}
+    <main class="main">
     {%- from "macros/hl.njk" import hl %}
     {%- set showHiddenHubs = buildContext != "production" %}
     {#- Header: one line on what the page is -#}
@@ -103,7 +104,6 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
         </div>
       </div>
     </section>
-    <main class="main">
       {#- Every main service line A to Z, each tagged with the hub it sits in (Campaigns or Production, from the
           Hub pages) and linking to its page once published. Old category anchors (/services#strategy …) still land
           here, at the top of the list. -#}

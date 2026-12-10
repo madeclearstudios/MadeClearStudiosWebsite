@@ -2,13 +2,15 @@
 $(function () {
   var $list = $(".faq-list");
   if (!$list.length) return;
+  // The question is a real <button> (.faq-toggle) inside its heading, so the answer, and any links in it, stay
+  // outside the button in the accessibility tree; the whole panel still toggles on click
   function close($item) {
     var $content = $item.find(".faq-content").first();
-    $item.removeClass("is-open").attr("aria-expanded", "false");
+    $item.removeClass("is-open").find(".faq-toggle").attr("aria-expanded", "false");
     $content.css("margin-top", -$content.outerHeight() + "px");
   }
   function open($item) {
-    $item.addClass("is-open").attr("aria-expanded", "true");
+    $item.addClass("is-open").find(".faq-toggle").attr("aria-expanded", "true");
     $item.find(".faq-content").first().css("margin-top", "0px");
   }
   $list.find(".faq-item").each(function () { close($(this)); });

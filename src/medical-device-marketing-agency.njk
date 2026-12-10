@@ -101,6 +101,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 </style>
     </div>
     {% include "nav.njk" %}
+    <main class="main">
     {#- Medical device marketing agency: an indexed page for buyers comparing agencies. Not in the main menu;
         linked from the footer and the Services intro. Every claim is checkable on the site (KOL count from the
         CMS, congresses, named clients). FAQs in src/_data/mdmaFaqs.js. Styles: "MDMA page" in css/site.css. -#}
@@ -123,7 +124,6 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
       </div>
       <div class="height-0-75"></div>
     </section>
-    <main class="main">
       <section class="section padding-3">
         <div class="container">
           <p class="text-size-xsmall font-600 text-color-grey-4 text-align-center">Trusted by medtech and healthcare teams, including</p>
@@ -236,9 +236,9 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
           <div class="height-1"></div>
           <div class="faq-list service-faq">
             {%- for faq in mdmaFaqs %}
-            <button class="faq-item" type="button">
+            <div class="faq-item">
               <div class="faq-title">
-                <h3 class="text-capitalize-none">{{ faq.question }}</h3>
+                <h3 class="text-capitalize-none"><button type="button" class="faq-toggle" aria-expanded="false">{{ faq.question }}</button></h3>
               </div>
               <div class="padding-horizontal padding-1 faq-bottom">
                 <div class="faq-content">
@@ -246,7 +246,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
                   <div class="height-1"></div>
                 </div>
               </div>
-            </button>
+            </div>
             {%- endfor %}
           </div>
         </div>
