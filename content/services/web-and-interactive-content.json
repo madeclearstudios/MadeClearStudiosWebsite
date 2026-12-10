@@ -42,7 +42,7 @@
   "faqs": [
     {
       "question": "What kinds of interactive content do you make?",
-      "answer": "<p>Campaign microsites, interactive sales tools for desktop and touchscreen, 3D product explorers, procedure modules and evidence libraries. For RCS, the Clean Those Leads microsite became the long-term home for the campaign's films, evidence and calls to action; for ORSIF, the is-not-here.com site commemorates healthcare workers affected by radiation.</p>"
+      "answer": "<p>Campaign microsites, interactive sales tools for desktop and touchscreen, 3D product explorers, procedure modules and evidence libraries. For RCS, the <a href=\"/case-study/clean-those-leads\">Clean Those Leads</a> microsite became the long-term home for the campaign's films, evidence and calls to action; for ORSIF, the is-not-here.com site commemorates healthcare workers affected by radiation.</p>"
     },
     {
       "question": "What is an interactive sales tool?",
