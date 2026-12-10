@@ -652,6 +652,4 @@ html.night-mode media-player .mc-play { color: #000; }
 .agency-panel_more { margin-top: auto !important; }
 @media (max-width: 767px) { .agency-panels { grid-template-columns: 1fr; } }
 /* Question sections: lists in the answer keep their bullets */
-.question-section .text-rich-text ul { padding-left: 1.25rem; }
-.question-section .text-rich-text li { margin-bottom: 0.5rem; }
 .agency-page .mdma-why { max-width: 42rem; margin: 0 auto; }
