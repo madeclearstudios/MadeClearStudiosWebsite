@@ -42,10 +42,10 @@ Contact: hello@madeclearstudios.com, +44 (0) 1865 965389, {{ siteUrl }}/contact
 
 ## Frequently asked questions
 {#- Every hub page's FAQs, question and answer, so assistants can quote them directly -#}
-{%- for hub in hubPages %}{% if not hub.draft and not hub.hidden and hub.faqs and hub.faqs.length %}
+{%- for hub in hubPages %}{% if not hub.draft and not hub.hidden and hub.allFaqs and hub.allFaqs.length %}
 
 ### {{ hub.title }} ({{ siteUrl }}/{{ hub.path }})
-{%- for faq in hub.faqs %}
+{%- for faq in hub.allFaqs %}
 - {{ faq.question }} {{ faq.answer | striptags | replace("\n", " ") | trim }}
 {%- endfor %}
 {%- endif %}{% endfor %}

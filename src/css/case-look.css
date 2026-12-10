@@ -304,6 +304,9 @@ html.night-mode .case-look .case-hub-tag { color: #000; }
 .case-look.hub-page .hub-pullquote_link:hover { background: var(--st-yellow); color: #000; text-decoration: none; }
 html.night-mode .case-look.hub-page .hub-pullquote figcaption { color: var(--light); }
 @media (max-width: 767px) { .case-look.hub-page .hub-pullquote blockquote { font-size: 1.5rem; } }
+/* Question sections (src/_includes/question-sections.njk, Dec 2026): lists in the answer keep their bullets */
+.question-section .text-rich-text ul { padding-left: 1.25rem; }
+.question-section .text-rich-text li { margin-bottom: 0.5rem; }
 /* A hub h1 written with [[highlighted]] words: the highlight sits on those words only */
 .case-look.hub-page .hub-hero_title .services-highlight { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* Hub hero: the eyebrow chip centred above the heading; links in the Why section underlined */

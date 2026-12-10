@@ -567,6 +567,14 @@ content:
             description: "The client whose testimonial opens the slider on this page."
             type: reference
             options: { collection: clients, search: name, value: "{fields.slug}", label: "{fields.name}" }
+          - name: questions
+            label: Question sections
+            description: "Two or three of the biggest buyer questions, each shown as its own section with a heading and a full answer (not collapsed), after the opening sections. [[Double brackets]] highlight a word in the heading. They also go into the page's FAQ data, so don't repeat them in the FAQs."
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Question, type: string }
+              - { name: body, label: Answer, type: rich-text, options: { format: html } }
           - { name: faqTitle, label: FAQ heading, description: "Empty shows FAQ.", type: string }
           - { name: formIntro, label: Contact form line, description: "Replaces the line under Make it clear on this page.", type: text }
           - name: faqs

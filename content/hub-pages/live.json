@@ -59,14 +59,20 @@
   "caseStudiesIntro": "Live broadcasts, congress filming and stand experiences.",
   "faqTitle": "Frequently Asked [[Questions]]",
   "formIntro": "Tell us about the congress, the case or the broadcast, and when it happens. We'll come back with questions and a plan.",
+  "questions": [
+    {
+      "title": "Why record a live case as well as [[broadcasting]] it?",
+      "body": "<p>A live case at a congress is over in an hour. A recorded case gives reps, trainees and clinicians who weren't in the room the same view, whenever they need it.</p><p>Recorded education keeps working long after the day: <a href=\"/case-study/the-calcium-masterclass\">The Calcium Masterclass</a> for Shockwave, filmed live in London, was taken by more than 5,500 cardiologists, who spent 28 minutes on average.</p>"
+    },
+    {
+      "title": "Will filming disrupt the [[procedure]]?",
+      "body": "<p>No. We keep the crew small, put a radio mic on the operator and brief the team before the case. Patient care always comes first, and we step out whenever we're asked.</p>"
+    }
+  ],
   "faqs": [
     {
       "question": "Can you broadcast a live case?",
       "answer": "<p>Yes. We film live and recorded procedures in the cath lab with multi-camera set-ups, the imaging feed and faculty commentary, for live broadcast or on-demand education.</p>"
-    },
-    {
-      "question": "Why record a live case as well as broadcasting it?",
-      "answer": "<p>A live case at a congress is over in an hour. A recorded case gives reps, trainees and clinicians who weren't in the room the same view, whenever they need it.</p>"
     },
     {
       "question": "Where do you produce live webinars?",
@@ -79,10 +85,6 @@
     {
       "question": "Which congresses do you work at?",
       "answer": "<p>TCT, EuroPCR, ESC, ACC, SCAI and CIRSE.</p>"
-    },
-    {
-      "question": "Will filming disrupt the procedure?",
-      "answer": "<p>No. We keep the crew small, put a radio mic on the operator and brief the team before the case. Patient care always comes first, and we step out whenever we're asked.</p>"
     }
   ]
 }
