@@ -661,7 +661,7 @@ html.night-mode .footer-links_more:hover svg, html.night-mode .footer-links_more
   content: "\25B6\FE0E"; position: absolute; right: 1.4rem; top: 50%; transform: translateY(-50%) rotate(90deg);
   font-size: 0.75rem; line-height: 1; color: currentColor; transition: transform 0.25s ease;
 }
-.faq-item.is-open .faq-title::after, .faq-item[aria-expanded="true"] .faq-title::after { transform: translateY(-50%) rotate(-90deg); }
+.faq-item.is-open .faq-title::after { transform: translateY(-50%) rotate(-90deg); }
 .faq-item .faq-bottom { padding-left: 1.5rem !important; padding-right: 3.25rem !important; }
 .faq-item:hover .faq-title h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 html.night-mode .faq-item { border-color: rgba(255, 255, 255, 0.2) !important; }
@@ -1527,3 +1527,11 @@ p.enquiry-intro, .case-look p.enquiry-intro, .case-look main p.enquiry-intro { f
 /* Links inside long copy (insights, rich text) look like links: underlined, with the yellow highlighter on hover */
 .text-rich-text a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: background-color 0.2s ease; }
 .text-rich-text a:hover { background-color: #ff0; color: #000; text-decoration-color: transparent; }
+
+/* FAQ question button (Dec 2026, for the accessibility tree): the question is a plain <button> inside its h3, the
+   answer sits outside it. It looks exactly like the heading text; the whole panel still opens on click (faq.js) */
+.faq-item { padding: 1px 6px; cursor: pointer; } /* the spacing it had as a <button> */
+.faq-toggle { all: unset; display: block; width: 100%; cursor: pointer; font: inherit; color: inherit; text-align: left; letter-spacing: inherit; }
+.faq-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+/* About's FAQ items sit in CMS list items; as buttons they were inline-block, which left a 6px line gap under each; this keeps that spacing. */
+.w-dyn-item > .faq-item { margin-bottom: 6px; }

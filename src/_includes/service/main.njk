@@ -95,9 +95,9 @@
           <div class="height-1"></div>
           <div class="faq-list service-faq">
             {%- for faq in svc.faqs %}
-            <button class="faq-item" type="button">
+            <div class="faq-item">
               <div class="faq-title">
-                <h3 class="text-capitalize-none">{{ faq.question }}</h3>
+                <h3 class="text-capitalize-none"><button type="button" class="faq-toggle" aria-expanded="false">{{ faq.question }}</button></h3>
               </div>
               <div class="padding-horizontal padding-1 faq-bottom">
                 <div class="faq-content">
@@ -105,7 +105,7 @@
                   <div class="height-1"></div>
                 </div>
               </div>
-            </button>
+            </div>
             {%- endfor %}
           </div>
         </div>
