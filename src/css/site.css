@@ -574,7 +574,7 @@
   .partner-banner_value { font-size: 2rem; }
 }
 
-/* MDMA page (medical-device-marketing-agency.njk): client logo grid, numbered process, why list */
+/* MDMA page (now agency-page.njk): the why list on the agency pages; the logo grid and process styles are no longer used */
 .mdma-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 2.5rem; align-items: center; }
 .mdma-logos li { display: flex; justify-content: center; margin: 0; min-width: 0; }
 .mdma-logos img { max-height: 2.5rem; max-width: min(9rem, 100%); width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: 0.8; }

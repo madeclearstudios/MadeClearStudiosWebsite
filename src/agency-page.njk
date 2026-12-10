@@ -1,0 +1,280 @@
+---js
+// Agency pages: one indexed landing page per entry in src/_data/agencyPages.js, at /<slug> (the medical device
+// marketing agency and cardiology marketing agency pages, Dec 2026). For buyers searching by who they are, so the
+// home page keeps the brand. Not in the main menu. Every claim is checkable on the site. Styles: "Agency pages" at
+// the end of css/case-look.css.
+const pagination = { data: "agencyPages", size: 1, alias: "page_", addAllPagesToCollections: true };
+const permalink = (data) => `${data.page_.slug}.html`;
+---
+{%- set ap = page_ %}
+{%- set kolCount = ((experts | published | length) / 10) | round(0, "floor") * 10 %}
+{%- set cardioCount = 0 %}
+{%- for e in experts | published %}{% set roles = (e.roleLine1 or "") + " " + (e.roleLine2 or "") %}{% if "ardio" in roles or "nterven" in roles %}{% set cardioCount = cardioCount + 1 %}{% endif %}{% endfor %}
+{%- set cardioKols = (cardioCount / 10) | round(0, "floor") * 10 %}
+{%- macro fill(text) %}{{ text | replace("{kols}", kolCount) | replace("{cardioKols}", cardioKols) | safe }}{% endmacro %}
+{%- set apFaqs = [] %}
+{%- for q in ap.questions or [] %}{% set apFaqs = (apFaqs.push({ question: q.title | replace("[[", "") | replace("]]", ""), answer: q.body }), apFaqs) %}{% endfor %}
+{%- for f in ap.faqs or [] %}{% set apFaqs = (apFaqs.push({ question: f.question, answer: f.answer | replace("{kols}", kolCount) | replace("{cardioKols}", cardioKols) }), apFaqs) %}{% endfor %}
+<!DOCTYPE html>
+<html data-wf-page="6a872b44c1a6873ee5b7387f" data-wf-site="69d7a9d5d387ff8d4be61f60" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ ap.metaTitle }}</title>
+  <meta content="{{ ap.metaDescription }}" name="description">
+  <meta content="{{ ap.metaTitle }}" property="og:title">
+  <meta content="{{ ap.metaDescription }}" property="og:description">
+  <meta content="/images/uploads/webflow/69de682b2ec267211badcd31_open-graph.png" property="og:image">
+  <meta content="{{ ap.metaTitle }}" name="twitter:title">
+  <meta content="{{ ap.metaDescription }}" name="twitter:description">
+  <meta property="og:type" content="website">
+  <meta content="summary_large_image" name="twitter:card">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <link href="/css/normalize.css" rel="stylesheet" type="text/css">
+  <link href="/css/webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/made-clear-wip.webflow.css" rel="stylesheet" type="text/css">
+  <link href="/css/site.css" rel="stylesheet" type="text/css">
+  <link rel="preload" href="/fonts/ClearfaceStd-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/case-look.css" rel="stylesheet" type="text/css">
+  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link href="/images/favicon.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
+  <link href="/images/favicon-dark.png" rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+  <link href="/images/webclip.png" rel="apple-touch-icon">
+  {% include "theme.njk" %}
+  {% include "analytics.njk" %}
+  {% include "schema/site.njk" %}
+  {%- set prodHub = hubPages | findBy("slug", "production") %}
+  {%- set campHub = hubPages | findBy("slug", "campaigns") %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": siteUrl + "/" + ap.slug + "#service",
+        "name": ap.serviceName,
+        "serviceType": ap.serviceType,
+        "description": ap.metaDescription,
+        "provider": { "@id": siteUrl + "/#organization" },
+        "areaServed": ["United Kingdom", "Europe", "United States"],
+        "audience": { "@type": "BusinessAudience", "audienceType": ap.audience },
+        "url": siteUrl + "/" + ap.slug
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": siteUrl + "/" },
+          { "@type": "ListItem", "position": 2, "name": ap.title, "item": siteUrl + "/" + ap.slug }
+        ]
+      },
+      { "@type": "FAQPage", "@id": siteUrl + "/" + ap.slug + "#faq", "mainEntity": apFaqs | faqSchema }
+    ]
+  } | dump | replace("<", "\\u003c") | safe }}</script>
+  <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+</head>
+<body>
+  {%- from "macros/hl.njk" import hl %}
+  <div class="page-wrapper overflow-hidden service-page case-look hub-page agency-page">
+    {% include "global-styles.njk" %}
+    {% include "nav.njk" %}
+    <main class="main">
+
+      {#- Hero: the eyebrow chip, the heading (words in [[brackets]] highlighted), the intro and a Contact us button -#}
+      <section class="section padding-3 hub-hero">
+        <div class="container-medium">
+          <div class="flex vertical gap-0-75 align-center text-align-center hub-hero_text">
+            <h1 class="h2 service-intro_title hub-hero_title"{% if ap.eyebrow %} data-chip="{{ ap.eyebrow }}"{% endif %}>{{ ap.heading | hlText("all") | safe }}</h1>
+            <div class="text-rich-text w-richtext service-lead">{{ ap.intro | safe }}</div>
+            <div class="height-0-5"></div>
+            <a href="/contact" class="button primary w-inline-block"><div>{{ ap.heroButton or "Contact us" }}</div><div class="hover-button-blur"></div></a>
+          </div>
+        </div>
+      </section>
+
+      {#- Client logo rows, as on Home and the hub pages -#}
+      <section class="section padding-3 overflow-hidden hub-logos">
+        <div class="container">
+          {% include "client-logo-rows.njk" %}
+        </div>
+      </section>
+
+      {#- Why it matters, with the pull quote -#}
+      {%- set quoteCase = caseStudies | published | findBy("slug", ap.pullQuoteCaseStudy) if ap.pullQuoteCaseStudy else null %}
+      <section class="section padding-3 hub-why">
+        <div class="container-medium">
+          <h2 class="relative text-align-center">{{ hl(ap.whyTitle) }}</h2>
+          <div class="height-1-5"></div>
+          <div class="text-rich-text w-richtext hub-why_body">{{ ap.whyBody | safe }}</div>
+          {%- if ap.pullQuote %}
+          <figure class="hub-pullquote">
+            <blockquote>{{ ap.pullQuote }}</blockquote>
+            <figcaption class="text-size-xsmall font-600">
+              {%- if quoteCase %}<a href="/case-study/{{ quoteCase.slug }}" class="hub-pullquote_link">{{ ap.pullQuoteAttribution }}</a>{% else %}{{ ap.pullQuoteAttribution }}{% endif -%}
+            </figcaption>
+          </figure>
+          {%- endif %}
+        </div>
+      </section>
+
+      {#- What we do: the two hubs, Production and Campaigns, each with what's inside it (Production's sub-pages,
+          Campaigns' service lines), in place of the old Strategy / Creative / Production / Distribution boxes -#}
+      <section class="section padding-3">
+        <div class="container">
+          <div class="flex vertical gap-0-5 align-center text-align-center hub-head">
+            <h2 class="relative">{{ hl(ap.panelsTitle) }}</h2>
+            {%- if ap.panelsIntro %}<p>{{ ap.panelsIntro }}</p>{% endif %}
+          </div>
+          <div class="height-1-5"></div>
+          <div class="agency-panels">
+            {%- for panel in [{ hub: prodHub, no: "01", text: ap.production }, { hub: campHub, no: "02", text: ap.campaigns }] %}{% if panel.hub %}
+            <div class="agency-panel">
+              <span class="agency-panel_no text-size-xsmall font-600" aria-hidden="true">{{ panel.no }}</span>
+              <h3><a href="/{{ panel.hub.path }}" class="service-name-link"><span class="service-name-highlight">{{ panel.hub.title }}</span></a></h3>
+              <p>{{ panel.text }}</p>
+              <ul role="list" class="agency-panel_links">
+                {%- for slug in panel.hub.subPages or [] %}{% set sub = hubPages | findBy("slug", slug) %}{% if sub and not sub.draft and not sub.hidden %}
+                <li><a href="/{{ sub.path }}">{{ sub.title }} <span class="arrow-play" aria-hidden="true">▶</span></a></li>
+                {%- endif %}{% endfor %}
+                {%- for group in panel.hub.groups or [] %}{% for s in group.services or [] %}{% set sv = services | published | findBy("slug", s) %}{% if sv %}
+                <li><a href="{{ ('/services/' + sv.slug) if (sv.hasPage and not sv.hidden) else ('/services#' + sv.slug) }}">{{ sv.name }} <span class="arrow-play" aria-hidden="true">▶</span></a></li>
+                {%- endif %}{% endfor %}{% endfor %}
+              </ul>
+              <a href="/{{ panel.hub.path }}" class="button-secondary agency-panel_more w-inline-block"><div>See {{ panel.hub.title }}</div></a>
+            </div>
+            {%- endif %}{% endfor %}
+          </div>
+        </div>
+      </section>
+
+      {#- Buyers' questions as visible sections (also in the FAQPage data) -#}
+      {%- set qSections = ap.questions %}
+      {% include "question-sections.njk" %}
+
+      {#- How we work: four steps as numbered panels -#}
+      <section class="section padding-3 hub-journey">
+        <div class="container">
+          <h2 class="relative text-align-center">How we <span class="services-highlight">work</span></h2>
+          <div class="height-1-5"></div>
+          <ol role="list" class="hub-cards hub-steps">
+            {%- for step in ap.process %}
+            <li>
+              <div class="hub-card home-service-panel">
+                <span class="text-size-xsmall font-600" aria-hidden="true">0{{ loop.index }}</span>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.text }}</p>
+              </div>
+            </li>
+            {%- endfor %}
+          </ol>
+        </div>
+      </section>
+
+      {#- Case studies, in the order given, in a work rail -#}
+      {%- set railCases = [] %}
+      {%- for slug in ap.caseStudies or [] %}{% set cs = caseStudies | published | findBy("slug", slug) %}{% if cs %}{% set railCases = (railCases.push(cs), railCases) %}{% endif %}{% endfor %}
+      {%- set railMicros = [] %}
+      {%- set railHideYear = true %}
+      {%- set railArrows = true %}
+      {%- if railCases.length %}
+      <section class="section padding-5 overflow-hidden" id="case-studies">
+        <div class="container">
+          <h2 class="relative text-align-center">Case <span class="services-highlight">studies</span></h2>
+          <div class="height-2"></div>
+        </div>
+        {% include "work-rail.njk" %}
+        <div class="height-2"></div>
+        <div class="flex justify-center"><a href="/case-studies" class="button primary w-inline-block"><div>See all case studies</div><div class="hover-button-blur"></div></a></div>
+      </section>
+      {%- endif %}
+
+      {#- Testimonials from the clients this page is about -#}
+      <section class="section padding-5 overflow-hidden">
+        <div class="container-medium">
+          <div class="flex justify-center">
+            <h2 class="h2 text-align-center">What our <span class="services-highlight">clients say</span></h2>
+          </div>
+          <div class="height-4 t_height-2 m_height-1-5"></div>
+          <div id="testimonial-slider" class="container-small">
+            {%- set testimonialOnly = ap.testimonials %}
+            {% include "testimonials.njk" %}
+          </div>
+        </div>
+      </section>
+
+      {#- Why choose us: checkable claims only -#}
+      <section class="section padding-3">
+        <div class="container-small">
+          <h2 class="relative text-align-center">{{ hl(ap.whyTitle2) }}</h2>
+          <div class="height-1-5"></div>
+          <ul role="list" class="mdma-why">
+            {%- for item in ap.why %}<li>{{ fill(item) }}</li>{% endfor %}
+          </ul>
+        </div>
+      </section>
+
+      {#- FAQ, in the site-wide FAQ style -#}
+      <div class="section padding-3 bg-brand height-transition">
+        <div class="container-medium">
+          <h2 class="relative service-faq-heading">Frequently Asked <span class="services-highlight">Questions</span></h2>
+          <div class="height-1"></div>
+          <div class="faq-list service-faq">
+            {%- for faq in ap.faqs %}
+            <div class="faq-item">
+              <div class="faq-title"><h3 class="text-capitalize-none"><button type="button" class="faq-toggle" aria-expanded="false">{{ faq.question }}</button></h3></div>
+              <div class="padding-horizontal padding-1 faq-bottom">
+                <div class="faq-content">
+                  <div class="text-rich-text overflow-hidden w-richtext">{{ fill(faq.answer) }}</div>
+                  <div class="height-1"></div>
+                </div>
+              </div>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="border-1 bg-cream">
+        <div class="form-wrapper">
+          {%- set formIntro = ap.formIntro %}
+          {% include "enquiry-form.njk" %}
+        </div>
+      </div>
+    </main>
+    <footer class="footer border-1 bg-cream">
+      {% include "footer.njk" %}
+      <div class="divider-dark"></div>
+    </footer>
+  </div>
+  <script src="/js/jquery-3.5.1.min.js" type="text/javascript"></script>
+  <script src="/js/webflow.js" type="text/javascript"></script>
+  <script src="/js/contact-form.js" type="text/javascript"></script>
+  <script src="/js/work-rail.js" defer></script>
+  <script src="/js/faq.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+  <script src="/js/client-logos.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    /* Testimonials slider, as on the hub pages */
+    const parent = document.querySelector('#testimonial-slider');
+    if (!parent) return;
+    const items = parent.querySelectorAll('.testimonial-item');
+    if (items.length <= 2) return;
+    parent.className = 'splide';
+    const track = parent.children[0];
+    const list = track && track.children[0];
+    if (!track || !list) return;
+    track.className = 'splide__track';
+    list.className = 'splide__list';
+    items.forEach((item) => { item.className = 'splide__slide'; });
+    new Splide('#testimonial-slider', {
+      type: 'loop',
+      arrowPath: 'M33.5488 18.7969C34.3537 19.3967 34.3537 20.6033 33.5488 21.2031L15.6465 34.5391C14.6571 35.2761 13.2502 34.5706 13.25 33.3369L13.25 6.66309C13.2502 5.42944 14.6571 4.72389 15.6465 5.46094L33.5488 18.7969Z',
+      classes: { arrows: 'splide__arrows c_slider-arrows', arrow: 'splide__arrow c_slider-arrow' },
+      pagination: false,
+      gap: '6rem',
+      perPage: 2,
+      breakpoints: { 992: { perPage: 1 } },
+    }).mount();
+  });
+  </script>
+</body>
+</html>
