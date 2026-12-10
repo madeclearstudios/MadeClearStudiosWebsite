@@ -293,7 +293,7 @@ html.night-mode .case-look .case-hero_logo { filter: invert(1) grayscale(1); }
 html.night-mode .case-look .case-hub-tag { color: #000; }
 /* Hub "Why it matters" section: body in the reading column, and a pull quote set large between its halves, in the
    testimonial style (Clearface Bold Italic, yellow rule) */
-.case-look.hub-page .hub-why_body { max-width: 42rem; margin-left: auto; margin-right: auto; }
+.case-look.hub-page .hub-why_body { max-width: 42rem; margin-left: auto; margin-right: auto; text-align: center; }
 .case-look.hub-page .hub-pullquote { max-width: 46rem; margin: 2.75rem auto; }
 .case-look.hub-page .hub-pullquote blockquote {
   font-family: var(--st-serif); font-weight: 700; font-style: italic; font-size: 2rem; line-height: 1.3; letter-spacing: 0;
@@ -305,7 +305,7 @@ html.night-mode .case-look .case-hub-tag { color: #000; }
 html.night-mode .case-look.hub-page .hub-pullquote figcaption { color: var(--light); }
 @media (max-width: 767px) { .case-look.hub-page .hub-pullquote blockquote { font-size: 1.5rem; } }
 /* Question sections (src/_includes/question-sections.njk, Dec 2026): lists in the answer keep their bullets */
-.question-section .text-rich-text ul { padding-left: 1.25rem; }
+.question-section .text-rich-text ul { padding-left: 0; list-style-position: inside; }
 .question-section .text-rich-text li { margin-bottom: 0.5rem; }
 /* A hub h1 written with [[highlighted]] words: the highlight sits on those words only */
 .case-look.hub-page .hub-hero_title .services-highlight { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
