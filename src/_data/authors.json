@@ -6,7 +6,22 @@
     "jobTitle": "Founder & Managing Director",
     "photo": "/images/mike-1.avif",
     "bio": "Mike spent twenty years at the heart of the UK's creative industry, training at Mother London and leading content at DigitasLBi and ZenithOptimedia. At Wondr Medical he led the content studio for one of the world's most ambitious medical knowledge networks. In 2023 he founded Made Clear Studios.",
-    "knowsAbout": ["Medical content production", "Cardiology content", "MedTech marketing", "Key opinion leader (KOL) content", "Healthcare video production"],
-    "worksPreviously": ["Mother London", "Saatchi & Saatchi", "DigitasLBi", "ZenithOptimedia", "Wondr Medical"]
+    "knowsAbout": [
+      "Medical content production",
+      "Cardiology content",
+      "MedTech marketing",
+      "Key opinion leader (KOL) content",
+      "Healthcare video production"
+    ],
+    "worksPreviously": [
+      "Mother London",
+      "Saatchi & Saatchi",
+      "DigitasLBi",
+      "ZenithOptimedia",
+      "Wondr Medical"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/mike-clear-5b1b342b/"
+    ]
   }
 }

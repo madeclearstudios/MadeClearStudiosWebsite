@@ -148,6 +148,7 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
               <p class="author-box_name"><a href="/about#{{ author.slug }}">{{ author.name }}</a></p>
               <p class="author-box_role">{{ author.role }}</p>
               <p class="author-box_bio">{{ author.bio }}</p>
+              {%- if author.sameAs and author.sameAs.length %}<p class="author-box_links">{% for url in author.sameAs %}<a href="{{ url }}" rel="me noopener" target="_blank">{{ "LinkedIn" if "linkedin.com" in url else url | replace("https://", "") }}</a>{% endfor %}</p>{% endif %}
             </div>
           </aside>
           {%- endif %}
