@@ -1,5 +1,7 @@
 {#- Person structured data for a named author (set `author` from src/_data/authors.json). Its @id is the author's
-    anchor on the About page, so every article and the Organization's founder point at the same person. -#}
+    anchor on the About page, so every article and the Organization's founder point at the same person. `sameAs` lists the author's
+    profiles elsewhere (LinkedIn now; add bylines, talks and press as they come), so search engines can tie the
+    person to outside sources. -#}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -10,5 +12,6 @@
   "image": siteUrl + author.photo,
   "url": siteUrl + "/about#" + author.slug,
   "worksFor": { "@id": siteUrl + "/#organization" },
-  "knowsAbout": author.knowsAbout
+  "knowsAbout": author.knowsAbout,
+  "sameAs": author.sameAs if author.sameAs and author.sameAs.length else undefined
 } | dump | replace("<", "\\u003c") | safe }}</script>

@@ -574,7 +574,7 @@
   .partner-banner_value { font-size: 2rem; }
 }
 
-/* MDMA page (medical-device-marketing-agency.njk): client logo grid, numbered process, why list */
+/* MDMA page (now agency-page.njk): the why list on the agency pages; the logo grid and process styles are no longer used */
 .mdma-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 2.5rem; align-items: center; }
 .mdma-logos li { display: flex; justify-content: center; margin: 0; min-width: 0; }
 .mdma-logos img { max-height: 2.5rem; max-width: min(9rem, 100%); width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: 0.8; }
@@ -1535,3 +1535,7 @@ p.enquiry-intro, .case-look p.enquiry-intro, .case-look main p.enquiry-intro { f
 .faq-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 2px; }
 /* About's FAQ items sit in CMS list items; as buttons they were inline-block, which left a 6px line gap under each; this keeps that spacing. */
 .w-dyn-item > .faq-item { margin-bottom: 6px; }
+/* Author profile links (Mike's LinkedIn under his About bio and in the insight author box) */
+.about-profile-link a, .author-box_links a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
+.about-profile-link a:hover, .author-box_links a:hover { background: #ff0; color: #000; text-decoration: none; }
+.author-box_links { margin-top: 0.5rem; font-size: var(--type-small); }
