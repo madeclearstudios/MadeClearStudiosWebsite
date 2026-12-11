@@ -108,7 +108,9 @@ https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css
 </style>
     </div>
     {% include "nav.njk" %}
-    {%- if insight.draft %}
+    {%- if insight.scheduled %}
+    <div class="review-banner">Scheduled: this article goes live on {{ insight.publishedOn }}, when the daily publishing job rebuilds the site. Until then it is only visible on deploy previews.</div>
+    {%- elif insight.draft %}
     <div class="review-banner">Draft preview: this article is only visible on deploy previews. Untick Draft in Pages CMS (and set a Published on date) to publish it.</div>
     {%- endif %}
     <main class="main">
