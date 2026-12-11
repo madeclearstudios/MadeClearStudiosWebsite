@@ -1,0 +1,41 @@
+# Scheduled insights (Dec 2026): an insight with a future Published on date stays off the live site until that
+# day (src/_data/insights.js). The site only changes when Netlify builds it, so every morning this checks whether
+# an insight is due today (London time) and, if so, triggers a Netlify build through a build hook.
+# Setup: in Netlify, Site configuration > Build & deploy > Build hooks, add a hook for the main branch, and save
+# its URL as the repository secret NETLIFY_BUILD_HOOK. "Run workflow" on the Actions tab runs it by hand.
+name: Publish scheduled insights
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Trigger a build if an insight is due today
+        run: |
+          set -euo pipefail
+          git clone --depth 1 "https://github.com/${REPO}.git" site
+          today=$(TZ=Europe/London date +%F)
+          due=$(python3 - "$today" <<'PY'
+          import json, glob, sys
+          today = sys.argv[1]
+          for f in sorted(glob.glob("site/content/insights/*.json")):
+              d = json.load(open(f))
+              if not d.get("draft") and not d.get("archived") and str(d.get("publishedOn", ""))[:10] == today:
+                  print(d["slug"])
+          PY
+          )
+          if [ -z "$due" ]; then echo "Nothing due on $today."; exit 0; fi
+          echo "Due on $today:"; echo "$due"
+          if [ -z "$HOOK" ]; then echo "::error::NETLIFY_BUILD_HOOK is not set, so the site can't be rebuilt."; exit 1; fi
+          curl -fsS -X POST -d '{}' "$HOOK"
+          echo "Netlify build triggered."
